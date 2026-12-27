@@ -1,4 +1,4 @@
-# Testresultaten — v0.4.1
+# Testresultaten — v0.4.2
 
 Datum: 27 december 2026
 
@@ -6,7 +6,8 @@ Datum: 27 december 2026
 - Node-syntaxcontrole voor applicatiemodules en tests.
 - `npm test`: consistente gegevens en lokale assets; alle twaalf keuzeroutes in drie dilemma’s; twee rondes, afzonderlijke snapshots en verplichte verklaringen bij veranderingen; eindreflectie ook bij ongewijzigde antwoorden.
 - Schema-1 opslag, migratie van eerdere opdrachten, import en export; geldige en ongeldige referendumcodes, telling, percentages en gelijkspel.
-- Uitspraaktest: Ter AA / TerAA, JournalistAA, TerAAstad, TerAAkrant en andere AA-merknamen worden alleen in de spraakinvoer genormaliseerd; gewone dubbelklinkers blijven staan.
+- Getest: losse Shift-toets opent docent; Shift in toetscombinaties, tekstvelden en dialoogvensters doet dat niet. Studentenmenu en klassikaal tussenscherm tonen geen docentlink.
+- Uitspraaktest: TerAA klinkt als terraa; Ter AA / TerAA, JournalistAA, TerAAstad, TerAAkrant en andere AA-merknamen worden alleen in de spraakinvoer genormaliseerd; gewone dubbelklinkers blijven staan.
 - Gesimuleerde spraak-API en DOM voor nieuws en krant; persoonlijke vervolgberichten na afronding.
 - PDF-generatie: correct PDF-document opnieuw geopend, paginering bij lange antwoorden, leesbare voorbeeldweergave.
 - Drie PowerPoint-bestanden met elk acht dia’s en docentnotities. Dia’s gerenderd en gecontroleerd; PowerPoint-pakketten opnieuw geïmporteerd en gecontroleerd op integriteit en geometrie.

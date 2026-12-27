@@ -9,7 +9,12 @@ try{
   const ctx=await browser.newContext({viewport,acceptDownloads:true});
   const p=await ctx.newPage();p.on('pageerror',e=>errors.push(e.message));p.on('response',r=>{if(r.status()>=400)errors.push(r.status()+' '+r.url())});
   const nav=async(path)=>{await p.goto(base+path);await p.locator('header .brand').waitFor()};
-  await nav('docent.html?id=buurthuis-01');
+  await nav('index.html');
+  assert.equal(await p.locator('header a[href="docent.html"]').count(),0);
+  await p.keyboard.press('Shift+KeyA');assert(p.url().endsWith('index.html'));
+  await p.keyboard.press('Shift');await p.waitForURL('**/docent.html');
+  await p.locator('#teacher-select').waitFor();
+  assert.equal(await p.locator('a[href="powerpoints/buurthuis-01.pptx"]').count(),1);
   await p.locator('[data-vote=vast]').fill('8');await p.locator('[data-vote=tijdelijk]').fill('5');await p.locator('[data-vote=overleg]').fill('2');
   const code=await p.locator('#result-code').inputValue();assert.equal(code,'AA:buurthuis-01:8,5,2,0');
   await nav('scenario.html?id=buurthuis-01');

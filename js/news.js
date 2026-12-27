@@ -1,4 +1,4 @@
-import {getChoice,isDone,voteText} from './scenario.js?v=0.4.1';
+import {getChoice,isDone,voteText} from './scenario.js?v=0.4.2';
 const $=s=>document.querySelector(s);
 const selectedId=()=>new URLSearchParams(location.search).get('id');
 
@@ -21,9 +21,9 @@ function showFollowup(ctx,item){
 // A normal Dutch double vowel (e.g. "journaal" or "straat") is left intact.
 export function speechText(text){
   return String(text)
-    .replace(/\bTer\s*A\s*A\s*stad\b/gi,'Terastad')
-    .replace(/\bTer\s*A\s*A\s*krant\b/gi,'Terakrant')
-    .replace(/\bTer\s*A\s*A\b/gi,'Tera')
+    .replace(/\bTerr?\s*A\s*A\s*stad\b/gi,'Terraastad')
+    .replace(/\bTerr?\s*A\s*A\s*krant\b/gi,'Terraakrant')
+    .replace(/\bTerr?\s*A\s*A\b/gi,'Terraa')
     .replace(/\bJournalist\s*A\s*A\b/gi,'Journalista')
     .replace(/\bJournAAl\b/g,'journaal')
     .replace(/\bA\s+A\b/g,'A')

@@ -1,4 +1,4 @@
-import {choices,tally,formatVoteCode} from './scenario.js?v=0.4.1';
+import {choices,tally,formatVoteCode} from './scenario.js?v=0.4.2';
 export function renderTeacher({main,scenarios,esc,show}){
  const params=new URLSearchParams(location.search);
  let s=scenarios.find(x=>x.id===params.get('id'))||scenarios[0];

@@ -1,5 +1,9 @@
 # Wijzigingslog
 
+## 0.4.2 — Docent via Shift — 27 december 2026
+- Aparte docentenpagina via een losse druk op Shift in het welkomstscherm. Docentenlinks zijn uit het studentenmenu en het tussenscherm verwijderd.
+- TerAA wordt voorgelezen als terraa, ook in samengestelde merknamen.
+
 ## 0.4.1 — Uitspraak — 27 december 2026
 - JournalistAA gebruikt één normale A in AA-merknamen bij voorlezen. Beeld en transcript behouden hun schrijfwijze en gewone Nederlandse dubbelklinkers blijven staan.
 

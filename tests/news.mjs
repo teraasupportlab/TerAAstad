@@ -34,9 +34,10 @@ el('#play-all').click();
 const utterances=[];
 while(current){const u=current;utterances.push(u.text);assert.equal(u.lang,'nl-NL');assert.equal(u.voice.name,'Teststem');current=null;u.onend?.()}
 assert.deepEqual(utterances,[news.opening,...news.items.map(n=>n.journaal),news.closing].map(speechText));
-assert.equal(utterances[0],'Welkom bij het Tera journaal. Mijn naam is Journalista. Dit is het nieuws uit Terastad.');
-assert.match(utterances.at(-1),/Terakrant/);
-assert.equal(speechText('TerAA JournAAl, JournalistAA, TerAAstad, De TerAAkrant, kAArel, AAdje, HendicAAp, straat, A A.'),'Tera journaal, Journalista, Terastad, De Terakrant, karel, Adje, Hendicap, straat, A.');
+assert.equal(utterances[0],'Welkom bij het Terraa journaal. Mijn naam is Journalista. Dit is het nieuws uit Terraastad.');
+assert.match(utterances.at(-1),/Terraakrant/);
+assert.equal(speechText('TerAA JournAAl, JournalistAA, TerAAstad, De TerAAkrant, kAArel, AAdje, HendicAAp, straat, A A.'),'Terraa journaal, Journalista, Terraastad, De Terraakrant, karel, Adje, Hendicap, straat, A.');
+assert.equal(speechText('terAA, terrAA, Ter A A stad, Ter AA krant'),'Terraa, Terraa, Terraastad, Terraakrant');
 assert.equal(speechText('Normaal Nederlands: haar, gaan, meedoen en journaal.'),'Normaal Nederlands: haar, gaan, meedoen en journaal.');
 assert.equal(Object.keys(state.news.listened).length,3);assert(el('#stop').disabled);assert(!el('.tv-screen').classList.contains('speaking'));
 buttons[1].click();assert.equal(el('#tv-headline').textContent,news.items[1].titel);
