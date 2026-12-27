@@ -1,26 +1,40 @@
 # BurgerschAAp — TerAAstad
-**Versie 0.3.0 · nieuwsredactie, Journaal en krant · 27 december 2026**
+**Versie 0.4.1 · klassikale discussie, referendum en portfolio · 27 december 2026**
 
 Een fictieve stad voor deelname, burgerschap en mediawijsheid op mbo-niveau. Alle verhalen, cijfers, citaten en simulatiegevolgen zijn verzonnen voor niet-commerciële onderwijsdoeleinden.
 
 ## Installatie op GitHub Pages
 
-1. Pak de ZIP uit en plaats **de inhoud** rechtstreeks in de hoofdmap van de repository BurgerschAAp, niet in een extra submap. Maak zo nodig eerst een back-up van de bestaande repository.
+1. Pak de ZIP uit en plaats **de inhoud** rechtstreeks in de hoofdmap van de repository TerAAstad, niet in een extra submap. Maak zo nodig eerst een back-up van de bestaande repository.
 2. Vervang de gelijknamige projectbestanden en voeg de nieuwe bestanden toe. Behoud `.nojekyll`.
-3. De hoofdmap bevat `index.html`, `journaal.html`, `krant.html`, `stad.html`, `scenario.html`, `portfolio.html` plus `css/`, `js/`, `data/` en `assets/`.
+3. De hoofdmap bevat `index.html`, `journaal.html`, `krant.html`, `stad.html`, `scenario.html`, `portfolio.html`, `docent.html` plus `css/`, `js/`, `data/`, `assets/` en `powerpoints/`.
 4. Publiceer de root via GitHub Pages en open de startpagina. Publicatie is niet vanuit deze ontwikkelsessie uitgevoerd.
 
-Deze volledige versie behoudt de bestaande kaart, robotbeelden, het logo, het oorspronkelijke buurthuisdilemma en het lokale opslagformaat. Oudere back-ups (schema 1) worden automatisch aangevuld met lege nieuwsvoortgang. Bij dezelfde publicatie-URL blijft lokale voortgang behouden.
+Deze volledige versie behoudt de bestaande kaart, robotbeelden, het logo, het oorspronkelijke buurthuisdilemma en het lokale opslagformaat. Bij dezelfde publicatie-URL blijft de lokale voortgang behouden. Een reeds afgerond dilemma uit v0.3 wordt omgezet naar een ingeleverde eerste ronde, zodat de student alleen de nieuwe lesfasen hoeft te doorlopen. Schema-1-back-ups blijven importeerbaar. Vernieuw de pagina na publicatie (Ctrl+F5); versieparameters beperken problemen met browsercache.
 
-## Studentenreis
+## De zeven lesfasen
 
-1. klAAs verwelkomt de student als inwoner.
-2. Start bij het **TerAA JournAAl**. JournalistAA leest de hele uitzending of één geselecteerd bericht voor. Stoppen en een transcript lezen kan altijd.
-3. Lees **De TerAAkrant**: een klikbare voorpagina, drie leesbare artikelpagina's, interviews, bronnen en links naar de betrokken locaties. Gebruik Afdrukken voor een afdruk of browser-PDF van de voorpagina of het geopende artikel.
-4. Bezoek de hoofdlocatie op de realistische stadskaart. Een nevenlocatie geeft een aanvullend perspectief van een inwoner; keer daarna via de hoofdlocatie terug naar het dilemma.
-5. Onderzoek het dilemma: situatie, drie fictieve bronnen, vier voorstellen (ook een eigen voorstel), mogelijke gevolgen, reflectie.
-6. In de krant en het journaal verschijnt na afronding een **persoonlijk fictief vervolgbericht** op basis van de gekozen optie. Dit toont mogelijke gevolgen, niet een voorspelling of werkelijk besluit.
-7. In Mijn portfolio kan de student ieder dilemma afzonderlijk selecteren, downloaden, printen of herzien. Nieuwsvoortgang toont alleen afgeronde afspeelbeurten en geopende artikelen, geen begripstoets of bewijs dat een student echt luisterde.
+1. **Nieuws:** JournalistAA brengt het dilemma via het TerAA JournAAl en De TerAAkrant. De stad biedt de bijbehorende locatie en perspectieven van betrokkenen.
+2. **Individuele eerste invulling:** de student onderzoekt bronnen, maakt een keuze, motiveert die keuze en beantwoordt beide reflectievragen. De eerste invulling wordt na bevestiging vastgelegd.
+3. **Klassikale verdieping:** de student volgt de bij het dilemma behorende PowerPoint, samen met de docent.
+4. **Groepsdebat:** verdeel de klas over voor- en tegenstanders en betrokkenen, gebruik argumenten en luister naar elkaar. De docent begeleidt het gesprek.
+5. **Referendum:** houd een anonieme stemming met één stem per student, bespreek de uitslag én de minderheidsstandpunten. De docent deelt desgewenst de uitslagcode.
+6. **Tweede invulling en vergelijking:** de student bevestigt deelname, vult dezelfde opdracht opnieuw in zonder vooraf ingevulde antwoorden. De app vergelijkt beide rondes. Bij elk verschil moet de student uitleggen wat is veranderd en waarom. Ook bij ongewijzigde antwoorden is een eindreflectie verplicht.
+7. **Portfolio:** na afronding verschijnt een persoonlijk fictief vervolgbericht in het nieuws. Download per dilemma een PDF met beide rondes, geraadpleegde bronnen, geregistreerde nieuwsvoortgang, eventuele klassenuitslag, verklaringen en eindreflectie. Afdrukken en JSON-back-up blijven beschikbaar.
+
+## Voor de docent
+
+Open **Docent** in de bovenbalk. Kies het dilemma, download de PowerPoint en gebruik de debat- en referendumaanwijzingen. Alle presentaties bevatten acht dia's en docentnotities.
+
+| Dilemma | PowerPoint |
+|---|---|
+| Toegankelijkheid buurthuis | `powerpoints/buurthuis-01.pptx` |
+| Groen of parkeren op het gemeenteplein | `powerpoints/plein-01.pptx` |
+| Gerucht over het gezondheidscentrum | `powerpoints/bericht-01.pptx` |
+
+Laat de leerlingen eerst zelfstandig ronde 1 afronden. Organiseer daarna een klassikaal debat met voorstanders, tegenstanders, rolperspectieven en een gespreksleider. Laat studenten na het debat individueel en anoniem stemmen op één van de vier voorstellen. Optie D is de verzamelcategorie voor eigen voorstellen, niet één gezamenlijk plan. Tel de stemmen en voer de vier aantallen in het docentscherm in. De grafiek toont percentages, totaal en optie(s) met de meeste stemmen, ook bij een gedeelde uitslag. Toon de resultaten en bespreek welke belangen de minderheid vertegenwoordigt.
+
+Kopieer de uitslagcode en deel deze met de klas. Leerlingen kunnen de code invullen op het tussenscherm vóór ronde 2; de uitslag wordt in hun PDF opgenomen. De code is optioneel en bevat alleen aantallen en het scenario-ID. Het betreft een handmatige klassikale stemming, geen online stemserver. De docenttelling wordt per tabblad/sessie lokaal onthouden. Wis de telling vóór een nieuw referendum. De leerling bevestigt zelf deelname aan de klassikale les; dit is geen beveiligde vergrendeling of aanwezigheidsregistratie. De docent bepaalt het lesmoment.
 
 ## Eerste editie
 
@@ -34,6 +48,7 @@ De andere locaties kunnen bezocht worden, maar hebben nog geen eigen volledig ui
 
 ## Stem en beelden
 
+- De merknaam AA wordt alleen bij het voorlezen genormaliseerd tot een gewone A: Terastad, Journalista en Terakrant. De AA-schrijfwijze in beeld blijft intact. Normale Nederlandse dubbele klinkers blijven staan.
 - JournalistAA gebruikt op verzoek **de Nederlandse browserstem** (Web Speech API, voorkeur voor nl-NL). Er is geen nieuw stemprofiel opgeslagen en geen extern AI-account vereist. Geen lokaal MP3-bestand: de beschikbaarheid, uitspraak en stemkwaliteit zijn afhankelijk van browser, besturingssysteem, ingestelde stemmen en eventueel de spraakdienst van die browser. Installeer/activeer zo nodig een Nederlandse voorleesstem. Het transcript is altijd beschikbaar.
 - De uitzending start pas na een bewuste klik; automatische geluidsweergave wordt niet afgedwongen. De eenvoudige mondanimatie is een visueel spreeksignaal tijdens de voorleesfunctie, geen fonetische lipsynchronisatie.
 - De nieuwe televisiestudio gebruikt de bestaande JournalistAA-robot als visuele referentie. De krant bevat een fictieve foto-impressie van het buurthuis. De andere artikelen gebruiken de bestaande TerAAstad-afbeelding, met vermelding dat het illustraties zijn.
@@ -41,7 +56,7 @@ De andere locaties kunnen bezocht worden, maar hebben nog geen eigen volledig ui
 
 ## Techniek en opslag
 
-De app draait volledig client-side op een statische HTTPS-host. Geen accounts, analytics of backend. Nieuws en voortgang worden lokaal opgeslagen in dezelfde schema-1 localStorage; export/import van een JSON-back-up blijft beschikbaar. Vermijd echte namen, diagnoses of andere persoonlijke gegevens. De portfolio-export vermeldt geraadpleegde bronnen en geregistreerde nieuwsvoortgang. Alleen één geselecteerd verslag wordt geprint/geëxporteerd.
+De app draait volledig client-side op een statische HTTPS-host. Geen accounts, analytics of backend. Nieuws en voortgang worden lokaal opgeslagen in dezelfde schema-1 localStorage; export/import van een JSON-back-up blijft beschikbaar. Vermijd echte namen, diagnoses of andere persoonlijke gegevens. De PDF wordt direct lokaal aangemaakt, zonder externe server of printdialoog. Alleen het geselecteerde afgeronde dilemma wordt gedownload of geprint. Bewaar een JSON-back-up wanneer studenten van browser of apparaat wisselen. Nieuwsregistratie is geen bewijs dat een student werkelijk heeft geluisterd of gelezen. De browseropslag en de uitslagcode zijn niet fraudebestendig.
 
 Desktop-layout ontworpen voor 1000 × 500 CSS-pixels; geen pagina-scroll. Langere portfolioverslagen hebben een intern leesvlak. Op smartphone is verticale scroll toegestaan. De daadwerkelijke browserweergave en toegankelijkheid moeten nog in een browser worden gevalideerd.
 

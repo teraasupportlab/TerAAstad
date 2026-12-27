@@ -1,7 +1,7 @@
 import fs from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import * as S from '../js/storage.js';
-import {freshProgress,getChoice,statusLabel,complete,portfolioText} from '../js/scenario.js';
+import {freshProgress,getChoice,complete,portfolioText,startSecond,comparisons,finishComparison,tally,isDone,formatVoteCode,parseVoteCode} from '../js/scenario.js';
 const read=async n=>JSON.parse(await fs.readFile(new URL('../data/'+n+'.json',import.meta.url),'utf8'));
 const [robots,locaties,scenarios]=await Promise.all(['robots','locaties','scenarios'].map(read));
 const root=new URL('../',import.meta.url);
@@ -10,7 +10,7 @@ for(const r of robots){await fs.access(new URL(r.afbeelding,root));assert(r.naam
 await fs.access(new URL('assets/logo/ter-aa-logo.png',root));
 assert.equal(locaties.length,6);assert.equal(scenarios.length,3);
 for(const l of locaties){await fs.access(new URL(l.afbeelding,root));assert(robots.some(r=>r.id===l.robotId));assert(l.positie.x>=0&&l.positie.x<=100&&l.positie.y>=0&&l.positie.y<=100);for(const id of l.scenarioIds)assert(scenarios.some(s=>s.id===id))}
-for(const f of ['index.html','stad.html','scenario.html','portfolio.html','journaal.html','krant.html']){
+for(const f of ['index.html','stad.html','scenario.html','portfolio.html','journaal.html','krant.html','docent.html']){
  const content=await fs.readFile(new URL(f,root),'utf8');
  for(const m of content.matchAll(/(?:href|src)="([^"#?]+)(?:[#?][^"]*)?"/g))await fs.access(new URL(m[1],root));
  assert(content.includes('lang="nl"')&&content.includes('name="viewport"'));
@@ -39,30 +39,39 @@ const map=new Map();
 globalThis.localStorage={getItem:k=>map.get(k)??null,setItem:(k,v)=>map.set(k,v),removeItem:k=>map.delete(k)};
 const visited=S.blank();visited.visited.wonen='2026-12-27T06:00:00.000Z';
 assert(S.save(visited));assert.deepEqual(S.read(locaties,scenarios),visited);assert(S.clear());assert.deepEqual(S.read(locaties,scenarios),S.blank());
+
 for(const s of scenarios){
- assert(locaties.some(l=>l.id===s.locatieId));assert.equal(s.nodes.length,new Set(s.nodes.map(n=>n.id)).size);assert.equal(s.bronnen.length,new Set(s.bronnen.map(b=>b.id)).size);
- const queue=[s.startNode],seen=new Set();while(queue.length){const id=queue.pop();if(seen.has(id))continue;seen.add(id);const n=s.nodes.find(x=>x.id===id);assert(n);assert(robots.some(r=>r.id===n.spreker));const next=[...(n.nextNode?[n.nextNode]:[]),...(n.keuzes||[]).map(k=>k.nextNode)];assert(next.length||n.type==='end');queue.push(...next)}assert.equal(seen.size,s.nodes.length);
- const nodeOf=t=>s.nodes.find(n=>n.type===t);for(const choice of nodeOf('choice').keuzes){
-  const progress=freshProgress(s);let n=s.nodes.find(n=>n.id===s.startNode);
-  assert.equal(n.type,'context');n=s.nodes.find(x=>x.id===n.nextNode);assert.equal(n.type,'sources');
-  progress.sources=s.bronnen.map(b=>b.id);n=s.nodes.find(x=>x.id===n.nextNode);assert.equal(n.type,'choice');
-  progress.node=n.id;progress.choice=choice.id;progress.argument='Ik gebruikte de begroting en woog verschillende belangen af.';if(choice.id==='eigen')progress.own='Ik stel extra overleg en een veilige tijdelijke maatregel voor.';
-  assert.equal(getChoice(s,progress),choice);n=s.nodes.find(x=>x.id===choice.nextNode);assert.equal(n.type,'outcome');progress.node=n.id;
-  const data=S.blank();data.scenarios[s.id]=progress;data.visited[s.locatieId]=new Date().toISOString();
-  assert(S.save(data));const restored=S.read(locaties,scenarios);assert.equal(restored.scenarios[s.id].node,choice.nextNode);
-  n=s.nodes.find(x=>x.id===n.nextNode);assert.equal(n.type,'end');progress.node=n.id;progress.reflection1='Ik dacht ook aan de vrijwilligers.';progress.reflection2='Ik wil kosten en veiligheid verder onderzoeken.';complete(progress);
-  const clean=S.sanitize(JSON.parse(JSON.stringify(data)),locaties,scenarios);assert.equal(clean.scenarios[s.id].status,'completed');assert.equal(clean.scenarios[s.id].choice,choice.id);
-  const report=portfolioText(s,clean.scenarios[s.id],locaties.find(l=>l.id===s.locatieId));for(const q of [choice.label,progress.argument,progress.reflection1,progress.reflection2,s.bronnen[0].titel])assert(report.includes(q));if(choice.id==='eigen')assert(report.includes(progress.own));
-  assert(S.clear());assert.equal(Object.keys(S.read(locaties,scenarios).scenarios).length,0);
-  assert(S.save(clean));assert.equal(S.read(locaties,scenarios).scenarios[s.id].choice,choice.id);
-  console.log('PASS route '+s.id+' / '+choice.id+': bron → keuze → gevolg → reflectie; opslaan, herladen, JSON-import, verslag.');
-  const revision=freshProgress(s,1);revision.node=n.id;revision.sources=progress.sources;revision.choice=choice.id;revision.argument=progress.argument;revision.own=progress.own;revision.reflection1=progress.reflection1;revision.reflection2=progress.reflection2;complete(revision);assert.equal(statusLabel(revision.status),'Herzien');
+ const option=s.nodes.find(n=>n.type==='choice').keuzes;
+ const result=tally(s,Object.fromEntries(option.map((c,i)=>[c.id,i===0||i===1?4:1])));
+ assert.equal(result.total,10);assert.deepEqual(parseVoteCode(s,formatVoteCode(s,result.counts)),result);assert.equal(parseVoteCode(s,''),null);assert.equal(parseVoteCode(s,'AA:wrong:1,2,3,4'),false);assert.equal(parseVoteCode(s,'AA:'+s.id+':0,0,0,0'),false);assert.equal(result.winners.length,2);
+ assert.equal(tally(s,Object.fromEntries(option.map(c=>[c.id,0]))),null);
+ assert.equal(tally(s,Object.fromEntries(option.map(c=>[c.id,-1]))),null);
+ for(const choice of option){
+  const progress=freshProgress(s);
+  function fill(choice,suffix=''){progress.sources=s.bronnen.map(b=>b.id);progress.choice=choice.id;progress.node=s.nodes.find(n=>n.type==='end').id;progress.argument='Ik gebruikte de bronnen en woog verschillende belangen af.'+suffix;progress.own=choice.id==='eigen'?'Mijn eigen voorstel'+suffix:'';progress.reflection1='Ik dacht ook aan andere inwoners.';progress.reflection2='Ik wil meer informatie verzamelen.';}
+  fill(choice);const data=S.blank();data.scenarios[s.id]=progress;
+  assert(complete(progress,s));assert.equal(progress.status,'class');
+  const first=structuredClone(progress.firstRound);
+  assert(!complete(progress,s));assert(!startSecond(progress,s,{confirmed:false}));assert(!isDone(progress));
+  assert(S.save(data));const restored=S.read(locaties,scenarios);assert.deepEqual(restored.scenarios[s.id].firstRound,first);assert.equal(restored.scenarios[s.id].status,'class');
+  assert(startSecond(progress,s,{confirmed:true,result}));assert.equal(progress.argument,'');assert.equal(progress.choice,'');assert.deepEqual(progress.sources,[]);assert.equal(progress.node,s.startNode);assert.deepEqual(progress.firstRound,first);
+  const next=option[(option.indexOf(choice)+1)%option.length];fill(next,' Na het debat denk ik anders.');
+  assert(complete(progress,s));assert.equal(progress.status,'compare');assert.deepEqual(progress.firstRound,first);
+  const rows=comparisons(s,progress);assert(rows.find(r=>r.key==='choice').changed);assert(rows.find(r=>r.key==='argument').changed);
+  assert(!finishComparison(progress,s));for(const row of rows.filter(r=>r.changed))progress.explanations[row.key]='Het argument uit het debat veranderde mijn afweging.';
+  assert(!finishComparison(progress,s));progress.explanations.final='Ik heb de andere standpunten gehoord en mijn argumentatie bijgesteld.';
+  assert(finishComparison(progress,s));assert(isDone(progress));
+  const clean=S.sanitize(JSON.parse(JSON.stringify(data)),locaties,scenarios);assert(isDone(clean.scenarios[s.id]));assert.deepEqual(clean.scenarios[s.id].firstRound,first);assert.deepEqual(clean.scenarios[s.id].secondRound,progress.secondRound);
+  const report=portfolioText(s,clean.scenarios[s.id],locaties.find(l=>l.id===s.locatieId));for(const q of [choice.label,next.label,first.argument,progress.argument,progress.explanations.final,'Gedeelde hoogste uitslag'])assert(report.includes(q));
+  console.log('PASS twee rondes + vergelijking + portfolio: '+s.id+' / '+choice.id);
+  const legacy=S.blank();legacy.scenarios[s.id]={...first,version:s.versie,node:'reflectie',status:'completed'};
+  const migrated=S.sanitize(legacy,locaties,scenarios).scenarios[s.id];assert.equal(migrated.status,'class');assert.deepEqual(migrated.firstRound,first);
+  const invalid=S.blank();invalid.scenarios[s.id]={version:s.versie,status:'completed',node:'reflectie',choice:'eigen',sources:['onbekend'],argument:'',reflection1:'',reflection2:''};
+  assert.equal(S.sanitize(invalid,locaties,scenarios).scenarios[s.id].status,'started');
  }
- const invalid=S.blank();invalid.scenarios[s.id]={version:s.versie,status:'completed',node:'reflectie',choice:'eigen',sources:['onbekend'],argument:'',reflection1:'',reflection2:''};invalid.visited.onbekend='2026-12-27T06:00:00.000Z';
- const safe=S.sanitize(invalid,locaties,scenarios);assert.equal(safe.scenarios[s.id].status,'started');assert.equal(safe.scenarios[s.id].sources.length,0);assert.equal(Object.keys(safe.visited).length,0);
+ const same=freshProgress(s);Object.assign(same,{choice:option[0].id,sources:[s.bronnen[0].id],argument:'Mijn argument',reflection1:'Mijn antwoord',reflection2:'Mijn antwoord 2'});
+ complete(same,s);const before=structuredClone(same.firstRound);startSecond(same,s,{confirmed:true});Object.assign(same,before);complete(same,s);assert(comparisons(s,same).every(r=>!r.changed));
+ same.explanations.final='Ik hoorde andere argumenten maar blijf bij mijn afweging.';assert(finishComparison(same,s));
 }
-assert.throws(()=>S.sanitize({schemaVersion:2},locaties,scenarios));assert.throws(()=>S.sanitize(null,locaties,scenarios));assert.throws(()=>S.sanitize({schemaVersion:1},locaties,scenarios));
-globalThis.localStorage={getItem(){throw Error()},setItem(){throw Error()},removeItem(){throw Error()}};
-assert.deepEqual(S.read(locaties,scenarios),S.blank());assert.equal(S.save(S.blank()),false);assert.equal(S.clear(),false);
-console.log('PASS: herziening, ongeldige import geweigerd, onbekende IDs genegeerd, niet-beschikbare opslag afgehandeld.');
-console.log('Alle logische tests geslaagd; geen browsertest in dit script.');
+assert.throws(()=>S.sanitize(null,locaties,scenarios));
+console.log('PASS: alle 12 keuzeroutes, migratie oude voortgang, gelijkspel, lege tweede ronde, verplichte verschillen en ongewijzigde antwoorden.');

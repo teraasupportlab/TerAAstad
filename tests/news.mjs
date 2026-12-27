@@ -1,8 +1,8 @@
 import fs from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import {blank,sanitize} from '../js/storage.js';
-import {freshProgress,complete} from '../js/scenario.js';
-import {renderJournaal,renderKrant,followupText} from '../js/news.js';
+import {freshProgress,complete,startSecond,finishComparison} from '../js/scenario.js';
+import {renderJournaal,renderKrant,followupText,speechText} from '../js/news.js';
 const read=n=>fs.readFile(new URL('../data/'+n+'.json',import.meta.url),'utf8').then(JSON.parse);
 const [news,locaties,scenarios]=await Promise.all(['nieuws','locaties','scenarios'].map(read));
 const state=blank();
@@ -33,18 +33,22 @@ assert(el('#tv-headline').textContent===news.items[0].titel);
 el('#play-all').click();
 const utterances=[];
 while(current){const u=current;utterances.push(u.text);assert.equal(u.lang,'nl-NL');assert.equal(u.voice.name,'Teststem');current=null;u.onend?.()}
-assert.deepEqual(utterances,[news.opening,...news.items.map(n=>n.journaal),news.closing]);
+assert.deepEqual(utterances,[news.opening,...news.items.map(n=>n.journaal),news.closing].map(speechText));
+assert.equal(utterances[0],'Welkom bij het Tera journaal. Mijn naam is Journalista. Dit is het nieuws uit Terastad.');
+assert.match(utterances.at(-1),/Terakrant/);
+assert.equal(speechText('TerAA JournAAl, JournalistAA, TerAAstad, De TerAAkrant, kAArel, AAdje, HendicAAp, straat, A A.'),'Tera journaal, Journalista, Terastad, De Terakrant, karel, Adje, Hendicap, straat, A.');
+assert.equal(speechText('Normaal Nederlands: haar, gaan, meedoen en journaal.'),'Normaal Nederlands: haar, gaan, meedoen en journaal.');
 assert.equal(Object.keys(state.news.listened).length,3);assert(el('#stop').disabled);assert(!el('.tv-screen').classList.contains('speaking'));
 buttons[1].click();assert.equal(el('#tv-headline').textContent,news.items[1].titel);
-el('#play-item').click();const stale=current;assert(stale.text===news.items[1].journaal);el('#stop').click();const saveCount=saved;stale.onend?.();assert.equal(saved,saveCount,'stale playback cannot mark new progress');
+el('#play-item').click();const stale=current;assert(stale.text===speechText(news.items[1].journaal));el('#stop').click();const saveCount=saved;stale.onend?.();assert.equal(saved,saveCount,'stale playback cannot mark new progress');
 el('#transcript').click();assert.match(modalData.body,/gemeenteplein/);
 voices=[{lang:'en-US',name:'English'}];el('#play-item').click();assert.match(el('#broadcast-status').textContent,/geen Nederlandse browserstem/);assert(el('#stop').disabled);
 voices=[{lang:'nl-NL',localService:true,default:true,name:'Teststem'}];
-console.log('PASS news: volledige afspeellijst, losse nieuwsitems, stoppen, oude callbacks genegeerd, transcript en geen NL stem (gesimuleerde browser-API).');
+console.log('PASS news: AA-uitspraak genormaliseerd, volledige afspeellijst, losse nieuwsitems, stoppen, oude callbacks genegeerd, transcript en geen NL stem (gesimuleerde browser-API).');
 for(const item of news.items){
  location.search='?id='+item.id;renderKrant(ctx);assert(main.innerHTML.includes(item.titel));assert(main.innerHTML.includes('locatie='+item.locaties[0]+'&nieuws='+item.id));assert(main.innerHTML.includes('locatie='+item.locaties[1]+'&nieuws='+item.id));assert(state.news.opened[item.id]);
  const s=scenarios.find(x=>x.id===item.id),p=freshProgress(s);
- assert.equal(followupText(s,p),null);p.choice=s.nodes.find(n=>n.type==='choice').keuzes[0].id;complete(p);state.scenarios[s.id]=p;
+ assert.equal(followupText(s,p),null);const answer={choice:s.nodes.find(n=>n.type==='choice').keuzes[0].id,sources:[s.bronnen[0].id],argument:'Argument',reflection1:'Reflectie 1',reflection2:'Reflectie 2'};Object.assign(p,answer);complete(p,s);assert.equal(followupText(s,p),null);startSecond(p,s,{confirmed:true});Object.assign(p,answer);complete(p,s);p.explanations.final='Mijn eindreflectie';finishComparison(p,s);state.scenarios[s.id]=p;
  assert(followupText(s,p).effects.length>=2);renderKrant(ctx);el('#paper-followup').click();assert.match(modalData.body,/simulatie/);assert.match(modalData.body,/portfolio.html/);
 }
 location.search='';renderKrant(ctx);assert.match(main.innerHTML,/newspaper-cover/);for(const n of news.items)assert(main.innerHTML.includes('krant.html?id='+n.id));

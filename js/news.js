@@ -1,7 +1,7 @@
-import {getChoice} from './scenario.js';
+import {getChoice,isDone,voteText} from './scenario.js?v=0.4.1';
 const $=s=>document.querySelector(s);
 const selectedId=()=>new URLSearchParams(location.search).get('id');
-const isDone=p=>p&&['completed','revised'].includes(p.status);
+
 const stamp=()=>new Date().toISOString();
 const link=(page,id)=>page+'.html?id='+encodeURIComponent(id);
 const locationLink=(id,newsId)=>'stad.html?locatie='+encodeURIComponent(id)+(newsId?'&nieuws='+encodeURIComponent(newsId):'');
@@ -10,17 +10,29 @@ export function followupText(s,p){
   if(!isDone(p))return null;
   const c=getChoice(s,p);
   if(!c)return null;
-  return {title:'Vervolg: '+s.titel,opening:'De redactie blikt terug op jouw voorstel: '+c.label+'. Dit zijn mogelijke gevolgen in de simulatie, geen besluiten of feiten over de echte wereld.',effects:c.gevolgen,closing:c.feedback};
+  return {title:'Vervolg: '+s.titel,opening:'De redactie blikt terug op jouw voorstel: '+c.label+'. Dit zijn mogelijke gevolgen in de simulatie, geen besluiten of feiten over de echte wereld.',effects:c.gevolgen,closing:c.feedback,result:voteText(s,p.classroom?.result)};
 }
 function showFollowup(ctx,item){
   const s=ctx.scenarios.find(s=>s.id===item.id), result=followupText(s,ctx.state.scenarios[item.id]);
   if(!result)return;
-  ctx.modal(result.title,'<p class="eyebrow">Jouw fictieve vervolgbericht</p><p>'+ctx.esc(result.opening)+'</p><ul>'+result.effects.map(v=>'<li>'+ctx.esc(v)+'</li>').join('')+'</ul><p>'+ctx.esc(result.closing)+'</p><a class="button primary" href="portfolio.html?id='+encodeURIComponent(item.id)+'">Bekijk mijn portfolio →</a>');
+  ctx.modal(result.title,'<p class="eyebrow">Jouw fictieve vervolgbericht</p><p>'+ctx.esc(result.opening)+'</p><ul>'+result.effects.map(v=>'<li>'+ctx.esc(v)+'</li>').join('')+'</ul><p>'+ctx.esc(result.closing)+'</p><h3>Referendum in jouw klas</h3><p style="white-space:pre-line">'+ctx.esc(result.result)+'</p><a class="button primary" href="portfolio.html?id='+encodeURIComponent(item.id)+'">Bekijk mijn portfolio →</a>');
+}
+// Only speech is normalized; the visual AA brand and transcript remain unchanged.
+// A normal Dutch double vowel (e.g. "journaal" or "straat") is left intact.
+export function speechText(text){
+  return String(text)
+    .replace(/\bTer\s*A\s*A\s*stad\b/gi,'Terastad')
+    .replace(/\bTer\s*A\s*A\s*krant\b/gi,'Terakrant')
+    .replace(/\bTer\s*A\s*A\b/gi,'Tera')
+    .replace(/\bJournalist\s*A\s*A\b/gi,'Journalista')
+    .replace(/\bJournAAl\b/g,'journaal')
+    .replace(/\bA\s+A\b/g,'A')
+    .replace(/AA/g,(_,i,v)=>i===0||!/\p{L}/u.test(v[i-1])?'A':'a');
 }
 // Playback is initiated by the reader. No external API or prerecorded audio is used.
 function browserSpeech(text,handlers={}){
   if(!('speechSynthesis' in window)||!('SpeechSynthesisUtterance' in window))throw Error('Voorlezen is niet beschikbaar in deze browser. Lees de tekst.');
-  const synth=window.speechSynthesis,u=new SpeechSynthesisUtterance(text);
+  const synth=window.speechSynthesis,u=new SpeechSynthesisUtterance(speechText(text));
   u.lang='nl-NL';u.rate=0.94;u.pitch=1;u.volume=1;
   const voices=synth.getVoices();
   const nl=voices.filter(v=>/^nl([-_]|$)/i.test(v.lang));

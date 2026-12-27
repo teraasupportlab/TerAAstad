@@ -1,20 +1,19 @@
-# Testresultaten — v0.3.0
+# Testresultaten — v0.4.1
 
 Datum: 27 december 2026
 
 ## Uitgevoerd en geslaagd
 - Node-syntaxcontrole voor applicatiemodules en tests.
-- `npm test`: unieke IDs; drie nieuwsitems, drie scenario’s, zes locaties en geldige robot-, scenario-, nieuws- en afbeeldingsverwijzingen.
-- De realistische kaart behoudt zes niet-overlappende klikgebieden binnen kaartgrenzen.
-- Alle twaalf keuzeroutes in de drie dilemma’s (3 × 4): bronnen → keuze → gevolgen → reflectie, opslag, herladen, JSON-import, portfoliotekst en herziening.
-- Compatibiliteit met schema-1-back-ups van versie 0.1/0.2; nieuwsvoortgang gevalideerd, onbekende IDs genegeerd.
-- Gesimuleerde browser-spraak-API: hele uitzending (intro, drie berichten, slot), selecteren, losse berichten, stoppen, oude callbacks weigeren, transcript, foutmelding als geen Nederlandse stem beschikbaar is.
-- Gesimuleerde DOM: drie krantenartikelen, gekoppelde hoofd- en nevenlocaties, voorpagina, terugblik op de gekozen optie en registratie van geopende artikelen.
-- Nieuwe studio- en buurthuisillustraties visueel gecontroleerd; lokale WebP-bestanden aanwezig.
-- ZIP-integriteit en lokale HTTP-bestandsroutes gecontroleerd.
+- `npm test`: consistente gegevens en lokale assets; alle twaalf keuzeroutes in drie dilemma’s; twee rondes, afzonderlijke snapshots en verplichte verklaringen bij veranderingen; eindreflectie ook bij ongewijzigde antwoorden.
+- Schema-1 opslag, migratie van eerdere opdrachten, import en export; geldige en ongeldige referendumcodes, telling, percentages en gelijkspel.
+- Uitspraaktest: Ter AA / TerAA, JournalistAA, TerAAstad, TerAAkrant en andere AA-merknamen worden alleen in de spraakinvoer genormaliseerd; gewone dubbelklinkers blijven staan.
+- Gesimuleerde spraak-API en DOM voor nieuws en krant; persoonlijke vervolgberichten na afronding.
+- PDF-generatie: correct PDF-document opnieuw geopend, paginering bij lange antwoorden, leesbare voorbeeldweergave.
+- Drie PowerPoint-bestanden met elk acht dia’s en docentnotities. Dia’s gerenderd en gecontroleerd; PowerPoint-pakketten opnieuw geïmporteerd en gecontroleerd op integriteit en geometrie.
+- ZIP-integriteit en rootbestanden gecontroleerd.
 
 ## Niet als browserresultaat claimen
-- De lokale Chromium-installatie beschikt niet over het uitvoerbare browserbestand. Werkelijke browserlay-out (desktop 1000×500 zonder pagina-scroll, mobiel 390/320), echte browser-TTS/klank en mondanimatie, bediening via toetsenbord/schermlezer, print en downloads zijn niet live getest.
-- `tests/check.mjs` bevat een voorbereid browseracceptatiescript voor deze routes en het bestaande portfolio. Voer dit uit op een systeem met Chromium en Playwright.
-- Er is geen extern nieuws opgehaald: nieuws, artikelen, cijfers en consequenties zijn fictieve oefeningen. De actualiteit is een bewuste didactische simulatie met een vaste eerste editie.
-- Docentvalidatie en student-proefspel blijven nog nodig.
+- In de uitvoeromgeving ontbreekt het uitvoerbare Chromium-browserbestand. De werkelijke browserlayout (desktop 1000×500, mobiel), echte Nederlandse browserstem, toetsenbord/schermlezer, klikroutes en downloadknop konden daarom niet end-to-end in een live browser worden gevalideerd. Voor die controle staat `tests/check.mjs` klaar.
+- De ZIP is niet op de GitHub Pages-site gepubliceerd vanuit deze sessie.
+- De klassikale stemtelling vindt zonder live stemserver plaats. De docent voert de uitslag handmatig in. De leerling bevestigt zelf deelname.
+- Docentvalidatie en proefles blijven nodig. Alle nieuwsberichten en gevolgen zijn fictief.

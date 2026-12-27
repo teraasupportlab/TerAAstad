@@ -1,5 +1,16 @@
 # Wijzigingslog
 
+## 0.4.1 — Uitspraak — 27 december 2026
+- JournalistAA gebruikt één normale A in AA-merknamen bij voorlezen. Beeld en transcript behouden hun schrijfwijze en gewone Nederlandse dubbelklinkers blijven staan.
+
+## 0.4.0 — Klassikale verdieping — 27 december 2026
+- Zeven lesfasen per dilemma, inclusief twee afzonderlijk bewaarde invulrondes.
+- Docentenpagina met drie PowerPoints, debatrollen, anonieme klassikale stemming en uitslagcode.
+- Vergelijking per antwoord, verplichte verklaringen bij verschillen en eindreflectie voor iedereen.
+- Persoonlijke downloadbare PDF en lokale JSON-back-up.
+- Bestaande kaart, robots, nieuwsredactie, krant en Nederlandse browserstem behouden.
+- Migratie van eerder afgeronde opdrachten naar de eerste ronde; versieparameters voor actuele assets.
+
 ## 0.3.0 — Nieuwseditie 1 — 27 december 2026
 - Nieuwe ingang via TerAA JournAAl en De TerAAkrant.
 - JournalistAA in een realistische nieuwsuitzendstudio, Nederlandse browserspraak op verzoek, losse berichten, stopfunctie en transcript.
