@@ -2,7 +2,7 @@ import fs from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import {blank,sanitize} from '../js/storage.js';
 import {freshProgress,complete,startSecond,finishComparison} from '../js/scenario.js';
-import {renderJournaal,renderKrant,followupText,speechText} from '../js/news.js';
+import {renderJournaal,renderKrant,followupText,speechText,editionView} from '../js/news.js';
 const read=n=>fs.readFile(new URL('../data/'+n+'.json',import.meta.url),'utf8').then(JSON.parse);
 const [news,locaties,scenarios]=await Promise.all(['nieuws','locaties','scenarios'].map(read));
 const state=blank();
@@ -21,19 +21,20 @@ class MockElement {
   click(){this.onclick?.();this.events.click?.()}
 }
 const main=new MockElement('main');
-globalThis.location={search:''};
+globalThis.location={search:'?editie=1',assign(url){this.search=url.includes('?')?url.slice(url.indexOf('?')):''}};
 globalThis.document={querySelector:s=>selectorMap.get(s)||null,querySelectorAll:s=>s==='.bulletin-item'?buttons:[]};
 globalThis.window={addEventListener(){},print(){},speechSynthesis:{getVoices:()=>voices,speak:u=>{current=u;u.onstart?.()},cancel(){current=null}}};
 globalThis.SpeechSynthesisUtterance=class{constructor(t){this.text=t}};window.SpeechSynthesisUtterance=SpeechSynthesisUtterance;
 const ctx={main,news,locaties,scenarios,state,persist(){saved++},show(s){messages.push(s)},esc:s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'),modal:(title,body)=>{modalData={title,body}}};
 const el=s=>document.querySelector(s);
+const first=editionView(news,null,1),latest=editionView(news,null,null);assert.equal(latest.editie.nummer,2);assert.equal(first.items.length,3);assert.equal(latest.items.length,3);assert.equal(editionView(news,'buurthuis-01',2).editie.nummer,1);
 renderJournaal(ctx);
 assert.match(main.innerHTML,/TerAA JournAAl/);assert.match(main.innerHTML,/studio.webp/);assert.equal(buttons.length,3);
 assert(el('#tv-headline').textContent===news.items[0].titel);
 el('#play-all').click();
 const utterances=[];
 while(current){const u=current;utterances.push(u.text);assert.equal(u.lang,'nl-NL');assert.equal(u.voice.name,'Teststem');current=null;u.onend?.()}
-assert.deepEqual(utterances,[news.opening,...news.items.map(n=>n.journaal),news.closing].map(speechText));
+assert.deepEqual(utterances,[news.opening,...first.items.map(n=>n.journaal),news.closing].map(speechText));
 assert.equal(utterances[0],'Welkom bij het Terraa journaal. Mijn naam is Journalista. Dit is het nieuws uit Terraastad.');
 assert.match(utterances.at(-1),/Terraakrant/);
 assert.equal(speechText('TerAA JournAAl, JournalistAA, TerAAstad, De TerAAkrant, kAArel, AAdje, HendicAAp, straat, A A.'),'Terraa journaal, Journalista, Terraastad, De Terraakrant, karel, Adje, Hendicap, straat, A.');
@@ -45,6 +46,12 @@ el('#play-item').click();const stale=current;assert(stale.text===speechText(news
 el('#transcript').click();assert.match(modalData.body,/gemeenteplein/);
 voices=[{lang:'en-US',name:'English'}];el('#play-item').click();assert.match(el('#broadcast-status').textContent,/geen Nederlandse browserstem/);assert(el('#stop').disabled);
 voices=[{lang:'nl-NL',localService:true,default:true,name:'Teststem'}];
+el('#edition-select').onchange({target:{value:'2'}});assert.equal(location.search,'?editie=2');
+renderJournaal(ctx);assert.equal(buttons.length,3);assert.equal(el('#tv-headline').textContent,latest.items[0].titel);
+el('#play-all').click();const spoken2=[];
+while(current){const u=current;spoken2.push(u.text);current=null;u.onend?.();}
+assert.deepEqual(spoken2,[news.opening,...latest.items.map(n=>n.journaal),news.closing].map(speechText));
+assert.equal(Object.keys(state.news.listened).length,6);
 console.log('PASS news: AA-uitspraak genormaliseerd, volledige afspeellijst, losse nieuwsitems, stoppen, oude callbacks genegeerd, transcript en geen NL stem (gesimuleerde browser-API).');
 for(const item of news.items){
  location.search='?id='+item.id;renderKrant(ctx);assert(main.innerHTML.includes(item.titel));assert(main.innerHTML.includes('locatie='+item.locaties[0]+'&nieuws='+item.id));assert(main.innerHTML.includes('locatie='+item.locaties[1]+'&nieuws='+item.id));assert(state.news.opened[item.id]);
@@ -52,6 +59,7 @@ for(const item of news.items){
  assert.equal(followupText(s,p),null);const answer={choice:s.nodes.find(n=>n.type==='choice').keuzes[0].id,sources:[s.bronnen[0].id],argument:'Argument',reflection1:'Reflectie 1',reflection2:'Reflectie 2'};Object.assign(p,answer);complete(p,s);assert.equal(followupText(s,p),null);startSecond(p,s,{confirmed:true});Object.assign(p,answer);complete(p,s);p.explanations.final='Mijn eindreflectie';finishComparison(p,s);state.scenarios[s.id]=p;
  assert(followupText(s,p).effects.length>=2);renderKrant(ctx);el('#paper-followup').click();assert.match(modalData.body,/simulatie/);assert.match(modalData.body,/portfolio.html/);
 }
-location.search='';renderKrant(ctx);assert.match(main.innerHTML,/newspaper-cover/);for(const n of news.items)assert(main.innerHTML.includes('krant.html?id='+n.id));
-const restored=sanitize(state,locaties,scenarios);assert.equal(Object.keys(restored.news.opened).length,3);assert.equal(Object.keys(restored.news.listened).length,3);
-console.log('PASS: alle drie krantenartikelen, gekoppelde hoofd- en nevenlocaties, voorpagina, fictieve vervolgberichten en nieuwsvoortgang.');
+for(const edition of news.edities){location.search='?editie='+edition.nummer;renderKrant(ctx);assert.match(main.innerHTML,/newspaper-cover/);for(const n of news.items)assert.equal(main.innerHTML.includes('krant.html?id='+n.id),n.editie===edition.nummer);}
+location.search='';renderKrant(ctx);assert.match(main.innerHTML,/EDITIE 2/);
+const restored=sanitize(state,locaties,scenarios);assert.equal(Object.keys(restored.news.opened).length,6);assert.equal(Object.keys(restored.news.listened).length,6);
+console.log('PASS: alle zes krantenartikelen en twee edities, gekoppelde hoofd- en nevenlocaties, voorpagina, fictieve vervolgberichten en nieuwsvoortgang.');

@@ -134,7 +134,9 @@
         ],
         "bewijsstuk": "Een onderbouwd voorstel met geraadpleegde bronnen en reflectie."
       }
-    ]
+    ],
+    "dimensie": "Sociaal-maatschappelijk",
+    "toekomstThema": "Vrijheid en gelijkheid"
   },
   {
     "id": "plein-01",
@@ -279,7 +281,9 @@
         ],
         "bewijsstuk": "Een onderbouwd voorstel met geraadpleegde bronnen en reflectie."
       }
-    ]
+    ],
+    "dimensie": "Politiek-juridisch",
+    "toekomstThema": "Macht en besluitvorming"
   },
   {
     "id": "bericht-01",
@@ -424,6 +428,464 @@
         ],
         "bewijsstuk": "Een onderbouwd voorstel met geraadpleegde bronnen en reflectie."
       }
-    ]
+    ],
+    "dimensie": "Sociaal-maatschappelijk",
+    "toekomstThema": "Maatschappijvisies en maatschappelijke vraagstukken"
+  },
+  {
+    "id": "rooster-01",
+    "versie": 1,
+    "locatieId": "werk",
+    "niveau": "Mbo 2 · verdieping mogelijk",
+    "titel": "Vast rooster of flexibel werken?",
+    "dimensie": "Economisch",
+    "toekomstThema": "Individu en groep",
+    "duur": "15–20 min",
+    "leerdoelen": [
+      "Belangen van werknemers en werkgever herkennen",
+      "Zekerheid, inkomen en bedrijfsbelang afwegen",
+      "Eerlijke en duidelijke werkafspraken formuleren",
+      "Met bronnen een economisch dilemma onderbouwen"
+    ],
+    "startNode": "situatie",
+    "hints": {
+      "context": "Denk aan inkomen, voorspelbaarheid, klanten en mensen die werk met school combineren.",
+      "sources": "Welke informatie is feitelijk? Welke kosten of uren zijn nog onbekend?",
+      "choice": "Verdedig een voorstel zonder te doen alsof één belang voor iedereen hetzelfde is.",
+      "outcome": "Wat gebeurt er als veel of weinig mensen vrijwillig extra willen werken?",
+      "end": "Noem een concrete afspraak die duidelijkheid of eerlijkheid bevordert."
+    },
+    "bronnen": [
+      {
+        "id": "bron-1",
+        "titel": "Fictief overzicht serviceaanvragen",
+        "type": "Fictief document",
+        "tekst": "Het serviceteam heeft acht medewerkers. De meeste aanvragen zijn op maandag en vrijdag. Op andere dagen wisselt het aantal aanvragen. Het bedrijf weet nog niet hoeveel extra werkuren echt nodig zijn."
+      },
+      {
+        "id": "bron-2",
+        "titel": "Reacties van medewerkers",
+        "type": "Fictieve getuigenissen",
+        "tekst": "AAdje: “Ik wil mijn werktijden vooraf kennen, zodat ik mijn afspraken kan plannen.” Een collega: “Soms wil ik juist een extra dienst kunnen kiezen.” Niet alle medewerkers zijn in dit gesprek aan het woord geweest."
+      },
+      {
+        "id": "bron-3",
+        "titel": "Voorstel van de werkgever",
+        "type": "Fictief document",
+        "tekst": "OndernemAAr wil op drukke dagen voldoende medewerkers. Hij ziet een vast rooster, vrijwillige extra diensten of een combinatie als mogelijkheden. De kosten en de bestaande arbeidsafspraken moeten vóór een besluit worden uitgezocht."
+      }
+    ],
+    "nodes": [
+      {
+        "id": "situatie",
+        "type": "context",
+        "spreker": "klaas",
+        "tekst": "Het servicebedrijf van OndernemAAr krijgt op sommige dagen onverwacht veel aanvragen. Werknemers willen weten wanneer ze moeten werken. Het bedrijf vraagt het Werkcentrum om advies over een nieuw rooster.",
+        "nextNode": "onderzoek"
+      },
+      {
+        "id": "onderzoek",
+        "type": "sources",
+        "spreker": "aadje",
+        "tekst": "AAdje werkt in het serviceteam. Hij wil op tijd weten wanneer hij werkt, zodat hij zijn school, werk en privéafspraken kan combineren. OndernemAAr wil ook klanten op drukke dagen helpen. Bekijk hun informatie.",
+        "nextNode": "keuze"
+      },
+      {
+        "id": "keuze",
+        "type": "choice",
+        "spreker": "ondernemaar",
+        "tekst": "Welk rooster adviseer je? Gebruik een bron en bespreek wat jouw keuze betekent voor medewerkers én klanten.",
+        "keuzes": [
+          {
+            "id": "vast",
+            "label": "Maak een vast rooster voor alle medewerkers",
+            "nextNode": "gevolg-vast",
+            "gevolgen": [
+              "Medewerkers hebben meer zekerheid over hun werktijden.",
+              "Bij onverwachte drukte kan het lastig zijn klanten direct te helpen.",
+              "De benodigde bezetting moet vooraf goed worden ingeschat."
+            ],
+            "feedback": "Je geeft voorspelbaarheid voorrang. Bespreek hoe het bedrijf onverwachte drukte eerlijk kan opvangen."
+          },
+          {
+            "id": "flex",
+            "label": "Bied wisselende diensten aan op vrijwillige basis",
+            "nextNode": "gevolg-flex",
+            "gevolgen": [
+              "Medewerkers kunnen zelf aangeven welke extra diensten passen.",
+              "De bezetting kan beter aansluiten bij drukte.",
+              "Niet iedereen kan altijd extra werken; heldere afspraken blijven nodig."
+            ],
+            "feedback": "Je kiest voor flexibiliteit met keuzevrijheid. Denk na over wat er gebeurt als niet genoeg collega’s beschikbaar zijn."
+          },
+          {
+            "id": "mix",
+            "label": "Combineer vaste basisuren met vrijwillige extra diensten",
+            "nextNode": "gevolg-mix",
+            "gevolgen": [
+              "De basisuren geven meer zekerheid.",
+              "Extra diensten kunnen drukte helpen opvangen.",
+              "Er is overleg nodig over een eerlijke verdeling van extra uren."
+            ],
+            "feedback": "Je probeert zekerheid en flexibiliteit te combineren. Leg uit hoe je voorkomt dat dezelfde medewerkers steeds extra werk krijgen."
+          },
+          {
+            "id": "eigen",
+            "label": "Stel een eigen oplossing voor",
+            "nextNode": "gevolg-eigen",
+            "gevolgen": [
+              "Onderzoek de gevolgen van jouw voorstel voor verschillende betrokkenen.",
+              "Bedenk welke informatie, afspraken en voorwaarden nog nodig zijn."
+            ],
+            "feedback": "Een eigen oplossing kan passend zijn. Leg uit welk belang je kiest, wie mogelijk nadeel ondervindt en hoe je dat meeweegt."
+          }
+        ]
+      },
+      {
+        "id": "gevolg-vast",
+        "type": "outcome",
+        "spreker": "ondernemaar",
+        "nextNode": "reflectie"
+      },
+      {
+        "id": "gevolg-flex",
+        "type": "outcome",
+        "spreker": "ondernemaar",
+        "nextNode": "reflectie"
+      },
+      {
+        "id": "gevolg-mix",
+        "type": "outcome",
+        "spreker": "ondernemaar",
+        "nextNode": "reflectie"
+      },
+      {
+        "id": "gevolg-eigen",
+        "type": "outcome",
+        "spreker": "ondernemaar",
+        "nextNode": "reflectie"
+      },
+      {
+        "id": "reflectie",
+        "type": "end",
+        "spreker": "klaas",
+        "tekst": "Er is geen perfecte keuze. Het gaat om jouw afweging, onderbouwing en wat je nog wilt onderzoeken.",
+        "reflectievragen": [
+          "Welk belang van een medewerker én van de werkgever speelde mee in jouw keuze?",
+          "Welke afspraak zou jij op papier willen zien voordat het rooster ingaat? Waarom?"
+        ],
+        "bewijsstuk": "Een onderbouwd voorstel met geraadpleegde bronnen en reflectie."
+      }
+    ],
+    "docent": {
+      "stelling": "Geef medewerkers liever vaste werktijden dan een wisselend rooster.",
+      "voor": "Vaste tijden geven medewerkers meer zekerheid en maken plannen makkelijker.",
+      "tegen": "Vrijwillige flexibiliteit kan medewerkers keuzevrijheid geven en helpen bij onverwachte drukte.",
+      "rollen": "Werknemers, werkgever, klanten en het Werkcentrum"
+    }
+  },
+  {
+    "id": "telefoon-01",
+    "versie": 1,
+    "locatieId": "zorg",
+    "niveau": "Mbo 2 · verdieping mogelijk",
+    "titel": "Een telefoonvrije ontmoetingsavond?",
+    "dimensie": "Vitaal burgerschap",
+    "toekomstThema": "Individu en groep",
+    "duur": "15–20 min",
+    "leerdoelen": [
+      "Reflecteren op eigen digitaal gedrag en welzijn",
+      "Sociale contacten, concentratie en keuzevrijheid afwegen",
+      "Rekening houden met verschillende behoeften",
+      "Een haalbare gezamenlijke afspraak formuleren"
+    ],
+    "startNode": "situatie",
+    "hints": {
+      "context": "Denk aan aandacht, contact, bereikbaarheid en toegankelijkheid.",
+      "sources": "Een ervaring van één jongere bewijst niet dat alle jongeren hetzelfde ervaren.",
+      "choice": "Maak een afspraak die rekening houdt met mensen die een telefoon nodig hebben.",
+      "outcome": "Denk ook aan nadelen voor mensen die niet voor jouw voorstel kiezen.",
+      "end": "Gebruik geen echte persoonlijke gezondheidsgegevens. Bespreek de situatie in de fictieve groep."
+    },
+    "bronnen": [
+      {
+        "id": "bron-1",
+        "titel": "Opzet ontmoetingsavond",
+        "type": "Fictief document",
+        "tekst": "De avond duurt twee uur. Jongeren kunnen een spel doen, praten of samen iets maken. Deelname is vrijwillig. Begeleiders stellen voor om afspraken over telefoongebruik te maken; die afspraken zijn nog niet vastgesteld."
+      },
+      {
+        "id": "bron-2",
+        "titel": "Reacties van jongeren",
+        "type": "Fictieve getuigenissen",
+        "tekst": "Een deelnemer: “Ik vind het fijn als we elkaar echt aankijken.” AAdje: “Soms moet ik bereikbaar zijn of heb ik mijn telefoon nodig.” sAAm wijst erop dat een vertaalapp iemand kan helpen mee te doen. Het zijn voorbeelden, geen onderzoek naar alle jongeren."
+      },
+      {
+        "id": "bron-3",
+        "titel": "Aanpak van de organisatie",
+        "type": "Fictief voorstel",
+        "tekst": "De organisatie overweegt een grotendeels telefoonvrije activiteit, een vrijwillige telefoonpauze of een aparte rustige plek. Ze wil uitzonderingen bespreken voor bijvoorbeeld bereikbaarheid, vertalen of toegankelijkheid. Het effect op welzijn is nog niet onderzocht."
+      }
+    ],
+    "nodes": [
+      {
+        "id": "situatie",
+        "type": "context",
+        "spreker": "klaas",
+        "tekst": "Het Gezondheidscentrum organiseert samen met sAAm een vrije ontmoetingsavond voor jongeren. Sommige deelnemers willen minder afleiding door telefoons. Anderen gebruiken hun telefoon voor contact, route-informatie of vertalen. De organisatie twijfelt over de huisregels.",
+        "nextNode": "onderzoek"
+      },
+      {
+        "id": "onderzoek",
+        "type": "sources",
+        "spreker": "aadje",
+        "tekst": "sAAm wil dat iedereen mee kan doen en zich prettig voelt. Hij vraagt jongeren welke afspraken helpen om elkaar aandacht te geven, zonder mensen die hun telefoon nodig hebben buiten te sluiten.",
+        "nextNode": "keuze"
+      },
+      {
+        "id": "keuze",
+        "type": "choice",
+        "spreker": "saam",
+        "tekst": "Welke afspraak zou jij voor de ontmoetingsavond maken? Onderbouw je voorstel met een bron en denk aan verschillende jongeren.",
+        "keuzes": [
+          {
+            "id": "vrij",
+            "label": "Spreek af: telefoons weg tijdens de gezamenlijke activiteit",
+            "nextNode": "gevolg-vrij",
+            "gevolgen": [
+              "Er kan meer aandacht zijn voor het gesprek.",
+              "Sommige deelnemers hebben een uitzondering nodig om mee te kunnen doen.",
+              "Begeleiders moeten afspraken zorgvuldig en respectvol uitleggen."
+            ],
+            "feedback": "Je kiest een duidelijke gezamenlijke afspraak. Denk na over uitzonderingen en hoe mensen die nodig hebben niet buiten de groep vallen."
+          },
+          {
+            "id": "pauze",
+            "label": "Laat iedereen vrijwillig een telefoonpauze kiezen",
+            "nextNode": "gevolg-pauze",
+            "gevolgen": [
+              "Deelnemers behouden keuzevrijheid.",
+              "Een deel van de groep kan de telefoon blijven gebruiken.",
+              "Het gesprek over aandacht en welzijn blijft belangrijk."
+            ],
+            "feedback": "Je geeft deelnemers verantwoordelijkheid. Hoe nodig je ook anderen uit om mee te doen, zonder druk?"
+          },
+          {
+            "id": "zones",
+            "label": "Richt een rustige zone in naast een gewone ontmoetingsplek",
+            "nextNode": "gevolg-zones",
+            "gevolgen": [
+              "Jongeren kunnen kiezen waar ze zich prettig voelen.",
+              "De organisatie heeft ruimte en heldere afspraken nodig.",
+              "De groep kan zich verdelen over twee plekken."
+            ],
+            "feedback": "Je maakt verschillende behoeften mogelijk. Bespreek hoe de deelnemers toch gezamenlijk activiteiten kunnen doen."
+          },
+          {
+            "id": "eigen",
+            "label": "Stel een eigen oplossing voor",
+            "nextNode": "gevolg-eigen",
+            "gevolgen": [
+              "Onderzoek de gevolgen van jouw voorstel voor verschillende betrokkenen.",
+              "Bedenk welke informatie, afspraken en voorwaarden nog nodig zijn."
+            ],
+            "feedback": "Een eigen oplossing kan passend zijn. Leg uit welk belang je kiest, wie mogelijk nadeel ondervindt en hoe je dat meeweegt."
+          }
+        ]
+      },
+      {
+        "id": "gevolg-vrij",
+        "type": "outcome",
+        "spreker": "saam",
+        "nextNode": "reflectie"
+      },
+      {
+        "id": "gevolg-pauze",
+        "type": "outcome",
+        "spreker": "saam",
+        "nextNode": "reflectie"
+      },
+      {
+        "id": "gevolg-zones",
+        "type": "outcome",
+        "spreker": "saam",
+        "nextNode": "reflectie"
+      },
+      {
+        "id": "gevolg-eigen",
+        "type": "outcome",
+        "spreker": "saam",
+        "nextNode": "reflectie"
+      },
+      {
+        "id": "reflectie",
+        "type": "end",
+        "spreker": "klaas",
+        "tekst": "Er is geen perfecte keuze. Het gaat om jouw afweging, onderbouwing en wat je nog wilt onderzoeken.",
+        "reflectievragen": [
+          "Welke invloed kunnen gezamenlijke afspraken over telefoons hebben op contact en welzijn?",
+          "Hoe zou jij iemand helpen mee te doen die de telefoon echt nodig heeft?"
+        ],
+        "bewijsstuk": "Een onderbouwd voorstel met geraadpleegde bronnen en reflectie."
+      }
+    ],
+    "docent": {
+      "stelling": "Tijdens de gezamenlijke jongerenactiviteit blijven telefoons weg, met passende uitzonderingen.",
+      "voor": "Een duidelijke afspraak kan afleiding beperken en gezamenlijk contact ondersteunen.",
+      "tegen": "Een telefoon kan nodig zijn om mee te doen, bereikbaar te zijn of informatie te begrijpen.",
+      "rollen": "Jongeren met verschillende behoeften, sAAm en begeleiders"
+    }
+  },
+  {
+    "id": "camera-01",
+    "versie": 1,
+    "locatieId": "veiligheid",
+    "niveau": "Mbo 2 · verdieping mogelijk",
+    "titel": "Camera’s bij de fietsenstalling?",
+    "dimensie": "Politiek-juridisch",
+    "toekomstThema": "Macht en besluitvorming",
+    "duur": "15–20 min",
+    "leerdoelen": [
+      "Veiligheid en privacy als belangen herkennen",
+      "Inspraak, besluitvorming en zeggenschap bespreken",
+      "Feiten, vermoedens en verwachtingen onderscheiden",
+      "Een proportioneel voorstel onderbouwen"
+    ],
+    "startNode": "situatie",
+    "hints": {
+      "context": "Denk aan fietsers, omwonenden, politie en bezoekers.",
+      "sources": "Een melding betekent niet automatisch dat een diefstal of dader is vastgesteld.",
+      "choice": "Weeg veiligheid af tegen privacy; doe geen uitspraken over daders.",
+      "outcome": "Welke aannames over de werking van het voorstel moeten nog worden onderzocht?",
+      "end": "Benoem de informatie die de raad nodig heeft en wie je wilt raadplegen."
+    },
+    "bronnen": [
+      {
+        "id": "bron-1",
+        "titel": "Fictief meldingenoverzicht",
+        "type": "Fictief document",
+        "tekst": "De gemeente ontving in één maand vier meldingen van vermiste fietsen bij de openbare stalling. De omstandigheden zijn nog niet voor alle meldingen duidelijk. De meldingen geven geen bewijs dat specifieke personen verantwoordelijk zijn."
+      },
+      {
+        "id": "bron-2",
+        "titel": "Reacties van bewoners",
+        "type": "Fictieve getuigenissen",
+        "tekst": "Een fietser: “Ik wil mijn fiets veilig kunnen stallen.” Een andere inwoner: “Ik wil niet onnodig worden gefilmd als ik naar huis loop.” Beide reacties zijn persoonlijke belangen, geen bewijs dat een maatregel wel of niet werkt."
+      },
+      {
+        "id": "bron-3",
+        "titel": "Voorlopige gemeentelijke notitie",
+        "type": "Fictief voorstel",
+        "tekst": "De gemeente onderzoekt of aanpassingen aan de stalling, beheer of toezicht kunnen helpen. Cameratoezicht is een mogelijke optie, maar vóór een besluit moeten noodzaak, privacy, alternatieven en geldende regels worden beoordeeld. Er is nog niets goedgekeurd."
+      }
+    ],
+    "nodes": [
+      {
+        "id": "situatie",
+        "type": "context",
+        "spreker": "klaas",
+        "tekst": "Bij de openbare fietsenstalling zijn in een maand vier fietsen als vermist gemeld. Enkele inwoners vragen de gemeente om cameratoezicht. Andere inwoners zijn bezorgd over hun privacy. De raad wil eerst horen welke aanpak inwoners passend vinden.",
+        "nextNode": "onderzoek"
+      },
+      {
+        "id": "onderzoek",
+        "type": "sources",
+        "spreker": "democraat",
+        "tekst": "AgAAnt wil dat iedereen veilig naar huis kan. DemocrAAt wil de verschillende belangen horen, waaronder privacy. Vier meldingen betekenen nog niet dat we precies weten wat er met de fietsen is gebeurd.",
+        "nextNode": "keuze"
+      },
+      {
+        "id": "keuze",
+        "type": "choice",
+        "spreker": "agent",
+        "tekst": "Welk voorstel adviseer jij de gemeente? Gebruik een bron en weeg het belang van veiligheid én privacy.",
+        "keuzes": [
+          {
+            "id": "toezicht",
+            "label": "Onderzoek beperkt cameratoezicht als mogelijke proef",
+            "nextNode": "gevolg-toezicht",
+            "gevolgen": [
+              "Bij voldoende onderbouwing kan toezicht bijdragen aan het veiligheidsgevoel.",
+              "Beeldopnamen kunnen de privacy van bezoekers raken.",
+              "De raad moet noodzaak, voorwaarden, alternatieven en effecten eerst toetsen."
+            ],
+            "feedback": "Je kiest onderzoek naar toezicht. Leg uit wanneer je het nodig vindt en welke vragen je over privacy en rechten beantwoord wilt hebben."
+          },
+          {
+            "id": "beheer",
+            "label": "Verbeter eerst de stalling en het beheer zonder camera’s",
+            "nextNode": "gevolg-beheer",
+            "gevolgen": [
+              "Er worden geen camerabeelden verzameld door dit voorstel.",
+              "Een beter beheerde stalling kan het veiligheidsgevoel verbeteren.",
+              "Het effect op de meldingen is onzeker en moet worden onderzocht."
+            ],
+            "feedback": "Je begint met een alternatief zonder camera’s. Bespreek hoe je onderzoekt of dat voldoende helpt."
+          },
+          {
+            "id": "overleg",
+            "label": "Laat eerst onderzoek doen en organiseer inspraak",
+            "nextNode": "gevolg-overleg",
+            "gevolgen": [
+              "Meer inwoners kunnen hun ervaringen en belangen delen.",
+              "De raad krijgt mogelijk betere informatie over alternatieven.",
+              "Een besluit en eventuele verbetering kunnen langer duren."
+            ],
+            "feedback": "Je kiest voor inspraak en onderzoek. Geef ook aan wat de gemeente in de tussentijd voor gebruikers kan doen."
+          },
+          {
+            "id": "eigen",
+            "label": "Stel een eigen oplossing voor",
+            "nextNode": "gevolg-eigen",
+            "gevolgen": [
+              "Onderzoek de gevolgen van jouw voorstel voor verschillende betrokkenen.",
+              "Bedenk welke informatie, afspraken en voorwaarden nog nodig zijn."
+            ],
+            "feedback": "Een eigen oplossing kan passend zijn. Leg uit welk belang je kiest, wie mogelijk nadeel ondervindt en hoe je dat meeweegt."
+          }
+        ]
+      },
+      {
+        "id": "gevolg-toezicht",
+        "type": "outcome",
+        "spreker": "agent",
+        "nextNode": "reflectie"
+      },
+      {
+        "id": "gevolg-beheer",
+        "type": "outcome",
+        "spreker": "agent",
+        "nextNode": "reflectie"
+      },
+      {
+        "id": "gevolg-overleg",
+        "type": "outcome",
+        "spreker": "agent",
+        "nextNode": "reflectie"
+      },
+      {
+        "id": "gevolg-eigen",
+        "type": "outcome",
+        "spreker": "agent",
+        "nextNode": "reflectie"
+      },
+      {
+        "id": "reflectie",
+        "type": "end",
+        "spreker": "klaas",
+        "tekst": "Er is geen perfecte keuze. Het gaat om jouw afweging, onderbouwing en wat je nog wilt onderzoeken.",
+        "reflectievragen": [
+          "Welk belang heeft iemand die anders denkt over privacy of veiligheid dan jij?",
+          "Welke voorwaarde moet volgens jou gelden voordat de gemeente een besluit neemt? Waarom?"
+        ],
+        "bewijsstuk": "Een onderbouwd voorstel met geraadpleegde bronnen en reflectie."
+      }
+    ],
+    "docent": {
+      "stelling": "Onderzoek een beperkte proef met cameratoezicht bij de fietsenstalling.",
+      "voor": "Toezicht kan het veiligheidsgevoel ondersteunen als noodzaak en werking goed zijn onderbouwd.",
+      "tegen": "Opnamen kunnen privacy raken; alternatieven zonder camera’s zijn nog niet onderzocht.",
+      "rollen": "Fietsers, omwonenden, AgAAnt en raadsleden"
+    }
   }
 ]

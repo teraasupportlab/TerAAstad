@@ -1,5 +1,17 @@
 # Wijzigingslog
 
+## 0.5.0 — Vier dimensies, zes dilemma’s — 27 december 2026
+- Drie nieuwe dilemma’s met acht nieuwe lesdia’s per dilemma en docentnotities: werkroosters, telefoonvrije ontmoetingsavond en cameratoezicht.
+- Twee nieuws­edities, ieder drie berichten, met de nieuwste editie als standaard. Oud nieuws blijft bereikbaar.
+- Alle vier bestaande burgerschapsdimensies vertegenwoordigd; primaire dimensie zichtbaar in scenariokeuze, docentmenu en PDF. Voorgenomen toekomstige thema’s als aanvullende koppeling.
+- Alle zes stads­locaties hebben een volledig dilemma; lokale voortgang, Shift en browserspraak behouden.
+- Update bevat uitsluitend nieuwe en gewijzigde bestanden, zonder verwijderingen.
+
+## 0.4.3 — Publicatiecontrole — 27 december 2026
+- Versienummer zichtbaar op het welkomstscherm; expliciete cacheversie voor alle HTML-pagina’s.
+- Shift-sneltoets luistert ook naar beide fysieke Shift-toetscodes en vangt de toetsen af voordat andere bediening dat kan verhinderen.
+- De docentenlinks blijven verwijderd uit alle leerlingpagina’s.
+
 ## 0.4.2 — Docent via Shift — 27 december 2026
 - Aparte docentenpagina via een losse druk op Shift in het welkomstscherm. Docentenlinks zijn uit het studentenmenu en het tussenscherm verwijderd.
 - TerAA wordt voorgelezen als terraa, ook in samengestelde merknamen.

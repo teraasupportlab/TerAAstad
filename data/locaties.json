@@ -31,7 +31,9 @@
     "kleur": "#8caee6",
     "intro": "Hier kunnen inwoners een melding doen en vragen stellen over veiligheid.",
     "vraag": "Waarom is het belangrijk om feiten en vermoedens uit elkaar te houden?",
-    "scenarioIds": []
+    "scenarioIds": [
+      "camera-01"
+    ]
   },
   {
     "id": "wonen",
@@ -65,7 +67,9 @@
     "kleur": "#ffc581",
     "intro": "Hier denken inwoners na over werk, geld, talenten en eerlijke afspraken.",
     "vraag": "Wat vind jij belangrijk bij afspraken tussen een werkgever en een werknemer?",
-    "scenarioIds": []
+    "scenarioIds": [
+      "rooster-01"
+    ]
   },
   {
     "id": "zorg",
@@ -81,7 +85,9 @@
     "kleur": "#9de1ba",
     "intro": "In deze wijk helpen inwoners elkaar om te leren, fit te blijven en hulp te vinden.",
     "vraag": "Wat maakt het makkelijker om hulp te vragen als je die nodig hebt?",
-    "scenarioIds": []
+    "scenarioIds": [
+      "telefoon-01"
+    ]
   },
   {
     "id": "media",

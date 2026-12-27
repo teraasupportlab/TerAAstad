@@ -1,7 +1,7 @@
-import {portfolioText, isDone} from './scenario.js?v=0.4.2';
+import {portfolioText, isDone} from './scenario.js?v=0.5.0';
 export async function createPortfolioPdf(s,p,locatie,news){
  if(!isDone(p))throw Error('Rond eerst alle lesfasen af.');
- const {default:pdf}=await import('./vendor/pdf-lib.mjs?v=0.4.2');
+ const {default:pdf}=await import('./vendor/pdf-lib.mjs?v=0.5.0');
  const {PDFDocument,StandardFonts,rgb}=pdf,doc=await PDFDocument.create();
  doc.setTitle('BurgerschAAp — '+s.titel);doc.setSubject('Portfolio TerAAstad');doc.setCreator('BurgerschAAp');
  const regular=await doc.embedFont(StandardFonts.Helvetica),bold=await doc.embedFont(StandardFonts.HelveticaBold);

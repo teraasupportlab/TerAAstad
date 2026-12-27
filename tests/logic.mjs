@@ -8,7 +8,9 @@ const root=new URL('../',import.meta.url);
 for(const data of [robots,locaties,scenarios])assert.equal(data.length,new Set(data.map(x=>x.id)).size);
 for(const r of robots){await fs.access(new URL(r.afbeelding,root));assert(r.naam&&r.bio&&r.beroep);for(const rel of r.relaties)assert(robots.some(x=>x.id===rel))}
 await fs.access(new URL('assets/logo/ter-aa-logo.png',root));
-assert.equal(locaties.length,6);assert.equal(scenarios.length,3);
+assert.equal(locaties.length,6);assert.equal(scenarios.length,6);
+assert.deepEqual(new Set(scenarios.map(s=>s.dimensie)),new Set(["Politiek-juridisch","Economisch","Sociaal-maatschappelijk","Vitaal burgerschap"]));
+assert(scenarios.every(s=>s.toekomstThema));
 for(const l of locaties){await fs.access(new URL(l.afbeelding,root));assert(robots.some(r=>r.id===l.robotId));assert(l.positie.x>=0&&l.positie.x<=100&&l.positie.y>=0&&l.positie.y<=100);for(const id of l.scenarioIds)assert(scenarios.some(s=>s.id===id))}
 for(const f of ['index.html','stad.html','scenario.html','portfolio.html','journaal.html','krant.html','docent.html']){
  const content=await fs.readFile(new URL(f,root),'utf8');
@@ -22,7 +24,7 @@ const rectangles=locaties.map(l=>({id:l.id,left:l.positie.x-14,right:l.positie.x
 for(const r of rectangles)assert(r.left>=0&&r.right<=100&&r.top>=0&&r.bottom<=100);
 for(let i=0;i<rectangles.length;i++)for(let j=i+1;j<rectangles.length;j++){const a=rectangles[i],b=rectangles[j];assert(a.right<=b.left||b.right<=a.left||a.bottom<=b.top||b.bottom<=a.top,'Klikgebieden overlappen: '+a.id+' / '+b.id)}
 console.log('PASS: kaartbestand en zes niet-overlappende klikgebieden binnen kaartgrenzen.');
-const news=await read('nieuws');assert.equal(news.items.length,scenarios.length);
+const news=await read('nieuws');assert.equal(news.edities.length,2);for(const editie of news.edities)assert.equal(news.items.filter(n=>n.editie===editie.nummer).length,3);assert.equal(news.items.length,scenarios.length);
 assert.equal(new Set(news.items.map(x=>x.id)).size,news.items.length);
 for(const item of news.items){
  const s=scenarios.find(x=>x.id===item.id);assert(s&&item.locaties[0]===s.locatieId);assert(item.journaal&&item.alinea.length>=3&&item.titel);await fs.access(new URL(item.foto,root));
@@ -62,7 +64,7 @@ for(const s of scenarios){
   assert(!finishComparison(progress,s));progress.explanations.final='Ik heb de andere standpunten gehoord en mijn argumentatie bijgesteld.';
   assert(finishComparison(progress,s));assert(isDone(progress));
   const clean=S.sanitize(JSON.parse(JSON.stringify(data)),locaties,scenarios);assert(isDone(clean.scenarios[s.id]));assert.deepEqual(clean.scenarios[s.id].firstRound,first);assert.deepEqual(clean.scenarios[s.id].secondRound,progress.secondRound);
-  const report=portfolioText(s,clean.scenarios[s.id],locaties.find(l=>l.id===s.locatieId));for(const q of [choice.label,next.label,first.argument,progress.argument,progress.explanations.final,'Gedeelde hoogste uitslag'])assert(report.includes(q));
+  const report=portfolioText(s,clean.scenarios[s.id],locaties.find(l=>l.id===s.locatieId));for(const q of [choice.label,next.label,first.argument,progress.argument,progress.explanations.final,'Burgerschapsdimensie: '+s.dimensie,'Aansluitend thema (voorgenomen nieuwe eisen): '+s.toekomstThema,'Gedeelde hoogste uitslag'])assert(report.includes(q));
   console.log('PASS twee rondes + vergelijking + portfolio: '+s.id+' / '+choice.id);
   const legacy=S.blank();legacy.scenarios[s.id]={...first,version:s.versie,node:'reflectie',status:'completed'};
   const migrated=S.sanitize(legacy,locaties,scenarios).scenarios[s.id];assert.equal(migrated.status,'class');assert.deepEqual(migrated.firstRound,first);
@@ -74,4 +76,4 @@ for(const s of scenarios){
  same.explanations.final='Ik hoorde andere argumenten maar blijf bij mijn afweging.';assert(finishComparison(same,s));
 }
 assert.throws(()=>S.sanitize(null,locaties,scenarios));
-console.log('PASS: alle 12 keuzeroutes, migratie oude voortgang, gelijkspel, lege tweede ronde, verplichte verschillen en ongewijzigde antwoorden.');
+console.log('PASS: alle 24 keuzeroutes, migratie oude voortgang, gelijkspel, lege tweede ronde, verplichte verschillen en ongewijzigde antwoorden.');
