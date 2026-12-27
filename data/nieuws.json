@@ -21,7 +21,7 @@
       "foto": "assets/nieuws/buurthuis.webp",
       "fotoAlt": "De ingang van een modern bakstenen buurthuis; drie treden leiden naar de deur.",
       "fotoBijschrift": "Fictieve impressie van het buurthuis in TerAAstad.",
-      "journaal": "We beginnen bij het buurthuis. De spelavond is populair, maar bij de ingang liggen drie treden. Hendicaap wil graag zelfstandig naar binnen. De vereniging heeft zesduizend euro beschikbaar en bekijkt verschillende oplossingen. Hoe kan iedereen meedoen, zonder dat andere activiteiten in de knel komen? De buurtvereniging vraagt inwoners om mee te denken.",
+      "journaal": "Bij het buurthuis is er nieuws. De spelavond is populair, maar bij de ingang liggen drie treden. Hendicaap wil graag zelfstandig naar binnen. De vereniging heeft zesduizend euro beschikbaar en bekijkt verschillende oplossingen. Hoe kan iedereen meedoen, zonder dat andere activiteiten in de knel komen? De buurtvereniging vraagt inwoners om mee te denken.",
       "alinea": [
         "TERAASTAD – De buurtvereniging wil onderzoeken hoe het buurthuis beter bereikbaar kan worden. De publieke ingang heeft drie treden. Bezoekers die moeite hebben met traplopen vragen volgens het buurtverslag regelmatig om hulp. Het is niet bekend hoeveel mensen het buurthuis daardoor vermijden.",
         "Voor een aanpassing is in dit fictieve verhaal € 6.000 beschikbaar. Een vaste hellingbaan wordt voorlopig geschat op € 5.000. Een passende tijdelijke oplossing kost naar schatting € 1.500; onderzoek en overleg € 500. De bedragen zijn nog niet definitief en veiligheid moet worden gecontroleerd.",
@@ -33,7 +33,8 @@
       "bron": "Buurtverslag, fictieve begroting en reacties van inwoners.",
       "perspectieven": {
         "bestuur": "De raad kan bewoners helpen om hun vragen en voorstellen over toegang tot buurtvoorzieningen kenbaar te maken. Welke groep moet volgens jou worden geraadpleegd?"
-      }
+      },
+      "editie": 1
     },
     {
       "id": "plein-01",
@@ -47,7 +48,7 @@
       "foto": "assets/stad/terAAstad.webp",
       "fotoAlt": "Vogelvlucht van de fictieve stad met gemeentehuis en openbaar groen.",
       "fotoBijschrift": "TerAAstad, fictieve stadsimpressie.",
-      "journaal": "Dan naar het gemeenteplein. De gemeente wil het plein vernieuwen. Er liggen acht parkeerplaatsen in het projectgebied, maar bewoners vragen ook om meer bomen, schaduw en ruimte om elkaar te ontmoeten. Een ondernemer maakt zich zorgen over de bereikbaarheid. De raad heeft nog geen besluit genomen en vraagt inwoners om hun mening.",
+      "journaal": "Vandaag nieuws over het gemeenteplein. De gemeente wil het plein vernieuwen. Er liggen acht parkeerplaatsen in het projectgebied, maar bewoners vragen ook om meer bomen, schaduw en ruimte om elkaar te ontmoeten. Een ondernemer maakt zich zorgen over de bereikbaarheid. De raad heeft nog geen besluit genomen en vraagt inwoners om hun mening.",
       "alinea": [
         "TERAASTAD – De gemeente onderzoekt een nieuwe inrichting van het plein. In het projectgebied liggen acht parkeerplaatsen. De raad kan die behouden of een deel van de ruimte gebruiken voor groen. De plannen zijn voorlopig; een parkeeronderzoek en toegankelijkheidscontrole moeten nog plaatsvinden.",
         "OndernemAAr verwacht dat sommige klanten minder vaak komen wanneer parkeren moeilijker wordt. Omzetgegevens over de gevolgen zijn niet beschikbaar. kAArel wil juist schaduw, bankjes en een plek waar buren elkaar kunnen spreken.",
@@ -59,7 +60,8 @@
       "bron": "Fictieve gemeentelijke notitie en twee interviews.",
       "perspectieven": {
         "werk": "OndernemAAr vreest dat sommige klanten minder vaak komen als parkeren moeilijker wordt. Dat is een verwachting. Welke gegevens zou jij nodig hebben om dat te onderzoeken?"
-      }
+      },
+      "editie": 1
     },
     {
       "id": "bericht-01",
@@ -73,7 +75,7 @@
       "foto": "assets/stad/terAAstad.webp",
       "fotoAlt": "Vogelvlucht van TerAAstad met gezondheidscentrum en nieuwsredactie.",
       "fotoBijschrift": "Fictieve stadsimpressie.",
-      "journaal": "Tot slot, er gaat een onbevestigd gerucht rond over sluiting van het gezondheidscentrum. De mededeling van het centrum zelf zegt iets anders: de ingang wordt tijdelijk verbouwd en bezoekers kunnen de zij-ingang gebruiken. Het centrum blijft volgens die mededeling open. Hoe informeren we bezorgde inwoners zonder het gerucht als feit te verspreiden? De nieuwsredactie wil jouw advies.",
+      "journaal": "Er gaat een onbevestigd gerucht rond over sluiting van het gezondheidscentrum. De mededeling van het centrum zelf zegt iets anders: de ingang wordt tijdelijk verbouwd en bezoekers kunnen de zij-ingang gebruiken. Het centrum blijft volgens die mededeling open. Hoe informeren we bezorgde inwoners zonder het gerucht als feit te verspreiden? De nieuwsredactie wil jouw advies.",
       "alinea": [
         "TERAASTAD – Op een fictief buurtplatform beweert een onbekende gebruiker dat het gezondheidscentrum volgende maand dicht zou gaan. Het bericht noemt geen controleerbare bron. Verschillende inwoners stellen vragen over hun afspraken.",
         "De mededeling van het centrum vermeldt een tijdelijke verbouwing van de ingang. Volgens de mededeling blijft het centrum open en gebruiken bezoekers tijdelijk de zij-ingang. Nadere informatie over de datum volgt. Er is geen bevestiging van een permanente sluiting.",
@@ -85,7 +87,107 @@
       "bron": "Fictief buurtbericht, mededeling van het centrum en interview.",
       "perspectieven": {
         "zorg": "sAAm is bezorgd over zijn afspraak. De mededeling van het centrum zegt dat de ingang tijdelijk wordt verbouwd en dat het centrum openblijft. Wat wil jij nog controleren?"
+      },
+      "editie": 1
+    },
+    {
+      "id": "rooster-01",
+      "editie": 2,
+      "rubriek": "Werk en inkomen",
+      "titel": "Medewerkers willen duidelijkheid over hun rooster",
+      "ondertitel": "Het Werkcentrum vraagt advies over vaste werktijden en flexibele diensten.",
+      "locaties": [
+        "werk",
+        "wonen"
+      ],
+      "foto": "assets/robots/OndernemAAr.png",
+      "fotoAlt": "OndernemAAr, robotpersonage en ondernemer",
+      "fotoBijschrift": "OndernemAAr, betrokken bij het fictieve servicebedrijf.",
+      "journaal": "Bij het Werkcentrum is discussie ontstaan over de werkroosters van een servicebedrijf. Het bedrijf heeft acht medewerkers en vooral op maandag en vrijdag veel aanvragen. Sommige medewerkers willen vooraf weten wanneer ze werken. Anderen willen graag vrijwillig extra diensten kiezen. OndernemAAr vraagt inwoners om advies. Hoe zorgen we voor eerlijke afspraken én voldoende hulp voor klanten?",
+      "alinea": [
+        "Het servicebedrijf heeft acht medewerkers. Vooral maandag en vrijdag zijn druk. De werkgever wil de bezetting aanpassen, maar het precieze aantal benodigde extra uren is nog onbekend.",
+        "AAdje wil zijn werk vooraf kunnen plannen. Een collega wil juist af en toe vrijwillig extra werken. Niet alle medewerkers zijn al geraadpleegd.",
+        "Het Werkcentrum bespreekt drie opties: een vast rooster, vrijwillige wisselende diensten of een combinatie. Kosten en bestaande afspraken worden onderzocht. Er is nog geen besluit."
+      ],
+      "citaat": "“Ik wil weten wanneer ik werk, zodat ik mijn afspraken kan plannen.”",
+      "citaatNaam": "AAdje, medewerker",
+      "vraag": "Welk rooster adviseer je? Gebruik een bron en bespreek wat jouw keuze betekent voor medewerkers én klanten.",
+      "bron": "Fictieve bronnen uit het bijbehorende dilemma: overzicht, reacties en voorlopig voorstel.",
+      "perspectieven": {
+        "wonen": "Ook bij het buurthuis organiseren vrijwilligers activiteiten naast school, werk en privéafspraken. Wat betekent een onverwachte roosterwijziging voor iemand die al andere afspraken heeft?"
       }
+    },
+    {
+      "id": "telefoon-01",
+      "editie": 2,
+      "rubriek": "Welzijn en samenleven",
+      "titel": "Moet de telefoon weg op de jongerenavond?",
+      "ondertitel": "Het Gezondheidscentrum zoekt afspraken over aandacht, contact en bereikbaarheid.",
+      "locaties": [
+        "zorg",
+        "media"
+      ],
+      "foto": "assets/robots/sAAm.png",
+      "fotoAlt": "sAAm, robotpersonage en taalcoach",
+      "fotoBijschrift": "sAAm denkt mee over deelname en welzijn in de fictieve stad.",
+      "journaal": "Nieuws uit het gezondheidscentrum. Daar begint binnenkort een ontmoetingsavond voor jongeren. Sommige jongeren willen tijdens het gesprek geen telefoons gebruiken. Anderen hebben hun telefoon nodig voor bereikbaarheid of om bijvoorbeeld een tekst te vertalen. De organisatie vraagt inwoners om advies. Welke afspraak helpt de groep zonder iemand buiten te sluiten?",
+      "alinea": [
+        "Het Gezondheidscentrum organiseert een vrijwillige ontmoetingsavond van twee uur. Jongeren kunnen spelen, praten en samen activiteiten doen. De begeleiders denken na over afspraken voor telefoongebruik.",
+        "Een deelnemer wil minder afleiding. Andere jongeren willen bereikbaar blijven of een vertaalapp gebruiken. De reacties geven verschillende behoeften weer; de organisatie heeft geen onderzoek naar effecten op welzijn gedaan.",
+        "Er zijn drie mogelijkheden: een gezamenlijke telefoonvrije activiteit met uitzonderingen, vrijwillige pauzes of verschillende ontmoetingszones. Er is nog geen besluit."
+      ],
+      "citaat": "“Sommige jongeren hebben hun telefoon juist nodig om mee te doen.”",
+      "citaatNaam": "sAAm, taalcoach",
+      "vraag": "Welke afspraak zou jij voor de ontmoetingsavond maken? Onderbouw je voorstel met een bron en denk aan verschillende jongeren.",
+      "bron": "Fictieve bronnen uit het bijbehorende dilemma: overzicht, reacties en voorlopig voorstel.",
+      "perspectieven": {
+        "media": "De nieuwsredactie weet dat telefoons ook informatie, contact en vertaalmogelijkheden geven. Hoe kun je aandacht voor elkaar bevorderen zonder digitale hulpmiddelen onmogelijk te maken?"
+      }
+    },
+    {
+      "id": "camera-01",
+      "editie": 2,
+      "rubriek": "Recht en veiligheid",
+      "titel": "Inwoners verdeeld over toezicht bij fietsenstalling",
+      "ondertitel": "De raad wil eerst de veiligheid, privacy en alternatieven bespreken.",
+      "locaties": [
+        "veiligheid",
+        "bestuur"
+      ],
+      "foto": "assets/robots/AgAAnt.png",
+      "fotoAlt": "AgAAnt, robotpersonage en politieagent",
+      "fotoBijschrift": "AgAAnt bespreekt de meldingen in de fictieve stad.",
+      "journaal": "Bij de openbare fietsenstalling zijn in een maand vier fietsen als vermist gemeld. De omstandigheden zijn nog niet allemaal duidelijk. Sommige inwoners vragen om cameratoezicht. Andere inwoners maken zich zorgen over hun privacy. De gemeente heeft nog niets besloten en vraagt eerst om advies over passende maatregelen.",
+      "alinea": [
+        "De gemeente heeft in één maand vier meldingen van vermiste fietsen ontvangen. De omstandigheden zijn nog niet voor alle meldingen duidelijk. Er is geen bewijs dat een specifieke persoon verantwoordelijk is.",
+        "Een aantal fietsers vraagt om toezicht. Andere inwoners willen niet onnodig worden gefilmd. AgAAnt en de gemeenteraad willen veiligheid en privacy meewegen.",
+        "De gemeente bekijkt toezicht, verbeteringen aan de stalling en beheer, of verder onderzoek met inspraak. Noodzaak, alternatieven, privacy en geldende regels moeten vóór een besluit worden beoordeeld."
+      ],
+      "citaat": "“Ik wil veilig kunnen stallen, maar ook weten wat er met mijn gegevens gebeurt.”",
+      "citaatNaam": "Fictieve buurtbewoner",
+      "vraag": "Welk voorstel adviseer jij de gemeente? Gebruik een bron en weeg het belang van veiligheid én privacy.",
+      "bron": "Fictieve bronnen uit het bijbehorende dilemma: overzicht, reacties en voorlopig voorstel.",
+      "perspectieven": {
+        "bestuur": "De raad moet ook luisteren naar inwoners die geen fiets hebben, omwonenden en mensen die langs de stalling lopen. Welk bewijs is nodig voordat de raad een maatregel kiest?"
+      }
+    }
+  ],
+  "edities": [
+    {
+      "nummer": 1,
+      "datum": "27 december 2026",
+      "naam": "De TerAAkrant",
+      "intro": "Lokaal nieuws uit TerAAstad",
+      "fictief": "Onderwijssimulatie · alle berichten en cijfers zijn fictief.",
+      "strip": "SAMENLEVEN · GEMEENTE · MEDIA"
+    },
+    {
+      "nummer": 2,
+      "datum": "27 december 2026",
+      "naam": "De TerAAkrant",
+      "intro": "Werk, welzijn en veiligheid",
+      "fictief": "Onderwijssimulatie · alle berichten en cijfers zijn fictief.",
+      "strip": "WERK · WELZIJN · VEILIGHEID"
     }
   ]
 }
