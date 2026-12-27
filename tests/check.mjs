@@ -9,7 +9,7 @@ const files=await Promise.all(['robots','locaties','scenarios'].map(async n=>JSO
 const [robots,locaties,scenarios]=files;
 for(const list of files)assert.equal(new Set(list.map(x=>x.id)).size,list.length,'unieke ids');
 for(const r of robots){await fs.access(r.afbeelding);for(const rel of r.relaties)assert(robots.some(x=>x.id===rel))}
-for(const l of locaties){assert(robots.some(r=>r.id===l.robotId));for(const id of l.scenarioIds)assert(scenarios.some(s=>s.id===id));}
+for(const l of locaties){await fs.access(l.afbeelding);assert(l.positie.x>=14&&l.positie.x<=86&&l.positie.y>=24&&l.positie.y<=80);assert(robots.some(r=>r.id===l.robotId));for(const id of l.scenarioIds)assert(scenarios.some(s=>s.id===id));}
 for(const s of scenarios){assert(locaties.some(l=>l.id===s.locatieId));assert.equal(new Set(s.nodes.map(n=>n.id)).size,s.nodes.length);const queue=[s.startNode],seen=new Set();while(queue.length){const id=queue.pop();if(seen.has(id))continue;seen.add(id);const node=s.nodes.find(n=>n.id===id);assert(node,'node bestaat: '+id);assert(robots.some(r=>r.id===node.spreker));const next=[...(node.nextNode?[node.nextNode]:[]),...(node.keuzes||[]).map(c=>c.nextNode)];assert(next.length||node.type==='end','geen doodlopend punt');queue.push(...next)}assert.equal(seen.size,s.nodes.length);assert([...seen].some(id=>s.nodes.find(n=>n.id===id).type==='end'))}
 console.log('PASS data: unieke IDs, verwijzingen, afbeeldingen, alle nodes bereikbaar');
 const browser=await chromium.launch({...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{}),headless:true,args:['--no-sandbox']});
@@ -31,10 +31,10 @@ async function shot(p,n){if(process.env.SCREENSHOTS){await fs.mkdir(process.env.
 try{
  const [ctx,p]=await newPage({width:1000,height:500});
  await nav(p,'index.html');await layout(p,'desktop intro',true);await shot(p,'intro');
- await p.getByRole('link',{name:'Start als inwoner'}).click();await p.locator('.citymap').waitFor();await layout(p,'desktop kaart',true);await shot(p,'kaart');
+ await p.getByRole('link',{name:'Start als inwoner'}).click();await p.locator('.citymap').waitFor();await p.locator('.city-image').evaluate(img=>img.decode());assert.equal(await p.locator('.map-button').count(),6);await layout(p,'desktop kaart',true);await shot(p,'kaart');
  for(const l of locaties){await p.locator('[data-loc="'+l.id+'"]').click();await p.getByRole('heading',{name:l.naam,exact:true}).waitFor();await layout(p,'desktop '+l.naam,true)}
  assert.match(await p.locator('.page-heading').innerText(),/6 \/ 6 bezocht/);
- await p.locator('#map-mode').click();await layout(p,'desktop tekstmenu',true);await p.locator('#map-mode').click();
+ await p.locator('#map-mode').click();assert.equal(await p.locator('.city-image').count(),0);await layout(p,'desktop tekstmenu',true);await p.locator('#map-mode').click();
  await p.locator('[data-loc="wonen"]').focus();await p.keyboard.press('Enter');await p.locator('#visit').click();await p.locator('dialog[open]').waitFor();await p.keyboard.press('Escape');
  await p.locator('#start-scenario').click();await p.locator('#stage-title').waitFor();await layout(p,'desktop situatie',true);
  await p.locator('#next').click();assert(await p.locator('#next').isDisabled());await layout(p,'desktop bronnen',true);await shot(p,'bronnen');

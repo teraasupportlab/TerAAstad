@@ -1,5 +1,10 @@
 # Wijzigingslog
 
+## 0.2.0 — Fase 1 — 27 december 2026
+- Nieuwe realistische 16:9-stadsplattegrond met Nederlandse bebouwing, straten, zebrapaden, fietspaden en groen.
+- Zes afzonderlijke klikgebieden volgen de herkenbare gebouwen; labels, bezoeksymbolen en selectie blijven zichtbaar.
+- Bestaande locatiegegevens, robotpersonages, dilemma, portfolio, tekstmenu en lokale opslag blijven behouden.
+
 ## 0.1.0 — Fase 1 — 27 december 2026
 - Eerste complete GitHub Pages-versie.
 - Welkomstscherm met klAAs, eerder aangeleverd Ter AA-logo, stadsnavigatie en zes klikbare locaties.

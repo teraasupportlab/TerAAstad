@@ -1,1 +1,1 @@
-{"name":"burgerschaap-teraa-stad","version":"0.1.0","private":true,"type":"module","scripts":{"test":"node tests/logic.mjs","test:browser":"node tests/check.mjs"},"devDependencies":{"playwright":"^1.51.0"}}
+{"name":"burgerschaap-teraa-stad","version":"0.2.0","private":true,"type":"module","scripts":{"test":"node tests/logic.mjs","test:browser":"node tests/check.mjs"},"devDependencies":{"playwright":"^1.51.0"}}

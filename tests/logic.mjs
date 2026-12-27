@@ -9,13 +9,19 @@ for(const data of [robots,locaties,scenarios])assert.equal(data.length,new Set(d
 for(const r of robots){await fs.access(new URL(r.afbeelding,root));assert(r.naam&&r.bio&&r.beroep);for(const rel of r.relaties)assert(robots.some(x=>x.id===rel))}
 await fs.access(new URL('assets/logo/ter-aa-logo.png',root));
 assert.equal(locaties.length,6);assert.equal(scenarios.length,1);
-for(const l of locaties){assert(robots.some(r=>r.id===l.robotId));assert(l.positie.x>=0&&l.positie.x<=100&&l.positie.y>=0&&l.positie.y<=100);for(const id of l.scenarioIds)assert(scenarios.some(s=>s.id===id))}
+for(const l of locaties){await fs.access(new URL(l.afbeelding,root));assert(robots.some(r=>r.id===l.robotId));assert(l.positie.x>=0&&l.positie.x<=100&&l.positie.y>=0&&l.positie.y<=100);for(const id of l.scenarioIds)assert(scenarios.some(s=>s.id===id))}
 for(const f of ['index.html','stad.html','scenario.html','portfolio.html']){
  const content=await fs.readFile(new URL(f,root),'utf8');
  for(const m of content.matchAll(/(?:href|src)="([^"#?]+)(?:[#?][^"]*)?"/g))await fs.access(new URL(m[1],root));
  assert(content.includes('lang="nl"')&&content.includes('name="viewport"'));
 }
 console.log('PASS: alle HTML/CSS/JS-bestandsverwijzingen, logo, robotbeelden, locatie- en robotrelaties.');
+const mapAsset=await fs.readFile(new URL('assets/stad/terAAstad.webp',root));
+assert.equal(mapAsset.toString('ascii',8,12),'WEBP');
+const rectangles=locaties.map(l=>({id:l.id,left:l.positie.x-14,right:l.positie.x+14,top:l.positie.y-24,bottom:l.positie.y+8}));
+for(const r of rectangles)assert(r.left>=0&&r.right<=100&&r.top>=0&&r.bottom<=100);
+for(let i=0;i<rectangles.length;i++)for(let j=i+1;j<rectangles.length;j++){const a=rectangles[i],b=rectangles[j];assert(a.right<=b.left||b.right<=a.left||a.bottom<=b.top||b.bottom<=a.top,'Klikgebieden overlappen: '+a.id+' / '+b.id)}
+console.log('PASS: kaartbestand en zes niet-overlappende klikgebieden binnen kaartgrenzen.');
 const map=new Map();
 globalThis.localStorage={getItem:k=>map.get(k)??null,setItem:(k,v)=>map.set(k,v),removeItem:k=>map.delete(k)};
 const visited=S.blank();visited.visited.wonen='2026-12-27T06:00:00.000Z';

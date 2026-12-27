@@ -1,4 +1,6 @@
-# Testresultaten — v0.1.0
+# Testresultaten — v0.2.0
+
+De kaartupdate is statisch gecontroleerd op nieuwe afbeeldingsverwijzing, de zes locatiecoördinaten en de JavaScript-syntax. De logische regressietests zijn opnieuw uitgevoerd. Een browsercontrole blijft open: Chromium is niet geïnstalleerd in de werkomgeving. De onderstaande resultaten uit 0.1.0 blijven van toepassing op de ongewijzigde functies.
 
 Datum: 27 december 2026
 
@@ -23,4 +25,4 @@ Datum: 27 december 2026
 2. Controleren dat het hoofdscherm geen ongewenste scroll of afkapping toont.
 3. Docent beoordeelt het scenario, curriculumkoppeling, naamgeving, bronverwerking en toegankelijkheid; student-proefspel en formele validatie volgen nog.
 4. Herkomst/gebruikstoestemming logo en robotbeelden bevestigen vóór bredere publicatie.
-5. Definitieve stadskaartcompositie en vormgeving goedkeuren vóór fase 2.
+5. Nieuwe realistische stadskaartcompositie en klikgebieden op desktop en mobiel goedkeuren vóór fase 2.

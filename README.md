@@ -1,5 +1,5 @@
 # BurgerschAAp — TerAAstad
-**Versie 0.1.0 · Fase 1 · 27 december 2026**
+**Versie 0.2.0 · Fase 1 · 27 december 2026**
 
 Werkend prototype voor GitHub Pages volgens het ontwikkeldraaiboek van 24 december 2026 (fase 1, niet fase 2). De stad en het scenario zijn fictief.
 
@@ -9,7 +9,7 @@ Werkend prototype voor GitHub Pages volgens het ontwikkeldraaiboek van 24 decemb
 3. Schakel GitHub Pages in op de gewenste branch, map `/ (root)`.
 4. Open de URL van de gepubliceerde repository. Bijvoorbeeld, als de eigenaar `teraasupportlab` en de repository exact `BurgerschAAp` heet: `https://teraasupportlab.github.io/BurgerschAAp/` (dit is een voorgestelde URL, niet een bevestigde publicatie).
 
-Geen bestaande projectbestanden worden door deze ZIP verwijderd. Dit is een complete eerste versie. Als de repository al bestanden bevat, maak eerst een back-up en vervang alleen gelijknamige bestanden die bij BurgerschAAp horen.
+Geen bestaande projectbestanden worden door deze ZIP verwijderd. Dit is een complete bijgewerkte fase-1-versie. Als de repository al bestanden bevat, maak eerst een back-up en vervang alleen gelijknamige bestanden die bij BurgerschAAp horen.
 
 ## Lokaal bekijken
 De app draait volledig client-side, zonder backend of API-sleutel. Serveer de map via HTTP; direct dubbelklikken op `index.html` kan door browserbeveiliging voor lokale JSON-bestanden mislukken.
@@ -22,7 +22,7 @@ Open `http://localhost:8765/` in een browser.
 
 ## Studentenreis
 - Welkom en korte uitleg door klAAs; start als inwoner.
-- Klik op zes gebouwen op de schematische stadskaart, wissel desgewenst naar het tekstmenu. Een klik telt als locatiebezoek; bekijk per locatie een inwoner, thema en denkvraag.
+- Klik op zes gebouwen op de realistische stadskaart, wissel desgewenst naar het tekstmenu. Een klik telt als locatiebezoek; bekijk per locatie een inwoner, thema en denkvraag.
 - In het buurthuis: **Iedereen moet naar binnen kunnen**. Bekijk fictieve bronnen, kies uit drie voorstellen of een eigen voorstel, beargumenteer de keuze, bekijk mogelijke gevolgen en reflecteer.
 - Rond het dilemma af. Het portfolio bevat leerdoelen, bronnen, eigen keuze, argumenten, gevolgen en reflecties. Download een tekstverslag, gebruik Print/PDF, exporteer/importeer een JSON-back-up of wis lokale voortgang na bevestiging. Herziening vervangt het vorige lokale verslag op het moment dat je opnieuw begint; exporteer het eerst als je dit wilt behouden.
 - Gebruik 'Denk met mij mee' alleen op verzoek voor een aanwijzing van klAAs.
@@ -40,7 +40,7 @@ Open `http://localhost:8765/` in een browser.
 - `data/robots.json`, `data/locaties.json`, `data/scenarios.json`: uitbreidbare inhoud
 - `assets/robots/`: negen bronbeelden uit het bestaande robotpakket
 - `assets/logo/ter-aa-logo.png`: eerder door gebruiker opgeslagen logo
-- `assets/stad/`, `assets/audio/`: gereserveerd voor een volgende goedgekeurde fase
+- `assets/stad/terAAstad.webp`: realistische fictieve stadskaart; `assets/audio/`: gereserveerd voor een volgende fase
 - `tests/logic.mjs`: uitvoerbare logische test zonder extra npm-dependencies
 - `tests/check.mjs`: voorbereide browseracceptatietest (Playwright), nog uit te voeren
 - `CHANGELOG.md`, `TESTRESULTATEN.md`: wijzigingen, gecontroleerde en openstaande punten
@@ -64,7 +64,7 @@ Beoordeel niet de persoonlijke voorkeur of de gekozen optie. Bespreek de bronkwa
 ## Assets en beslissingen
 - De gebruikte robotbeelden zijn onveranderd gekopieerd uit `BurgerschAAp-TerAAstad-robotfamilie.zip` (conceptontwerpen). Het bestaande pakket bevat 46 benoemde robots; de eerste versie neemt alleen de relevante negen op. De rest van het originele pakket blijft ongewijzigd.
 - Het logo is het eerder door de gebruiker geüploade bestand `ter-aa-logo(2).png`, visueel geïnspecteerd en ongewijzigd gekopieerd. Er is geen nieuw logo getekend. Er is geen onafhankelijke online herkomst-/licentiecontrole uitgevoerd.
-- Voor de interactieve stad is een tijdelijke CSS-kaart met zes 2.5D-gebouwen gemaakt. De definitieve kaartcompositie en slogans staan nog open.
+- Voor de interactieve stad is een fotorealistische fictieve Nederlandse stadswijk gegenereerd. De zes gebouwen zijn direct aanklikbaar; de exacte plaats en vorm van de wijk zijn een ontwerpkeuze. De vorige tijdelijke CSS-kaart is vervangen.
 - De naamgeving, beroepen en verhaalcontext van de robots volgen het conceptdraaiboek; de specifieke rol van kAArel als medebeheerder van het buurthuis is een ontwerpkeuze voor dit scenario.
 - Er is nog geen nieuwscentrum, AI-chat, spraak, animatie, onderwijsbeoordeling of automatische studentregistratie toegevoegd. Die functies zijn bewust niet onderdeel van fase 1.
 
