@@ -1,79 +1,67 @@
 # BurgerschAAp — TerAAstad
-**Versie 0.2.0 · Fase 1 · 27 december 2026**
+**Versie 0.3.0 · nieuwsredactie, Journaal en krant · 27 december 2026**
 
-Werkend prototype voor GitHub Pages volgens het ontwikkeldraaiboek van 24 december 2026 (fase 1, niet fase 2). De stad en het scenario zijn fictief.
+Een fictieve stad voor deelname, burgerschap en mediawijsheid op mbo-niveau. Alle verhalen, cijfers, citaten en simulatiegevolgen zijn verzonnen voor niet-commerciële onderwijsdoeleinden.
 
 ## Installatie op GitHub Pages
-1. Pak de ZIP uit. Plaats de **inhoud** van de ZIP rechtstreeks in de hoofdmap van repository `BurgerschAAp` (niet in een extra submap).
-2. Controleer dat `index.html`, `stad.html`, `scenario.html`, `portfolio.html` én de mappen `css`, `js`, `data`, `assets` aanwezig zijn. Laat ook `.nojekyll` staan.
-3. Schakel GitHub Pages in op de gewenste branch, map `/ (root)`.
-4. Open de URL van de gepubliceerde repository. Bijvoorbeeld, als de eigenaar `teraasupportlab` en de repository exact `BurgerschAAp` heet: `https://teraasupportlab.github.io/BurgerschAAp/` (dit is een voorgestelde URL, niet een bevestigde publicatie).
 
-Geen bestaande projectbestanden worden door deze ZIP verwijderd. Dit is een complete bijgewerkte fase-1-versie. Als de repository al bestanden bevat, maak eerst een back-up en vervang alleen gelijknamige bestanden die bij BurgerschAAp horen.
+1. Pak de ZIP uit en plaats **de inhoud** rechtstreeks in de hoofdmap van de repository BurgerschAAp, niet in een extra submap. Maak zo nodig eerst een back-up van de bestaande repository.
+2. Vervang de gelijknamige projectbestanden en voeg de nieuwe bestanden toe. Behoud `.nojekyll`.
+3. De hoofdmap bevat `index.html`, `journaal.html`, `krant.html`, `stad.html`, `scenario.html`, `portfolio.html` plus `css/`, `js/`, `data/` en `assets/`.
+4. Publiceer de root via GitHub Pages en open de startpagina. Publicatie is niet vanuit deze ontwikkelsessie uitgevoerd.
 
-## Lokaal bekijken
-De app draait volledig client-side, zonder backend of API-sleutel. Serveer de map via HTTP; direct dubbelklikken op `index.html` kan door browserbeveiliging voor lokale JSON-bestanden mislukken.
+Deze volledige versie behoudt de bestaande kaart, robotbeelden, het logo, het oorspronkelijke buurthuisdilemma en het lokale opslagformaat. Oudere back-ups (schema 1) worden automatisch aangevuld met lege nieuwsvoortgang. Bij dezelfde publicatie-URL blijft lokale voortgang behouden.
+
+## Studentenreis
+
+1. klAAs verwelkomt de student als inwoner.
+2. Start bij het **TerAA JournAAl**. JournalistAA leest de hele uitzending of één geselecteerd bericht voor. Stoppen en een transcript lezen kan altijd.
+3. Lees **De TerAAkrant**: een klikbare voorpagina, drie leesbare artikelpagina's, interviews, bronnen en links naar de betrokken locaties. Gebruik Afdrukken voor een afdruk of browser-PDF van de voorpagina of het geopende artikel.
+4. Bezoek de hoofdlocatie op de realistische stadskaart. Een nevenlocatie geeft een aanvullend perspectief van een inwoner; keer daarna via de hoofdlocatie terug naar het dilemma.
+5. Onderzoek het dilemma: situatie, drie fictieve bronnen, vier voorstellen (ook een eigen voorstel), mogelijke gevolgen, reflectie.
+6. In de krant en het journaal verschijnt na afronding een **persoonlijk fictief vervolgbericht** op basis van de gekozen optie. Dit toont mogelijke gevolgen, niet een voorspelling of werkelijk besluit.
+7. In Mijn portfolio kan de student ieder dilemma afzonderlijk selecteren, downloaden, printen of herzien. Nieuwsvoortgang toont alleen afgeronde afspeelbeurten en geopende artikelen, geen begripstoets of bewijs dat een student echt luisterde.
+
+## Eerste editie
+
+| Nieuws | Hoofdlocatie | Nevenlocatie | Essentie |
+|---|---|---|---|
+| Buurthuis wil toegankelijker worden | Buurthuis | Gemeentehuis | Toegankelijkheid, budget en inspraak |
+| Groen of parkeren op het gemeenteplein? | Gemeentehuis | Werkcentrum | Ruimte, bereikbaarheid en inwonersbelangen |
+| Gerucht over gezondheidscentrum zorgt voor vragen | Nieuwsredactie | Gezondheidscentrum | Broncontrole, onzekerheid en mediawijsheid |
+
+De andere locaties kunnen bezocht worden, maar hebben nog geen eigen volledig uitgewerkt dilemma. De nieuwsarchitectuur is uitbreidbaar: voeg aan `data/nieuws.json` een bericht toe dat exact verwijst naar een scenario-ID, bijbehorende locatie-ID's en lokaal beeld. Voeg een scenario toe aan `data/scenarios.json` en koppel dit aan de hoofdlocatie in `data/locaties.json`.
+
+## Stem en beelden
+
+- JournalistAA gebruikt op verzoek **de Nederlandse browserstem** (Web Speech API, voorkeur voor nl-NL). Er is geen nieuw stemprofiel opgeslagen en geen extern AI-account vereist. Geen lokaal MP3-bestand: de beschikbaarheid, uitspraak en stemkwaliteit zijn afhankelijk van browser, besturingssysteem, ingestelde stemmen en eventueel de spraakdienst van die browser. Installeer/activeer zo nodig een Nederlandse voorleesstem. Het transcript is altijd beschikbaar.
+- De uitzending start pas na een bewuste klik; automatische geluidsweergave wordt niet afgedwongen. De eenvoudige mondanimatie is een visueel spreeksignaal tijdens de voorleesfunctie, geen fonetische lipsynchronisatie.
+- De nieuwe televisiestudio gebruikt de bestaande JournalistAA-robot als visuele referentie. De krant bevat een fictieve foto-impressie van het buurthuis. De andere artikelen gebruiken de bestaande TerAAstad-afbeelding, met vermelding dat het illustraties zijn.
+- De originele Ter AA-logo-afbeelding, robotportretten en stadskaart van versie 0.2 zijn behouden.
+
+## Techniek en opslag
+
+De app draait volledig client-side op een statische HTTPS-host. Geen accounts, analytics of backend. Nieuws en voortgang worden lokaal opgeslagen in dezelfde schema-1 localStorage; export/import van een JSON-back-up blijft beschikbaar. Vermijd echte namen, diagnoses of andere persoonlijke gegevens. De portfolio-export vermeldt geraadpleegde bronnen en geregistreerde nieuwsvoortgang. Alleen één geselecteerd verslag wordt geprint/geëxporteerd.
+
+Desktop-layout ontworpen voor 1000 × 500 CSS-pixels; geen pagina-scroll. Langere portfolioverslagen hebben een intern leesvlak. Op smartphone is verticale scroll toegestaan. De daadwerkelijke browserweergave en toegankelijkheid moeten nog in een browser worden gevalideerd.
+
+## Lokaal bekijken en testen
+
+Gebruik HTTP in plaats van rechtstreeks file://, want JSON ophalen kan dan worden geblokkeerd.
 
 ```bash
 python3 -m http.server 8765
 ```
 
-Open `http://localhost:8765/` in een browser.
+Open http://localhost:8765/ in je browser.
 
-## Studentenreis
-- Welkom en korte uitleg door klAAs; start als inwoner.
-- Klik op zes gebouwen op de realistische stadskaart, wissel desgewenst naar het tekstmenu. Een klik telt als locatiebezoek; bekijk per locatie een inwoner, thema en denkvraag.
-- In het buurthuis: **Iedereen moet naar binnen kunnen**. Bekijk fictieve bronnen, kies uit drie voorstellen of een eigen voorstel, beargumenteer de keuze, bekijk mogelijke gevolgen en reflecteer.
-- Rond het dilemma af. Het portfolio bevat leerdoelen, bronnen, eigen keuze, argumenten, gevolgen en reflecties. Download een tekstverslag, gebruik Print/PDF, exporteer/importeer een JSON-back-up of wis lokale voortgang na bevestiging. Herziening vervangt het vorige lokale verslag op het moment dat je opnieuw begint; exporteer het eerst als je dit wilt behouden.
-- Gebruik 'Denk met mij mee' alleen op verzoek voor een aanwijzing van klAAs.
-- De overige vijf locaties zijn bezoekbaar; een volledig dilemma per locatie is voor fase 2. Geen dode links.
-
-## Bestanden
-- `index.html`: introductie
-- `stad.html`: kaart en locatiepaneel
-- `scenario.html?id=buurthuis-01`: generieke scenariospeler voor context, bronnen, keuze, gevolgen, reflectie
-- `portfolio.html`: voortgang, bewijsstuk en beheer van lokale gegevens
-- `css/style.css`: centraal thema
-- `js/app.js`: navigatie en weergave
-- `js/scenario.js`: scenario- en portfoliologica
-- `js/storage.js`: versie 1 van localStorage, validatie, import en export
-- `data/robots.json`, `data/locaties.json`, `data/scenarios.json`: uitbreidbare inhoud
-- `assets/robots/`: negen bronbeelden uit het bestaande robotpakket
-- `assets/logo/ter-aa-logo.png`: eerder door gebruiker opgeslagen logo
-- `assets/stad/terAAstad.webp`: realistische fictieve stadskaart; `assets/audio/`: gereserveerd voor een volgende fase
-- `tests/logic.mjs`: uitvoerbare logische test zonder extra npm-dependencies
-- `tests/check.mjs`: voorbereide browseracceptatietest (Playwright), nog uit te voeren
-- `CHANGELOG.md`, `TESTRESULTATEN.md`: wijzigingen, gecontroleerde en openstaande punten
-
-## Didactische koppeling (ontwerp, nog niet formeel gevalideerd)
-| Leerdoel | Activiteit | Bewijs in portfolio | Beoordelingsrichting |
-|---|---|---|---|
-| Belangen herkennen | Lezen van de reacties en afwegen van wensen | Argumentatie en reflectie 1 | Benoemt minstens twee belangen |
-| Feiten en meningen onderscheiden | Drie fictieve bronkaarten; prijsramingen zijn onzeker | Geraadpleegde bronnen en argumentatie | Onderscheidt waarneming, schatting en mening |
-| Keuze onderbouwen | Voorstel kiezen of zelf bedenken | Eigen voorstel en argumentatie | Reden is begrijpelijk; verwijst naar relevante bron |
-| Gevolgen afwegen | Gevolgen lezen en reflecteren | Reflectie 2 | Benoemt alternatief of ontbrekende informatie |
-
-Beoordeel niet de persoonlijke voorkeur of de gekozen optie. Bespreek de bronkwaliteit, argumentatie, belangen en reflectie. De simulatiedata en kosten zijn niet bedoeld als echte offertes of als juridische/technische instructie. Laat het scenario en de curriculumkoppeling door een burgerschapsdocent beoordelen vóór formeel gebruik. Verdieping voor mbo 3/4: laat de student naast de reflectie een alternatieve begroting en ontbrekende informatie beschrijven.
-
-## Opslag en toegankelijkheid
-- Voortgang blijft in de browser, onder schema versie 1. Er is geen account, tracking, verzameling of automatische verzending. Een back-up bevat het eigen werk; deel die alleen vrijwillig. Vermijd echte namen, diagnoses of andere gevoelige gegevens in vrije tekst.
-- Wissen vraagt bevestiging; import vervangt de lokale voortgang na bevestiging.
-- De desktop-layout is ontworpen voor 1000 × 500 CSS-pixels. De mobiele layout schakelt om bij 900 pixels of smaller en mag verticaal scrollen. Het portfolio heeft een intern leesvlak voor langere verslagen. Live toetsing van layout en schermlezers staat nog open.
-- De bediening gebruikt echte knoppen, links, formulieren, zichtbare focus, een skip-link, een tekstmenu, een native dialoog en een voorkeur voor verminderde beweging. Toegankelijkheid moet nog in de browser worden gevalideerd.
-
-## Assets en beslissingen
-- De gebruikte robotbeelden zijn onveranderd gekopieerd uit `BurgerschAAp-TerAAstad-robotfamilie.zip` (conceptontwerpen). Het bestaande pakket bevat 46 benoemde robots; de eerste versie neemt alleen de relevante negen op. De rest van het originele pakket blijft ongewijzigd.
-- Het logo is het eerder door de gebruiker geüploade bestand `ter-aa-logo(2).png`, visueel geïnspecteerd en ongewijzigd gekopieerd. Er is geen nieuw logo getekend. Er is geen onafhankelijke online herkomst-/licentiecontrole uitgevoerd.
-- Voor de interactieve stad is een fotorealistische fictieve Nederlandse stadswijk gegenereerd. De zes gebouwen zijn direct aanklikbaar; de exacte plaats en vorm van de wijk zijn een ontwerpkeuze. De vorige tijdelijke CSS-kaart is vervangen.
-- De naamgeving, beroepen en verhaalcontext van de robots volgen het conceptdraaiboek; de specifieke rol van kAArel als medebeheerder van het buurthuis is een ontwerpkeuze voor dit scenario.
-- Er is nog geen nieuwscentrum, AI-chat, spraak, animatie, onderwijsbeoordeling of automatische studentregistratie toegevoegd. Die functies zijn bewust niet onderdeel van fase 1.
-
-## Testen
 ```bash
-node tests/logic.mjs
+npm test
 ```
 
-Voor de browseracceptatietest: installeer Playwright op een systeem waar dit is toegestaan, met een werkende Chromium-installatie. Start de lokale webserver afzonderlijk.
+Hiermee worden gegevens, lokale afbeeldingen, alle twaalf keuzevertakkingen, opslag, import/exportlogica, nieuwsverwijzingen, de afspeellijst (gesimuleerde spraak-API), artikelroutes en vervolgberichten gecontroleerd.
+
+Het voorbereide browseracceptatiescript vraagt een werkende Chromium-installatie:
 
 ```bash
 npm install
@@ -81,4 +69,8 @@ npx playwright install chromium
 TEST_BASE=http://127.0.0.1:8765/ npm run test:browser
 ```
 
-Optioneel: stel `CHROMIUM_PATH` in op een lokale Chromium-binary en `SCREENSHOTS` op een map voor schermafbeeldingen. Zie TESTRESULTATEN.md voor welke tests in deze ontwikkelsessie echt liepen.
+Zie TESTRESULTATEN.md voor de werkelijke teststatus.
+
+## Didactische aandachtspunten
+
+Beoordeel niet de persoonlijke voorkeur of de gekozen optie. Bespreek de bronkwaliteit, argumentatie, belangen en reflectie. De fictieve bedragen en gevolgen zijn geen echte offertes of juridische/technische instructies. Laat een burgerschapsdocent de inhoud, de koppeling aan het curriculum en toegankelijkheid valideren voor formele beoordeling. De ontworpen leerdoelen zijn herkenning van belangen, onderscheid tussen feiten/meningen/aannames, brongebaseerde argumentatie en reflectie op mogelijke gevolgen.

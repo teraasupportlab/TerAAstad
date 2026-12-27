@@ -1,5 +1,13 @@
 # Wijzigingslog
 
+## 0.3.0 — Nieuwseditie 1 — 27 december 2026
+- Nieuwe ingang via TerAA JournAAl en De TerAAkrant.
+- JournalistAA in een realistische nieuwsuitzendstudio, Nederlandse browserspraak op verzoek, losse berichten, stopfunctie en transcript.
+- Krantenvoorpagina, drie doorbladerbare en afdrukbare artikelen, bronnen, lokale beeldimpressies en links naar hoofd- en nevenlocaties.
+- Drie volledig uitgewerkte dilemma’s (twaalf keuzes), fictieve vervolgberichten en per dilemma selecteerbaar portfolio.
+- Voortgang voor afgespeelde journaalberichten en geopende artikelen; bestaande schema-1 back-ups blijven compatibel.
+- Bewuste keuze: browserstem, geen nieuw opgeslagen stemprofiel of MP3.
+
 ## 0.2.0 — Fase 1 — 27 december 2026
 - Nieuwe realistische 16:9-stadsplattegrond met Nederlandse bebouwing, straten, zebrapaden, fietspaden en groen.
 - Zes afzonderlijke klikgebieden volgen de herkenbare gebouwen; labels, bezoeksymbolen en selectie blijven zichtbaar.

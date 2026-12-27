@@ -1,0 +1,91 @@
+{
+  "editie": {
+    "nummer": 1,
+    "datum": "27 december 2026",
+    "naam": "De TerAAkrant",
+    "intro": "Lokaal nieuws uit TerAAstad",
+    "fictief": "Onderwijssimulatie · alle berichten en cijfers zijn fictief."
+  },
+  "opening": "Welkom bij het Ter AA journaal. Mijn naam is Journalist AA. Dit is het nieuws uit Ter AA stad.",
+  "closing": "Dit was het nieuws. Lees de achtergronden in de Ter AA krant en bezoek de betrokken locaties. Wat zou jij doen?",
+  "items": [
+    {
+      "id": "buurthuis-01",
+      "rubriek": "Samenleven",
+      "titel": "Buurthuis wil toegankelijker worden",
+      "ondertitel": "Buurtvereniging vraagt inwoners om mee te denken over de ingang.",
+      "locaties": [
+        "wonen",
+        "bestuur"
+      ],
+      "foto": "assets/nieuws/buurthuis.webp",
+      "fotoAlt": "De ingang van een modern bakstenen buurthuis; drie treden leiden naar de deur.",
+      "fotoBijschrift": "Fictieve impressie van het buurthuis in TerAAstad.",
+      "journaal": "We beginnen bij het buurthuis. De spelavond is populair, maar bij de ingang liggen drie treden. Hendicaap wil graag zelfstandig naar binnen. De vereniging heeft zesduizend euro beschikbaar en bekijkt verschillende oplossingen. Hoe kan iedereen meedoen, zonder dat andere activiteiten in de knel komen? De buurtvereniging vraagt inwoners om mee te denken.",
+      "alinea": [
+        "TERAASTAD – De buurtvereniging wil onderzoeken hoe het buurthuis beter bereikbaar kan worden. De publieke ingang heeft drie treden. Bezoekers die moeite hebben met traplopen vragen volgens het buurtverslag regelmatig om hulp. Het is niet bekend hoeveel mensen het buurthuis daardoor vermijden.",
+        "Voor een aanpassing is in dit fictieve verhaal € 6.000 beschikbaar. Een vaste hellingbaan wordt voorlopig geschat op € 5.000. Een passende tijdelijke oplossing kost naar schatting € 1.500; onderzoek en overleg € 500. De bedragen zijn nog niet definitief en veiligheid moet worden gecontroleerd.",
+        "HendicAAp wil zelfstandig kunnen deelnemen. kAArel wil ook voldoende geld overhouden voor activiteiten en onderhoud. De buurtvereniging nodigt inwoners uit om een voorstel te onderbouwen."
+      ],
+      "citaat": "“Ik wil graag zelfstandig naar de spelavond kunnen, net zoals mijn buren.”",
+      "citaatNaam": "HendicAAp, buurtbewoner",
+      "vraag": "Hoe zou jij de toegang tot het buurthuis verbeteren?",
+      "bron": "Buurtverslag, fictieve begroting en reacties van inwoners.",
+      "perspectieven": {
+        "bestuur": "De raad kan bewoners helpen om hun vragen en voorstellen over toegang tot buurtvoorzieningen kenbaar te maken. Welke groep moet volgens jou worden geraadpleegd?"
+      }
+    },
+    {
+      "id": "plein-01",
+      "rubriek": "Gemeente & inspraak",
+      "titel": "Groen of parkeren op het gemeenteplein?",
+      "ondertitel": "De gemeenteraad wil weten wat inwoners belangrijk vinden.",
+      "locaties": [
+        "bestuur",
+        "werk"
+      ],
+      "foto": "assets/stad/terAAstad.webp",
+      "fotoAlt": "Vogelvlucht van de fictieve stad met gemeentehuis en openbaar groen.",
+      "fotoBijschrift": "TerAAstad, fictieve stadsimpressie.",
+      "journaal": "Dan naar het gemeenteplein. De gemeente wil het plein vernieuwen. Er liggen acht parkeerplaatsen in het projectgebied, maar bewoners vragen ook om meer bomen, schaduw en ruimte om elkaar te ontmoeten. Een ondernemer maakt zich zorgen over de bereikbaarheid. De raad heeft nog geen besluit genomen en vraagt inwoners om hun mening.",
+      "alinea": [
+        "TERAASTAD – De gemeente onderzoekt een nieuwe inrichting van het plein. In het projectgebied liggen acht parkeerplaatsen. De raad kan die behouden of een deel van de ruimte gebruiken voor groen. De plannen zijn voorlopig; een parkeeronderzoek en toegankelijkheidscontrole moeten nog plaatsvinden.",
+        "OndernemAAr verwacht dat sommige klanten minder vaak komen wanneer parkeren moeilijker wordt. Omzetgegevens over de gevolgen zijn niet beschikbaar. kAArel wil juist schaduw, bankjes en een plek waar buren elkaar kunnen spreken.",
+        "Beide wensen gaan over dezelfde beperkte ruimte. De raad vraagt inwoners om te reageren voordat een keuze wordt gemaakt. Een combinatie van groen en parkeerplekken is ook mogelijk."
+      ],
+      "citaat": "“Ik zou graag meer bomen en bankjes zien.”",
+      "citaatNaam": "kAArel, bewoner",
+      "vraag": "Wat adviseer jij de gemeenteraad?",
+      "bron": "Fictieve gemeentelijke notitie en twee interviews.",
+      "perspectieven": {
+        "werk": "OndernemAAr vreest dat sommige klanten minder vaak komen als parkeren moeilijker wordt. Dat is een verwachting. Welke gegevens zou jij nodig hebben om dat te onderzoeken?"
+      }
+    },
+    {
+      "id": "bericht-01",
+      "rubriek": "Media & nieuws",
+      "titel": "Gerucht over gezondheidscentrum zorgt voor vragen",
+      "ondertitel": "De nieuwsredactie controleert wat er daadwerkelijk is aangekondigd.",
+      "locaties": [
+        "media",
+        "zorg"
+      ],
+      "foto": "assets/stad/terAAstad.webp",
+      "fotoAlt": "Vogelvlucht van TerAAstad met gezondheidscentrum en nieuwsredactie.",
+      "fotoBijschrift": "Fictieve stadsimpressie.",
+      "journaal": "Tot slot, er gaat een onbevestigd gerucht rond over sluiting van het gezondheidscentrum. De mededeling van het centrum zelf zegt iets anders: de ingang wordt tijdelijk verbouwd en bezoekers kunnen de zij-ingang gebruiken. Het centrum blijft volgens die mededeling open. Hoe informeren we bezorgde inwoners zonder het gerucht als feit te verspreiden? De nieuwsredactie wil jouw advies.",
+      "alinea": [
+        "TERAASTAD – Op een fictief buurtplatform beweert een onbekende gebruiker dat het gezondheidscentrum volgende maand dicht zou gaan. Het bericht noemt geen controleerbare bron. Verschillende inwoners stellen vragen over hun afspraken.",
+        "De mededeling van het centrum vermeldt een tijdelijke verbouwing van de ingang. Volgens de mededeling blijft het centrum open en gebruiken bezoekers tijdelijk de zij-ingang. Nadere informatie over de datum volgt. Er is geen bevestiging van een permanente sluiting.",
+        "JournalistAA onderzoekt hoe de redactie inwoners het beste kan informeren. De redactie wil feiten en onzekerheden duidelijk van elkaar scheiden en het onbevestigde verhaal niet als feit herhalen."
+      ],
+      "citaat": "“Ik wil weten of ik straks nog naar mijn afspraak kan.”",
+      "citaatNaam": "sAAm, inwoner",
+      "vraag": "Welk bericht zou jij als journalist publiceren?",
+      "bron": "Fictief buurtbericht, mededeling van het centrum en interview.",
+      "perspectieven": {
+        "zorg": "sAAm is bezorgd over zijn afspraak. De mededeling van het centrum zegt dat de ingang tijdelijk wordt verbouwd en dat het centrum openblijft. Wat wil jij nog controleren?"
+      }
+    }
+  ]
+}

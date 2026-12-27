@@ -52,3 +52,164 @@ dialog{max-width:min(500px,calc(100vw - 28px));max-height:calc(100dvh - 28px);ov
   .choice-form:has(#own-field:not([hidden])) .field{gap:3px}
 }
 @media(max-width:370px){.brand-logo{width:65px}}
+
+/* TerAA JournAAl & De TerAAkrant — fase 1, nieuws als ingang */
+nav a,nav button{padding-inline:10px}
+nav a[href="journaal.html"],nav a[href="krant.html"]{color:#ffce80}
+nav a[href="journaal.html"][aria-current=page],nav a[href="krant.html"][aria-current=page]{color:#12383a}
+.city-news-link{display:block;color:#744518;font-size:12px;font-weight:bold;margin-top:6px;text-underline-offset:2px}
+.city-news-room{display:flex;flex-wrap:wrap;gap:8px;font-size:11px;font-weight:bold;color:#175d58}
+.city-news-room a{text-underline-offset:2px}
+.report-label{display:grid;gap:4px;font-size:11px;font-weight:bold;color:#425c5e}
+.report-label select{display:block;width:100%;max-width:100%;min-height:34px;background:#f8faf6;color:#153237;border:1px solid #b6c8c0;border-radius:7px;padding:5px 8px;font:12px Verdana,Arial,sans-serif}
+.report-label select:focus-visible{outline:2px solid #f29b2d;outline-offset:2px}
+
+/* Studio: a real image, an adjustable lower third and speech-controlled animation */
+.broadcast-layout{height:calc(100% - 56px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:12px}
+.broadcast-panel{min-width:0;min-height:0;display:flex;flex-direction:column;gap:5px}
+.tv-screen{position:relative;isolation:isolate;overflow:hidden;background:#071821;border:1px solid #446569;border-radius:12px;flex:1;min-height:0;width:100%;box-shadow:0 6px 16px #132a3130}
+.studio-frame{position:absolute;aspect-ratio:1672/941;top:50%;left:50%;width:100%;transform:translate(-50%,-50%);}
+.studio-frame img{display:block;width:100%;height:100%}
+.anchor-mouth{position:absolute;left:50.6%;top:33.3%;width:3.3%;height:1%;border-radius:100px;background:#d1ffff;box-shadow:0 0 7px #8dfaff;transform:translate(-50%,-50%);opacity:0}
+.speaking .anchor-mouth{opacity:1;animation:talk-mouth .31s infinite alternate ease-in-out}
+@keyframes talk-mouth{0%{height:.9%;width:3.3%}40%{height:2.1%;width:2.8%}100%{height:3.7%;width:2.3%}}
+.tv-brand{position:absolute;top:11px;left:11px;font-size:12px;font-weight:bold;background:#112c3ae8;color:white;border-left:4px solid #f7a241;padding:7px 10px;text-transform:uppercase;box-shadow:0 2px 6px #0005}
+.tv-brand strong{color:#ffb75a}
+.tv-edition{position:absolute;top:12px;right:11px;padding:6px 8px;background:#082633d9;color:#fff;font-size:10px;font-weight:bold}
+.tv-screen.on-air .tv-edition::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#ef554b;margin-right:6px;box-shadow:0 0 7px #e54a4a}
+.tv-lower{position:absolute;inset:auto 0 0 0;background:linear-gradient(90deg,#0b3042f5,#123344e8 80%,#18313ddc);border-top:3px solid #f5a444;padding:6px 13px 10px;display:grid;gap:3px;color:white}
+.tv-lower span{font-size:10px;color:#c0e0e4;font-weight:bold;text-transform:uppercase;letter-spacing:1px}
+.tv-lower strong{font-size:17px;font-weight:bold;line-height:1.16}
+.broadcast-controls{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.broadcast-controls .button{min-height:32px;font-size:12px;padding:6px 9px}
+.button:disabled{opacity:.5;cursor:not-allowed;pointer-events:none}
+.broadcast-status{font-size:10px;color:#52666b;line-height:1.25;min-height:15px}
+.bulletin{min-width:0;min-height:0;display:flex;flex-direction:column;gap:9px;padding:13px;border:1px solid #cad9d4;background:#fff;border-radius:15px}
+.bulletin-heading h2{font-size:20px;margin-bottom:3px}
+.bulletin-heading small{font-size:11px;color:#52666b}
+.bulletin-list{display:flex;flex-direction:column;gap:5px;min-height:0}
+.bulletin-item{display:flex;align-items:center;gap:11px;min-width:0;width:100%;background:#edf4f1;border:1px solid #d5e0dc;border-radius:8px;text-align:left;color:#163538;padding:8px}
+.bulletin-item:hover{background:#e5eee7}
+.bulletin-item[aria-pressed=true]{background:#e9f1ea;border-color:#27766c;box-shadow:inset 4px 0 #f4a64d}
+.bulletin-nr{color:#8e6e45;font:700 19px/1 Georgia,serif;padding-left:4px;flex:none}
+.bulletin-item small{display:block;font:10px/1.3 Verdana,Arial,sans-serif;color:#506963;margin-bottom:3px}
+.bulletin-item strong{display:block;font-size:13px;line-height:1.24}
+#bulletin-actions{margin-top:auto;}
+.news-links{display:flex;gap:6px;flex-wrap:wrap}
+.news-links .button{padding:7px 9px;font-size:12px;min-height:34px}
+.followup-button{display:block;border:0;background:transparent;color:#21685d;font-weight:bold;font-size:11px;text-align:left;padding:7px 0 0;text-decoration:underline;text-underline-offset:2px}
+
+/* Paper edition: editable typesetting, live text, article pages and source attribution. */
+body[data-page="krant"] main{padding:10px 19px;display:flex;min-height:0}
+.paper{--paper-ink:#262c2b;--paper-accent:#a24a24;color:var(--paper-ink);background:#fffdf6;border:1px solid #c9c4b8;box-shadow:0 3px 15px #1c282820;min-width:0;width:100%;display:flex;flex-direction:column;padding:10px 16px 8px;gap:6px;font-family:Georgia,"Times New Roman",serif}
+.paper-masthead{display:grid;grid-template-columns:1fr 2.1fr 1fr;align-items:center;text-align:center;gap:9px;border-bottom:3px double #343835;padding-bottom:5px}
+.paper-masthead h1{font-size:41px;line-height:.98;letter-spacing:-1.6px;font-weight:900;color:#18323a;white-space:nowrap}
+.paper-masthead p{font-size:11px;font-weight:bold;letter-spacing:1.4px;margin-top:4px;text-transform:uppercase}
+.paper-edition{display:grid;gap:4px;text-align:left;font:11px/1.2 Verdana,Arial,sans-serif;color:#454d46}
+.paper-edition strong{font-size:12px;letter-spacing:.8px;color:#a24a24}.paper-fiction{text-align:right;font:11px/1.25 Verdana,Arial,sans-serif;color:#6b6256}
+.paper-strip{display:flex;justify-content:space-between;align-items:center;gap:6px;border-bottom:1px solid #adaea1;padding:0 0 4px;font:9px/1.2 Verdana,Arial,sans-serif;font-weight:bold;letter-spacing:.5px}
+.paper-cover-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:15px;flex:1;min-height:0}
+.paper-lead,.paper-story{display:flex;flex-direction:column;min-width:0;text-decoration:none;color:inherit;gap:4px}
+.paper-lead{padding-right:14px;border-right:1px solid #c3beb0}
+.paper-lead:hover h2,.paper-story:hover h2{color:#a24a24;text-decoration:underline;text-decoration-thickness:1px}
+.paper-category{font:700 10px/1.25 Verdana,Arial,sans-serif;letter-spacing:1px;text-transform:uppercase;color:#a24a24;display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.paper-read{font:700 9px/1.1 Verdana,Arial,sans-serif;letter-spacing:0;text-transform:none;color:#256a4c}
+.paper-lead h2{font-size:28px;line-height:1.04;letter-spacing:-.7px;font-weight:bold}
+.paper-dek{font-style:italic;font-size:14px;line-height:1.25;color:#565c52}
+.paper-lead img{min-height:0;flex:1;object-fit:cover;object-position:center 55%;width:100%;border:1px solid #ddd7ca}
+.paper-caption,.paper-figure figcaption{font:9px/1.2 Verdana,Arial,sans-serif;color:#6a655b}
+.paper-more{font:700 11px/1.2 Verdana,Arial,sans-serif;color:#9a4324;margin-top:auto;text-decoration:underline;text-underline-offset:2px}
+.paper-side{display:grid;grid-template-rows:1fr 1fr;min-height:0;gap:8px}
+.paper-story{border-bottom:1px solid #c3beb0;padding:4px 2px 8px}
+.paper-story:last-child{border-bottom:0}
+.paper-story h2{font-size:23px;line-height:1.08;letter-spacing:-.4px}
+.paper-story p{font-size:14px;line-height:1.25;color:#40443d}
+.paper-footer{border-top:1px solid #aeb0a4;padding-top:5px;display:flex;gap:7px;justify-content:space-between;align-items:center;flex-wrap:wrap;font:10px/1.25 Verdana,Arial,sans-serif;color:#555e53;margin-top:auto}
+.paper-footer a:not(.button){color:#994725;font-weight:bold;text-underline-offset:2px}
+.paper-article-heading{display:grid;gap:3px}
+.paper-article-heading h2{font-size:28px;line-height:1.05;letter-spacing:-.7px}
+.paper-article-heading .paper-dek{font-size:13px}
+.paper-article-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:12px;min-height:0;flex:1}
+.paper-figure{display:flex;flex-direction:column;gap:5px;margin:0;padding-right:10px;border-right:1px solid #d1cabb;min-height:0}
+.paper-figure img{object-fit:cover;object-position:center 55%;flex:1;width:100%;min-height:60px;border:1px solid #ddd7ca}
+.paper-figure blockquote{margin:0;padding:6px 0;border-top:1px solid #c2bcae;color:#844724;font-size:15px;font-weight:bold;font-style:italic;line-height:1.15}
+.paper-figure cite{display:block;margin-top:4px;font:10px/1.2 Verdana,Arial,sans-serif;font-weight:normal;color:#4f5851}
+.article-copy{min-height:0;display:flex;flex-direction:column;gap:5px}
+.paper-columns{columns:2;column-gap:13px;column-rule:1px solid #d9d3c7;font-size:13px;line-height:1.28}
+.paper-columns p{line-height:1.28;margin:0 0 5px;orphans:2;widows:2}
+.paper-source{margin-top:auto;font:10px/1.25 Verdana,Arial,sans-serif;color:#66665e}
+.paper-question{font:700 12px/1.25 Verdana,Arial,sans-serif;color:#173c41;background:#f2ecdc;border-left:3px solid #a24a24;padding:6px 7px}
+.article-footer{flex-wrap:nowrap}
+.paper-nav,.paper-actions{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.paper-actions .button{font-size:11px;min-height:31px;padding:6px 9px}
+.paper-follow{font-weight:bold;font:700 11px/1.2 Verdana,Arial,sans-serif;color:#994725;text-decoration:underline;border:0;background:transparent;padding:5px 1px}
+@media(min-width:901px) and (max-width:999px){
+  nav a,nav button{padding-inline:7px;font-size:12px}
+  .paper-masthead h1{font-size:38px}
+  .paper-columns{font-size:12.5px}
+}
+@media(max-width:900px){
+  nav{flex-wrap:wrap}
+  nav a,nav button{padding-inline:9px}
+  .broadcast-layout{height:auto;grid-template-columns:1fr}
+  .broadcast-panel{gap:7px}
+  .tv-screen{flex:none;aspect-ratio:1672/941}
+  .tv-lower strong{font-size:15px}
+  .broadcast-controls .button{min-height:42px}
+  .broadcast-status{font-size:12px}
+  .news-links .button{min-height:42px}
+  .bulletin-item{padding:12px}
+  .bulletin-item strong{font-size:14px}
+  .bulletin-item small{font-size:11px}
+  .report-label select{font-size:16px;min-height:41px}
+  body[data-page="krant"] main{padding:9px}
+  .paper{gap:9px;padding:10px 12px}
+  .paper-masthead{grid-template-columns:1fr 2fr 1fr;gap:4px;text-align:center}
+  .paper-masthead h1{font-size:clamp(23px,6.8vw,40px);letter-spacing:-1px}
+  .paper-masthead p{font-size:8px;letter-spacing:.7px}
+  .paper-edition{font-size:9px}.paper-edition strong{font-size:10px;letter-spacing:0}
+  .paper-fiction{font-size:9px}
+  .paper-strip{font-size:8px;flex-wrap:wrap;letter-spacing:.1px}
+  .paper-cover-grid,.paper-article-grid{grid-template-columns:1fr}
+  .paper-lead{border-right:0;border-bottom:1px solid #bfb9aa;padding:0 0 12px;gap:7px}
+  .paper-lead h2,.paper-article-heading h2{font-size:28px;line-height:1.12}
+  .paper-lead img{flex:none;aspect-ratio:1.75;height:auto}
+  .paper-side{grid-template-rows:auto;gap:12px}
+  .paper-story{padding:4px 0 12px}
+  .paper-figure{border-right:0;padding:0 0 8px;border-bottom:1px solid #d1cabb}
+  .paper-figure img{flex:none;width:100%;aspect-ratio:1.77}
+  .paper-figure blockquote{font-size:19px;padding:7px 0}
+  .paper-columns{columns:1;column-rule:0;font-size:17px}
+  .paper-columns p{line-height:1.48;margin-bottom:12px}
+  .paper-source{font-size:12px}
+  .paper-question{font-size:14px;padding:10px 8px}
+  .paper-caption,.paper-figure figcaption{font-size:10px}
+  .paper-footer{font-size:11px;gap:12px}
+  .article-footer{flex-direction:column;align-items:stretch}
+  .paper-nav{justify-content:space-between}
+  .paper-actions{justify-content:flex-end}
+  .paper-actions .button{min-height:42px;font-size:12px}
+}
+@media(max-width:370px){
+  .paper-masthead h1{font-size:22px}
+  .paper-fiction,.paper-edition{font-size:8px}
+  nav a,nav button{padding-inline:7px}
+  .tv-lower strong{font-size:13px}
+  .tv-brand{font-size:10px;top:6px;left:6px}
+  .tv-edition{top:7px;right:6px}
+}
+
+@media (min-width:901px){.loc-panel{gap:7px}.loc-panel .loc-head img{width:80px;height:80px}.loc-panel .scenario-preview{padding:8px}.loc-panel .actions .button{padding-inline:10px;font-size:12px}.scenario-preview .city-news-link{margin-top:5px}}
+@media print{
+  body[data-page="krant"] main{padding:0;display:block}
+  .paper{display:block;border:0;box-shadow:none;padding:0;font-size:12pt}
+  .paper-masthead,.paper-strip,.paper-article-heading,.paper-cover-grid,.paper-article-grid{margin-bottom:10pt}
+  .paper-cover-grid{grid-template-columns:1.35fr 1fr}
+  .paper-article-grid{grid-template-columns:1fr 2fr}
+  .paper-lead img{height:170pt;min-height:0;flex:none;object-fit:cover}
+  .paper-figure img{height:110pt;min-height:0;flex:none}
+  .paper-figure{border-right:1px solid #ccc}
+  .paper-columns{columns:2;font-size:11pt}
+  .paper-nav,.paper-actions,.paper-more{display:none!important}
+  .paper-footer{display:block}
+}

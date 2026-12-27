@@ -1,12 +1,14 @@
 const KEY='burgerschAAp.progress.v1';
-export const blank=()=>({schemaVersion:1,visited:{},scenarios:{}});
+export const blank=()=>({schemaVersion:1,visited:{},scenarios:{},news:{opened:{},listened:{}}});
 const text=(v,max=4000)=>typeof v==='string'?v.slice(0,max):'';
 const iso=v=>typeof v==='string' && /^\d{4}-\d{2}-\d{2}T/.test(v) && !Number.isNaN(Date.parse(v))?v:'';
 export function sanitize(raw,locaties,scenarios){
   if(!raw||raw.schemaVersion!==1||typeof raw.visited!=='object'||!raw.visited||typeof raw.scenarios!=='object'||!raw.scenarios)throw Error('Dit is geen geldige BurgerschAAp-back-up (schema 1).');
   const data=blank();
   for(const l of locaties){const v=raw.visited[l.id];if(iso(v))data.visited[l.id]=v;}
-  for(const s of scenarios){const p=raw.scenarios[s.id];if(!p||p.version!==s.versie)continue;
+  for(const s of scenarios){
+    for(const k of ['opened','listened']){const t=raw.news?.[k]?.[s.id];if(iso(t))data.news[k][s.id]=t}
+    const p=raw.scenarios[s.id];if(!p||p.version!==s.versie)continue;
     const choiceNode=s.nodes.find(n=>n.type==='choice');
     const choice=choiceNode?.keuzes.find(c=>c.id===p.choice);
     const validNode=s.nodes.some(n=>n.id===p.node);

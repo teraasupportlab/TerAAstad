@@ -1,28 +1,20 @@
-# Testresultaten — v0.2.0
-
-De kaartupdate is statisch gecontroleerd op nieuwe afbeeldingsverwijzing, de zes locatiecoördinaten en de JavaScript-syntax. De logische regressietests zijn opnieuw uitgevoerd. Een browsercontrole blijft open: Chromium is niet geïnstalleerd in de werkomgeving. De onderstaande resultaten uit 0.1.0 blijven van toepassing op de ongewijzigde functies.
+# Testresultaten — v0.3.0
 
 Datum: 27 december 2026
 
 ## Uitgevoerd en geslaagd
-- JavaScript-syntaxcontrole met Node: app.js, storage.js, scenario.js en beide testscripts.
-- Gegevenscontrole: unieke ID's, verwijzingen tussen robots, locaties en scenario, alle bijbehorende lokale afbeeldingen en HTML-verwijzingen aanwezig.
-- Alle scenarionodes zijn bereikbaar; alle vier keuzeroutes leiden naar de reflectie.
-- Alle vier routes in de logische test doorlopen: vaste hellingbaan, tijdelijke oplossing, overleg en eigen voorstel.
-- Opslag, herladen, JSON-validatie en portfoliotekst voor iedere route gecontroleerd met een gesimuleerde localStorage.
-- Herziening, wissen, herstel uit back-up, ongeldige import en niet-beschikbare opslag logisch gecontroleerd.
-- Logo en klAAs-bronbeeld visueel geïnspecteerd.
-- ZIP-integriteit en meegeleverde bestanden gecontroleerd na het maken van de ZIP.
+- Node-syntaxcontrole voor applicatiemodules en tests.
+- `npm test`: unieke IDs; drie nieuwsitems, drie scenario’s, zes locaties en geldige robot-, scenario-, nieuws- en afbeeldingsverwijzingen.
+- De realistische kaart behoudt zes niet-overlappende klikgebieden binnen kaartgrenzen.
+- Alle twaalf keuzeroutes in de drie dilemma’s (3 × 4): bronnen → keuze → gevolgen → reflectie, opslag, herladen, JSON-import, portfoliotekst en herziening.
+- Compatibiliteit met schema-1-back-ups van versie 0.1/0.2; nieuwsvoortgang gevalideerd, onbekende IDs genegeerd.
+- Gesimuleerde browser-spraak-API: hele uitzending (intro, drie berichten, slot), selecteren, losse berichten, stoppen, oude callbacks weigeren, transcript, foutmelding als geen Nederlandse stem beschikbaar is.
+- Gesimuleerde DOM: drie krantenartikelen, gekoppelde hoofd- en nevenlocaties, voorpagina, terugblik op de gekozen optie en registratie van geopende artikelen.
+- Nieuwe studio- en buurthuisillustraties visueel gecontroleerd; lokale WebP-bestanden aanwezig.
+- ZIP-integriteit en lokale HTTP-bestandsroutes gecontroleerd.
 
 ## Niet als browserresultaat claimen
-- De lokale Chromium-opstarttest faalde voordat een pagina getoond kon worden: de browserbinary ontbrak.
-- De alternatieve cloudbrowser kon de tijdelijke lokale testserver niet bereiken.
-- Daardoor zijn de daadwerkelijke desktop- en mobiele weergave, layout/clipping, knoppen/links in de browser, toetsenbord en schermlezergedrag, echte browseropslag, downloads, print/PDF en console-output nog niet end-to-end geverifieerd.
-- tests/check.mjs bevat een reproduceerbaar browseracceptatiescript voor desktop 1000 × 500, mobiel 390 en 320 pixels, locatiebezoeken, tekstmenu, alle vertakkingen, herladen, export, wissen, import en print/PDF. Voer dit script uit op een systeem met een werkende Chromium/Playwright-installatie.
-
-## Openstaande acceptatie
-1. Gebruiker controleert publicatie op GitHub Pages op desktop en smartphone.
-2. Controleren dat het hoofdscherm geen ongewenste scroll of afkapping toont.
-3. Docent beoordeelt het scenario, curriculumkoppeling, naamgeving, bronverwerking en toegankelijkheid; student-proefspel en formele validatie volgen nog.
-4. Herkomst/gebruikstoestemming logo en robotbeelden bevestigen vóór bredere publicatie.
-5. Nieuwe realistische stadskaartcompositie en klikgebieden op desktop en mobiel goedkeuren vóór fase 2.
+- De lokale Chromium-installatie beschikt niet over het uitvoerbare browserbestand. Werkelijke browserlay-out (desktop 1000×500 zonder pagina-scroll, mobiel 390/320), echte browser-TTS/klank en mondanimatie, bediening via toetsenbord/schermlezer, print en downloads zijn niet live getest.
+- `tests/check.mjs` bevat een voorbereid browseracceptatiescript voor deze routes en het bestaande portfolio. Voer dit uit op een systeem met Chromium en Playwright.
+- Er is geen extern nieuws opgehaald: nieuws, artikelen, cijfers en consequenties zijn fictieve oefeningen. De actualiteit is een bewuste didactische simulatie met een vaste eerste editie.
+- Docentvalidatie en student-proefspel blijven nog nodig.

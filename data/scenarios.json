@@ -1,27 +1,429 @@
 [
   {
-    "id":"buurthuis-01","versie":1,"locatieId":"wonen","niveau":"Mbo 2 · verdieping mogelijk","titel":"Iedereen moet naar binnen kunnen","duur":"15–20 min",
-    "leerdoelen":["Verschillende belangen herkennen","Feiten en meningen onderscheiden","Een keuze onderbouwen met bronnen","Gevolgen afwegen en reflecteren"],
-    "startNode":"situatie",
-    "bronnen":[
-      {"id":"bron-1","titel":"Verslag van de buurtvereniging","type":"Fictief document","tekst":"Het buurthuis heeft één publieke ingang met drie treden. De vereniging organiseert elke week een spelavond. Het verslag meldt dat bezoekers die moeite hebben met traplopen vaak hulp vragen. Het verslag zegt niet hoeveel mensen het buurthuis daardoor vermijden."},
-      {"id":"bron-2","titel":"Begroting van de buurtvereniging","type":"Fictieve cijfers","tekst":"Er is € 6.000 beschikbaar. Een vaste hellingbaan kost volgens een voorlopige inschatting € 5.000; een veilige tijdelijke oplossing met passende begeleiding wordt geschat op € 1.500; een onderzoek en overleg kosten naar schatting € 500. De prijzen en geschiktheid zijn nog niet definitief. Technische veiligheid moet vóór uitvoering worden gecontroleerd."},
-      {"id":"bron-3","titel":"Reacties uit de buurt","type":"Fictieve getuigenissen","tekst":"HendicAAp: 'Ik wil graag zelfstandig naar de spelavond kunnen, net zoals mijn buren.' kAArel: 'Ik wil investeren in toegang, maar ook geld overhouden voor activiteiten en onderhoud.' Deze reacties laten belangen en meningen zien, geen volledige inventarisatie van de buurt."}
+    "id": "buurthuis-01",
+    "versie": 1,
+    "locatieId": "wonen",
+    "niveau": "Mbo 2 · verdieping mogelijk",
+    "titel": "Iedereen moet naar binnen kunnen",
+    "duur": "15–20 min",
+    "leerdoelen": [
+      "Verschillende belangen herkennen",
+      "Feiten en meningen onderscheiden",
+      "Een keuze onderbouwen met bronnen",
+      "Gevolgen afwegen en reflecteren"
     ],
-    "nodes":[
-      {"id":"situatie","type":"context","spreker":"klaas","tekst":"De spelavond in het buurthuis is populair. Maar bij de ingang liggen drie treden. HendicAAp wil graag zelfstandig naar binnen. De vereniging heeft beperkt geld en vraagt jou om mee te denken.","nextNode":"onderzoek"},
-      {"id":"onderzoek","type":"sources","spreker":"hendicaap","tekst":"Ik wil graag meedoen zonder telkens iemand om hulp te moeten vragen. Maar ik snap dat de vereniging keuzes moet maken. Bekijk eerst wat we weten.","nextNode":"keuze"},
-      {"id":"keuze","type":"choice","spreker":"karel","tekst":"We hebben € 6.000 uit onze fictieve begroting. Welk voorstel wil jij aan de vereniging doen? Noem een reden, gebruik een bron en denk ook aan een ander belang.","keuzes":[
-        {"id":"vast","label":"Onderzoek en reserveer geld voor een vaste hellingbaan","nextNode":"gevolg-vast","gevolgen":["Budget: naar schatting € 1.000 over bij uitvoering.","Toegankelijkheid: structurele verbetering mogelijk, mits de oplossing veilig en passend is.","Activiteiten: minder budget beschikbaar voor andere plannen."],"feedback":"Je kiest voor een structurele oplossing. Bespreek welke inwoners baat hebben bij de aanpassing, laat de veiligheid beoordelen en controleer de offerte."},
-        {"id":"tijdelijk","label":"Regel eerst een veilige tijdelijke oplossing en spaar verder","nextNode":"gevolg-tijdelijk","gevolgen":["Budget: naar schatting € 4.500 over.","Toegankelijkheid: kan sneller verbeteren, maar mogelijk niet volledig zelfstandig.","Activiteiten: meer ruimte voor bestaande activiteiten."],"feedback":"Je probeert snelheid en budget te combineren. Vraag HendicAAp en andere bezoekers of de tijdelijke oplossing werkelijk werkt. Controleer veiligheid en leg een vervolgdatum vast."},
-        {"id":"overleg","label":"Organiseer overleg en onderzoek meerdere oplossingen","nextNode":"gevolg-overleg","gevolgen":["Budget: naar schatting € 5.500 over na onderzoek.","Toegankelijkheid: nog geen directe verbetering.","Inspraak: meer inwoners kunnen hun wensen en zorgen delen."],"feedback":"Je geeft ruimte voor meer perspectieven en informatie. Denk ook aan de inwoners die nu niet zelfstandig naar binnen kunnen: welke tijdelijke, veilige maatregel en welke deadline stel je voor?"},
-        {"id":"eigen","label":"Stel een eigen oplossing voor","nextNode":"gevolg-eigen","gevolgen":["Budget, toegankelijkheid en inspraak: bepaal zelf welke effecten waarschijnlijk zijn.","Controleer veiligheid, kosten en uitvoerbaarheid."],"feedback":"Een eigen voorstel kan passend zijn. Controleer of je zowel toegang als andere belangen meeneemt. Welke informatie ontbreekt nog?"}
-      ]},
-      {"id":"gevolg-vast","type":"outcome","spreker":"klaas","nextNode":"reflectie"},
-      {"id":"gevolg-tijdelijk","type":"outcome","spreker":"klaas","nextNode":"reflectie"},
-      {"id":"gevolg-overleg","type":"outcome","spreker":"klaas","nextNode":"reflectie"},
-      {"id":"gevolg-eigen","type":"outcome","spreker":"klaas","nextNode":"reflectie"},
-      {"id":"reflectie","type":"end","spreker":"klaas","tekst":"Er is niet één perfecte keuze. Het gaat om hoe jij je voorstel onderbouwt en de gevolgen afweegt.","reflectievragen":["Welk belang van een andere inwoner woog jij mee, en hoe?","Wat zou je nog uitzoeken of aan je voorstel veranderen? Waarom?"],"bewijsstuk":"Een onderbouwd voorstel met geraadpleegde bronnen en reflectie."}
+    "startNode": "situatie",
+    "bronnen": [
+      {
+        "id": "bron-1",
+        "titel": "Verslag van de buurtvereniging",
+        "type": "Fictief document",
+        "tekst": "Het buurthuis heeft één publieke ingang met drie treden. De vereniging organiseert elke week een spelavond. Het verslag meldt dat bezoekers die moeite hebben met traplopen vaak hulp vragen. Het verslag zegt niet hoeveel mensen het buurthuis daardoor vermijden."
+      },
+      {
+        "id": "bron-2",
+        "titel": "Begroting van de buurtvereniging",
+        "type": "Fictieve cijfers",
+        "tekst": "Er is € 6.000 beschikbaar. Een vaste hellingbaan kost volgens een voorlopige inschatting € 5.000; een veilige tijdelijke oplossing met passende begeleiding wordt geschat op € 1.500; een onderzoek en overleg kosten naar schatting € 500. De prijzen en geschiktheid zijn nog niet definitief. Technische veiligheid moet vóór uitvoering worden gecontroleerd."
+      },
+      {
+        "id": "bron-3",
+        "titel": "Reacties uit de buurt",
+        "type": "Fictieve getuigenissen",
+        "tekst": "HendicAAp: 'Ik wil graag zelfstandig naar de spelavond kunnen, net zoals mijn buren.' kAArel: 'Ik wil investeren in toegang, maar ook geld overhouden voor activiteiten en onderhoud.' Deze reacties laten belangen en meningen zien, geen volledige inventarisatie van de buurt."
+      }
+    ],
+    "nodes": [
+      {
+        "id": "situatie",
+        "type": "context",
+        "spreker": "klaas",
+        "tekst": "De spelavond in het buurthuis is populair. Maar bij de ingang liggen drie treden. HendicAAp wil graag zelfstandig naar binnen. De vereniging heeft beperkt geld en vraagt jou om mee te denken.",
+        "nextNode": "onderzoek"
+      },
+      {
+        "id": "onderzoek",
+        "type": "sources",
+        "spreker": "hendicaap",
+        "tekst": "Ik wil graag meedoen zonder telkens iemand om hulp te moeten vragen. Maar ik snap dat de vereniging keuzes moet maken. Bekijk eerst wat we weten.",
+        "nextNode": "keuze"
+      },
+      {
+        "id": "keuze",
+        "type": "choice",
+        "spreker": "karel",
+        "tekst": "We hebben € 6.000 uit onze fictieve begroting. Welk voorstel wil jij aan de vereniging doen? Noem een reden, gebruik een bron en denk ook aan een ander belang.",
+        "keuzes": [
+          {
+            "id": "vast",
+            "label": "Onderzoek en reserveer geld voor een vaste hellingbaan",
+            "nextNode": "gevolg-vast",
+            "gevolgen": [
+              "Budget: naar schatting € 1.000 over bij uitvoering.",
+              "Toegankelijkheid: structurele verbetering mogelijk, mits de oplossing veilig en passend is.",
+              "Activiteiten: minder budget beschikbaar voor andere plannen."
+            ],
+            "feedback": "Je kiest voor een structurele oplossing. Bespreek welke inwoners baat hebben bij de aanpassing, laat de veiligheid beoordelen en controleer de offerte."
+          },
+          {
+            "id": "tijdelijk",
+            "label": "Regel eerst een veilige tijdelijke oplossing en spaar verder",
+            "nextNode": "gevolg-tijdelijk",
+            "gevolgen": [
+              "Budget: naar schatting € 4.500 over.",
+              "Toegankelijkheid: kan sneller verbeteren, maar mogelijk niet volledig zelfstandig.",
+              "Activiteiten: meer ruimte voor bestaande activiteiten."
+            ],
+            "feedback": "Je probeert snelheid en budget te combineren. Vraag HendicAAp en andere bezoekers of de tijdelijke oplossing werkelijk werkt. Controleer veiligheid en leg een vervolgdatum vast."
+          },
+          {
+            "id": "overleg",
+            "label": "Organiseer overleg en onderzoek meerdere oplossingen",
+            "nextNode": "gevolg-overleg",
+            "gevolgen": [
+              "Budget: naar schatting € 5.500 over na onderzoek.",
+              "Toegankelijkheid: nog geen directe verbetering.",
+              "Inspraak: meer inwoners kunnen hun wensen en zorgen delen."
+            ],
+            "feedback": "Je geeft ruimte voor meer perspectieven en informatie. Denk ook aan de inwoners die nu niet zelfstandig naar binnen kunnen: welke tijdelijke, veilige maatregel en welke deadline stel je voor?"
+          },
+          {
+            "id": "eigen",
+            "label": "Stel een eigen oplossing voor",
+            "nextNode": "gevolg-eigen",
+            "gevolgen": [
+              "Budget, toegankelijkheid en inspraak: bepaal zelf welke effecten waarschijnlijk zijn.",
+              "Controleer veiligheid, kosten en uitvoerbaarheid."
+            ],
+            "feedback": "Een eigen voorstel kan passend zijn. Controleer of je zowel toegang als andere belangen meeneemt. Welke informatie ontbreekt nog?"
+          }
+        ]
+      },
+      {
+        "id": "gevolg-vast",
+        "type": "outcome",
+        "spreker": "klaas",
+        "nextNode": "reflectie"
+      },
+      {
+        "id": "gevolg-tijdelijk",
+        "type": "outcome",
+        "spreker": "klaas",
+        "nextNode": "reflectie"
+      },
+      {
+        "id": "gevolg-overleg",
+        "type": "outcome",
+        "spreker": "klaas",
+        "nextNode": "reflectie"
+      },
+      {
+        "id": "gevolg-eigen",
+        "type": "outcome",
+        "spreker": "klaas",
+        "nextNode": "reflectie"
+      },
+      {
+        "id": "reflectie",
+        "type": "end",
+        "spreker": "klaas",
+        "tekst": "Er is niet één perfecte keuze. Het gaat om hoe jij je voorstel onderbouwt en de gevolgen afweegt.",
+        "reflectievragen": [
+          "Welk belang van een andere inwoner woog jij mee, en hoe?",
+          "Wat zou je nog uitzoeken of aan je voorstel veranderen? Waarom?"
+        ],
+        "bewijsstuk": "Een onderbouwd voorstel met geraadpleegde bronnen en reflectie."
+      }
+    ]
+  },
+  {
+    "id": "plein-01",
+    "versie": 1,
+    "locatieId": "bestuur",
+    "niveau": "Mbo 2 · verdieping mogelijk",
+    "titel": "Meer groen of meer parkeerplaatsen?",
+    "duur": "15–20 min",
+    "leerdoelen": [
+      "Verschillende belangen herkennen",
+      "Feiten, meningen en aannames onderscheiden",
+      "Een keuze onderbouwen met bronnen",
+      "Gevolgen afwegen en reflecteren"
+    ],
+    "startNode": "situatie",
+    "hints": {
+      "context": "Denk aan buurtbewoners, klanten, bezoekers met een beperking en mensen die het plein beheren.",
+      "sources": "Een wens of verwachting is nog geen bewezen gevolg. Zoek welke feiten al vaststaan.",
+      "choice": "Verwijs naar een bron en bespreek wie mogelijk nadeel ondervindt.",
+      "outcome": "Welke gevolgen hangen af van een nog onbekend parkeeronderzoek?",
+      "end": "Benoem één concrete vraag die je nog aan de gemeente of een inwoner wilt stellen."
+    },
+    "bronnen": [
+      {
+        "id": "bron-1",
+        "titel": "Notitie van de gemeente",
+        "type": "Fictief document",
+        "tekst": "Er liggen acht bestaande parkeerplaatsen in het projectgebied. De gemeente kan alle acht behouden of een deel omvormen tot een groene ontmoetingsplek. Een parkeeronderzoek en toegankelijkheidscontrole moeten nog worden gedaan; de raad heeft geen besluit genomen."
+      },
+      {
+        "id": "bron-2",
+        "titel": "Reactie van een ondernemer",
+        "type": "Fictief interview",
+        "tekst": "OndernemAAr: “Sommige klanten komen met de auto. Ik ben bang dat ze minder vaak komen als parkeren moeilijker wordt.” Dit is zijn verwachting; omzetgegevens ontbreken."
+      },
+      {
+        "id": "bron-3",
+        "titel": "Reactie van een bewoner",
+        "type": "Fictief interview",
+        "tekst": "kAArel: “In de zomer zoek ik graag schaduw en een plek om buren te spreken. Ik zou graag meer bomen en bankjes zien.” Dit is zijn wens, geen onderzoek onder alle bewoners."
+      }
+    ],
+    "nodes": [
+      {
+        "id": "situatie",
+        "type": "context",
+        "spreker": "klaas",
+        "tekst": "De gemeente wil het plein bij het gemeentehuis vernieuwen. Er is plek voor acht parkeerplaatsen of voor een grotere groene ontmoetingsplek. Inwoners denken daar verschillend over. Als inwoner mag jij een voorstel doen.",
+        "nextNode": "onderzoek"
+      },
+      {
+        "id": "onderzoek",
+        "type": "sources",
+        "spreker": "democraat",
+        "tekst": "We willen weten wat bewoners én bezoekers nodig hebben. Bekijk de ideeën en de voorlopige cijfers. Die zijn nog geen definitief besluit.",
+        "nextNode": "keuze"
+      },
+      {
+        "id": "keuze",
+        "type": "choice",
+        "spreker": "democraat",
+        "tekst": "Wat adviseer jij de gemeenteraad? Gebruik een bron en bespreek welke inwoners voordeel of nadeel kunnen ervaren.",
+        "keuzes": [
+          {
+            "id": "groen",
+            "label": "Maak een groene ontmoetingsplek met goede toegankelijke routes",
+            "nextNode": "gevolg-groen",
+            "gevolgen": [
+              "Leefomgeving: meer schaduw en ruimte om elkaar te ontmoeten mogelijk.",
+              "Bereikbaarheid: sommige bezoekers moeten mogelijk verder lopen.",
+              "Onderzoek: breng toegankelijkheid, beheer en parkeerdruk in kaart."
+            ],
+            "feedback": "Je legt de nadruk op de leefomgeving. Onderzoek ook de gevolgen voor bezoekers die afhankelijk zijn van parkeren dichtbij."
+          },
+          {
+            "id": "parkeren",
+            "label": "Behoud de parkeerplaatsen en voeg beperkt groen toe",
+            "nextNode": "gevolg-parkeren",
+            "gevolgen": [
+              "Bereikbaarheid: bestaande parkeerplekken blijven beschikbaar.",
+              "Leefomgeving: er blijft minder ruimte voor schaduw en ontmoeting.",
+              "Onderzoek: bekijk waar groen op andere plekken mogelijk is."
+            ],
+            "feedback": "Je houdt rekening met bereikbaarheid. Luister ook naar bewoners die meer groen willen en onderzoek andere locaties."
+          },
+          {
+            "id": "combinatie",
+            "label": "Ontwerp een combinatie van een kleiner parkje en parkeerplekken",
+            "nextNode": "gevolg-combinatie",
+            "gevolgen": [
+              "Ruimte: beide functies krijgen minder plek dan in een volledig ontwerp.",
+              "Inspraak: meer belangen kunnen worden meegenomen.",
+              "Onderzoek: laat een veilig en toegankelijk ontwerp ook op kosten controleren."
+            ],
+            "feedback": "Je zoekt een middenweg. Zet goed op een rij of de combinatie werkelijk werkt voor de groepen die je wilt helpen."
+          },
+          {
+            "id": "eigen",
+            "label": "Stel een eigen oplossing voor",
+            "nextNode": "gevolg-eigen",
+            "gevolgen": [
+              "Ruimte: werk uit hoeveel plaats je voorstel vraagt.",
+              "Belangen: bespreek wie er voor- en nadeel van heeft.",
+              "Onderzoek: controleer haalbaarheid en toegankelijkheid."
+            ],
+            "feedback": "Leg uit hoe jouw voorstel met de beschikbare ruimte omgaat, wie je raadpleegt en wat er nog uitgezocht moet worden."
+          }
+        ]
+      },
+      {
+        "id": "gevolg-groen",
+        "type": "outcome",
+        "spreker": "klaas",
+        "nextNode": "reflectie"
+      },
+      {
+        "id": "gevolg-parkeren",
+        "type": "outcome",
+        "spreker": "klaas",
+        "nextNode": "reflectie"
+      },
+      {
+        "id": "gevolg-combinatie",
+        "type": "outcome",
+        "spreker": "klaas",
+        "nextNode": "reflectie"
+      },
+      {
+        "id": "gevolg-eigen",
+        "type": "outcome",
+        "spreker": "klaas",
+        "nextNode": "reflectie"
+      },
+      {
+        "id": "reflectie",
+        "type": "end",
+        "spreker": "klaas",
+        "tekst": "Er is niet één perfecte keuze. Het gaat om jouw afweging, de onderbouwing en wat je nog wilt onderzoeken.",
+        "reflectievragen": [
+          "Welk belang van een andere inwoner hield jij in gedachten, en waarom?",
+          "Welke informatie zou je nog verzamelen voordat de raad beslist?"
+        ],
+        "bewijsstuk": "Een onderbouwd voorstel met geraadpleegde bronnen en reflectie."
+      }
+    ]
+  },
+  {
+    "id": "bericht-01",
+    "versie": 1,
+    "locatieId": "media",
+    "niveau": "Mbo 2 · verdieping mogelijk",
+    "titel": "Deel je het bericht of controleer je eerst?",
+    "duur": "15–20 min",
+    "leerdoelen": [
+      "Verschillende belangen herkennen",
+      "Feiten, meningen en aannames onderscheiden",
+      "Een keuze onderbouwen met bronnen",
+      "Gevolgen afwegen en reflecteren"
+    ],
+    "startNode": "situatie",
+    "hints": {
+      "context": "Wie kan gevolgen ervaren als een onbevestigd bericht wordt verspreid?",
+      "sources": "Vergelijk letterlijk wat het centrum meldt met wat de onbekende gebruiker beweert.",
+      "choice": "Schrijf een voorstel waarin je geen onbevestigde claim als feit presenteert.",
+      "outcome": "Denk aan bereik, snelheid, onzekerheid en het vertrouwen van lezers.",
+      "end": "Benoem wat je zou doen als je achteraf merkt dat een bericht onjuist was."
+    },
+    "bronnen": [
+      {
+        "id": "bron-1",
+        "titel": "Bericht op een buurtplatform",
+        "type": "Fictief socialemediabericht",
+        "tekst": "Een onbekende gebruiker schrijft: “Gehoord dat het hele gezondheidscentrum volgende maand dichtgaat! Deel dit!” Het bericht noemt geen medewerker, document of andere controleerbare bron."
+      },
+      {
+        "id": "bron-2",
+        "titel": "Mededeling gezondheidscentrum",
+        "type": "Fictief officieel bericht",
+        "tekst": "Het centrum meldt dat de ingang tijdelijk wordt verbouwd. Het gebouw blijft volgens de mededeling open; bezoekers gebruiken tijdelijk de zij-ingang. Nadere informatie over de datum volgt. Er staat niets over een permanente sluiting."
+      },
+      {
+        "id": "bron-3",
+        "titel": "Reactie van een inwoner",
+        "type": "Fictief interview",
+        "tekst": "sAAm: “Ik schrok van het bericht. Ik wil weten of ik straks nog naar mijn afspraak kan.” Deze reactie laat bezorgdheid zien, maar bewijst niet dat het centrum sluit."
+      }
+    ],
+    "nodes": [
+      {
+        "id": "situatie",
+        "type": "context",
+        "spreker": "klaas",
+        "tekst": "Op een fictief buurtplatform staat dat het gezondheidscentrum volgende maand zou sluiten. Inwoners maken zich zorgen en het bericht wordt gedeeld. JournalistAA wil zorgvuldig uitzoeken wat werkelijk is aangekondigd.",
+        "nextNode": "onderzoek"
+      },
+      {
+        "id": "onderzoek",
+        "type": "sources",
+        "spreker": "journalistaa",
+        "tekst": "Een bericht op sociale media kan snel rondgaan. Bekijk het originele bericht, de mededeling van het centrum en een reactie uit de buurt. Wat is bevestigd en wat nog niet?",
+        "nextNode": "keuze"
+      },
+      {
+        "id": "keuze",
+        "type": "choice",
+        "spreker": "journalistaa",
+        "tekst": "Je helpt de nieuwsredactie. Welk publicatievoorstel doe jij? Gebruik bronnen en denk aan inwoners die zich zorgen maken.",
+        "keuzes": [
+          {
+            "id": "verduidelijk",
+            "label": "Publiceer een kort gecontroleerd bericht met een bronverwijzing",
+            "nextNode": "gevolg-verduidelijk",
+            "gevolgen": [
+              "Informatie: lezers krijgen de bevestigde mededeling te zien.",
+              "Onzekerheid: de datum van de verbouwing blijft nog onbekend.",
+              "Vertrouwen: duidelijk aangeven wat wel en niet bekend is kan helpen."
+            ],
+            "feedback": "Je maakt onderscheid tussen bevestigd nieuws en een onbevestigde claim. Vermeld datum en bron, en actualiseer het bericht zodra meer bekend is."
+          },
+          {
+            "id": "wacht",
+            "label": "Vraag het centrum om bevestiging en publiceer daarna",
+            "nextNode": "gevolg-wacht",
+            "gevolgen": [
+              "Zekerheid: mogelijk krijg je aanvullende informatie uit eerste hand.",
+              "Tijd: bezorgde inwoners wachten langer op verduidelijking.",
+              "Communicatie: vertel zo nodig intussen dat je het bericht onderzoekt."
+            ],
+            "feedback": "Je geeft prioriteit aan controle. Denk na hoe je ondertussen vragen van bezorgde inwoners eerlijk beantwoordt."
+          },
+          {
+            "id": "uitleg",
+            "label": "Publiceer een uitleg over het gerucht, zonder het onbevestigde verhaal als feit te delen",
+            "nextNode": "gevolg-uitleg",
+            "gevolgen": [
+              "Mediawijsheid: lezers leren hoe ze de bron kunnen controleren.",
+              "Bereik: het gerucht kan alsnog extra aandacht krijgen.",
+              "Duidelijkheid: de bevestigde informatie moet centraal staan."
+            ],
+            "feedback": "Je helpt lezers kritisch kijken. Voorkom dat de onbevestigde claim de hoofdboodschap wordt."
+          },
+          {
+            "id": "eigen",
+            "label": "Stel een eigen publicatievoorstel voor",
+            "nextNode": "gevolg-eigen",
+            "gevolgen": [
+              "Betrouwbaarheid: leg uit hoe je informatie controleert.",
+              "Inwoners: denk aan vragen en zorgen bij lezers.",
+              "Actualiteit: geef aan hoe je fouten herstelt of nieuws bijwerkt."
+            ],
+            "feedback": "Onderbouw je eigen werkwijze. Maak duidelijk wat je zeker weet, wat niet en welke bron je gebruikt."
+          }
+        ]
+      },
+      {
+        "id": "gevolg-verduidelijk",
+        "type": "outcome",
+        "spreker": "klaas",
+        "nextNode": "reflectie"
+      },
+      {
+        "id": "gevolg-wacht",
+        "type": "outcome",
+        "spreker": "klaas",
+        "nextNode": "reflectie"
+      },
+      {
+        "id": "gevolg-uitleg",
+        "type": "outcome",
+        "spreker": "klaas",
+        "nextNode": "reflectie"
+      },
+      {
+        "id": "gevolg-eigen",
+        "type": "outcome",
+        "spreker": "klaas",
+        "nextNode": "reflectie"
+      },
+      {
+        "id": "reflectie",
+        "type": "end",
+        "spreker": "klaas",
+        "tekst": "Er is niet één perfecte keuze. Het gaat om jouw afweging, de onderbouwing en wat je nog wilt onderzoeken.",
+        "reflectievragen": [
+          "Hoe hield jij rekening met een inwoner die zich zorgen maakte?",
+          "Hoe zou je je bericht aanpassen als later nieuwe informatie komt?"
+        ],
+        "bewijsstuk": "Een onderbouwd voorstel met geraadpleegde bronnen en reflectie."
+      }
     ]
   }
 ]
