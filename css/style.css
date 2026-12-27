@@ -402,3 +402,11 @@ dialog:has(.city-report){width:650px;max-width:calc(100vw - 24px)}
   .sprite-frame{bottom:15px}
 }
 @media(prefers-reduced-motion:reduce){.location-robot.speaking .sprite-frame img{animation:none}}
+
+/* Teacher-only test interface: no student completion or release required. */
+.teacher-test-box{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:8px 10px;background:#edf5ee;border:1px solid #c8dacf;border-radius:8px}
+.teacher-test-box .button{min-height:36px;font-weight:bold}
+.teacher-test-box small{font-size:11px;color:#425e56;line-height:1.35}
+.preview-banner{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#e9f4ed;border:1px solid #bcdbca;border-radius:7px;padding:7px 10px;font-size:12px;color:#37594d}
+.preview-banner strong{font-size:11px;letter-spacing:.5px;color:#135d53}
+@media(max-width:600px){.preview-banner{gap:4px}}

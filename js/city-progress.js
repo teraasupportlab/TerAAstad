@@ -1,6 +1,6 @@
 // Read-only views of already released, completed work. No new storage keys.
-import {sequence,releaseStatus,cleared} from './release.js?v=0.8.1';
-import {choices,getChoice,isDone,comparisons,tally,voteText} from './scenario.js?v=0.8.1';
+import {sequence,releaseStatus,cleared} from './release.js?v=0.8.2';
+import {choices,getChoice,isDone,comparisons,tally,voteText} from './scenario.js?v=0.8.2';
 export const dimensions=['Politiek-juridisch','Economisch','Sociaal-maatschappelijk','Vitaal burgerschap'];
 export function cityProgress(state,scenarios){
  const view=releaseStatus(state),byId=new Map(scenarios.map(s=>[s.id,s])),allowed=new Set(view.availableIds);

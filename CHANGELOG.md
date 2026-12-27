@@ -1,5 +1,10 @@
 # Wijzigingslog
 
+## 0.8.2 — Docenttest reportages
+- Test elk interview direct vanuit de docentpagina, ongeacht vrijgave of leerlingvoortgang.
+- Prev/next tussen alle 32 reportages, met herkenbare testmodus.
+- Geen wijziging van leerlingopslag of vrijgaven; testoptie niet in het leerlingmenu.
+
 ## 0.8.1 — Natuurlijker gesprek
 - ReporterAA en de geïnterviewden naar elkaar toe, met gedeelde hoogte en grondlijn; transparante marges automatisch gecompenseerd.
 - Stabiele plaatsen voor twee aanwezige gasten, zonder wisselen bij iedere spreekbeurt.

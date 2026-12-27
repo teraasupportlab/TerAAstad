@@ -1,5 +1,5 @@
-import {freshProgress,validRound,tally,comparisons,finishComparison} from './scenario.js?v=0.8.1';
-import {blankRelease,cleanRelease,mergeReleaseCode,TEACHER_KEY} from './release.js?v=0.8.1';
+import {freshProgress,validRound,tally,comparisons,finishComparison} from './scenario.js?v=0.8.2';
+import {blankRelease,cleanRelease,mergeReleaseCode,TEACHER_KEY} from './release.js?v=0.8.2';
 const KEY='burgerschAAp.progress.v1';
 export const TEST_RESET_KEY='burgerschAAp.test.reset.v1';
 export const TEACHER_DRAFT_KEY='burgerschAAp.teacher.v1';

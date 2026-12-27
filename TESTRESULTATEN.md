@@ -1,3 +1,12 @@
+# Testresultaten — v0.8.2
+
+- Alle 32 reportages rechtstreeks geopend met de echte docentpagina-handlers in een DOM-model; correcte locatie, volgnummer, vorig/volgend, probleemweergave en sluitknop.
+- De volledige leerling-/docentopslag is byte voor byte vergeleken vóór en na alle 32 previews. Geen wijziging; vrijgavecode 1 blijft actief.
+- Directe docentpreview via vorige/volgende werkt; een extra testparameter bij de leerlingroute geeft geen toegang tot toekomstige edities.
+- De volledige regressietestset is opnieuw uitgevoerd. De daadwerkelijke browserweergave en native browserstem moeten na publicatie worden gecontroleerd.
+
+---
+
 # Testresultaten — v0.8.1
 
 - Alle 32 reportages: oriëntatie van reporter en gasten, zichtbaarheid van de actieve spreker, geen plaatswissel voor de twee vaste gasten, volledige spreekvolgorde, stop en probleemweergave.

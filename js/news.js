@@ -1,5 +1,5 @@
-import {cityReport,cityProgress,previousAtLocation} from './city-progress.js?v=0.8.1';
-import {getChoice,isDone,voteText} from './scenario.js?v=0.8.1';
+import {cityReport,cityProgress,previousAtLocation} from './city-progress.js?v=0.8.2';
+import {getChoice,isDone,voteText} from './scenario.js?v=0.8.2';
 const $=s=>document.querySelector(s);
 const selectedId=()=>new URLSearchParams(location.search).get('id');
 
@@ -145,7 +145,11 @@ export function openInterview(ctx,item){
     const fallback=robot?.reportageAfbeelding&&robot.afbeelding!==primary?robot.afbeelding:'';
     return '<div class="location-robot" id="scene-robot-'+k+'" data-interview-person="'+esc(id)+'" data-facing="'+(id===reporter?'right':'left')+'" data-slot="'+(k===0?'reporter':k===1?'guest-one':k===2?'guest-two':'offscreen')+'"><div class="sprite-frame">'+(robot?'<img id="scene-sprite-'+k+'" src="'+esc(primary)+'"'+(fallback?' data-fallback="'+esc(fallback)+'"':'')+' alt="'+esc(name(id))+'">':'')+'</div><span class="scene-name">'+esc(name(id))+'</span></div>';
   }).join('');
-  modal('Reportage op locatie','<section class="interview"><figure class="location-shot"><div class="location-stage" id="location-stage" style="'+sceneStyle+'" role="img" aria-label="'+esc(beeld?.omschrijving||report.locatie)+'"><div class="location-camera"><span class="loc-channel">TerAA <b>JournAAl</b></span><span class="loc-tag">OP LOCATIE</span></div>'+cast+'<div class="location-lower"><span id="scene-speaker">'+esc(name(reporter))+' · verslaggever</span><strong>'+esc(report.locatie)+'</strong><small>Fictieve reportage</small></div></div><figcaption>'+esc(beeld?.omschrijving||'Fictieve impressie uit TerAAstad')+'</figcaption></figure><div class="reportage-participants"><span>In gesprek:</span> '+roster.map(id=>esc(name(id))).join(' · ')+'</div><div class="interview-controls"><button class="button primary" id="interview-play">▶ Speel interview</button><button class="button outline" id="interview-stop" disabled>■ Stop</button><button class="button outline" id="interview-evidence" aria-pressed="false">Probleem in beeld</button><span id="interview-status" role="status">Lees mee of luister.</span></div><ol class="interview-transcript" id="interview-transcript">'+turns.map((t,i)=>'<li id="interview-line-'+i+'"><b>'+esc(name(t.spreker))+'</b><p>'+esc(t.tekst)+'</p></li>').join('')+'</ol><div class="actions"><button class="button outline" id="interview-close">Sluiten</button>'+(ctx.routeAction?.(item.id,{fromNews:true,prefix:true})||'')+'</div></section>',()=>{
+  const preview=ctx.preview;
+  const previewLink=(id,label)=>id?'<a class="button outline" href="docent.html?id='+encodeURIComponent(id)+'&amp;test=reportage">'+label+'</a>':'';
+  const previewActions=preview?previewLink(preview.previous,'← Vorige reportage')+previewLink(preview.next,'Volgende reportage →'):'';
+  const previewBanner=preview?'<div class="preview-banner"><strong>TESTMODUS · '+preview.number+' / '+preview.total+'</strong><span>Leerlingvoortgang, vrijgaven en antwoorden blijven ongewijzigd.</span></div>':'';
+  modal(preview?'Testreportage · '+item.titel:'Reportage op locatie','<section class="interview">'+previewBanner+'<figure class="location-shot"><div class="location-stage" id="location-stage" style="'+sceneStyle+'" role="img" aria-label="'+esc(beeld?.omschrijving||report.locatie)+'"><div class="location-camera"><span class="loc-channel">TerAA <b>JournAAl</b></span><span class="loc-tag">OP LOCATIE</span></div>'+cast+'<div class="location-lower"><span id="scene-speaker">'+esc(name(reporter))+' · verslaggever</span><strong>'+esc(report.locatie)+'</strong><small>Fictieve reportage</small></div></div><figcaption>'+esc(beeld?.omschrijving||'Fictieve impressie uit TerAAstad')+'</figcaption></figure><div class="reportage-participants"><span>In gesprek:</span> '+roster.map(id=>esc(name(id))).join(' · ')+'</div><div class="interview-controls"><button class="button primary" id="interview-play">▶ Speel interview</button><button class="button outline" id="interview-stop" disabled>■ Stop</button><button class="button outline" id="interview-evidence" aria-pressed="false">Probleem in beeld</button><span id="interview-status" role="status">Lees mee of luister.</span></div><ol class="interview-transcript" id="interview-transcript">'+turns.map((t,i)=>'<li id="interview-line-'+i+'"><b>'+esc(name(t.spreker))+'</b><p>'+esc(t.tekst)+'</p></li>').join('')+'</ol><div class="actions"><button class="button outline" id="interview-close">Sluiten</button>'+(preview?previewActions:ctx.routeAction?.(item.id,{fromNews:true,prefix:true})||'')+'</div></section>',()=>{
     const dlg=$('#dialog');
     roster.forEach((id,k)=>bindReportageSprite($('#scene-sprite-'+k)));
     function setStatus(v){if($('#interview-status'))$('#interview-status').textContent=v}
@@ -171,7 +175,7 @@ export function openInterview(ctx,item){
     }
     function next(t,i){
       if(t!==token||!playing)return;
-      if(i>=turns.length){stop('Interview afgelopen. Je kunt verder met het dilemma.');return}
+      if(i>=turns.length){stop(preview?'Testinterview afgelopen.':'Interview afgelopen. Je kunt verder met het dilemma.');return}
       const line=turns[i];active(i);setStatus(name(line.spreker)+' spreekt…');
       try{browserSpeech(line.tekst,{voiceIndex:roster.indexOf(line.spreker),onend:()=>next(t,i+1),onerror:()=>{if(t===token)stop('Voorlezen lukt niet. Lees het gesprek hieronder.')}})}
       catch(e){stop(e.message)}

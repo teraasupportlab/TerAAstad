@@ -1,5 +1,5 @@
 # BurgerschAAp — TerAAstad
-**Versie 0.8.1 · Reportagecompositie, Mijn stad en eindportfolio · 27 december 2026**
+**Versie 0.8.2 · Docenttest reportages, Mijn stad en eindportfolio · 27 december 2026**
 
 Een fictieve stad voor deelname, burgerschap en mediawijsheid op mbo-niveau. Alle verhalen, cijfers, citaten en simulatiegevolgen zijn verzonnen voor niet-commerciële onderwijsdoeleinden.
 
@@ -10,7 +10,14 @@ Een fictieve stad voor deelname, burgerschap en mediawijsheid op mbo-niveau. All
 3. De hoofdmap bevat `index.html`, `journaal.html`, `krant.html`, `stad.html`, `scenario.html`, `portfolio.html`, `dashboard.html`, `docent.html`, `handleiding.html` plus `css/`, `js/`, `data/`, `assets/`, `powerpoints/` en `docentmateriaal/`.
 4. Publiceer de root via GitHub Pages en open de startpagina. Publicatie is niet vanuit deze ontwikkelsessie uitgevoerd.
 
-Deze update (alleen nieuwe en gewijzigde bestanden, voor de volledige bestaande versie 0.8.0) behoudt de bestaande kaart, robotbeelden, het logo, het oorspronkelijke buurthuisdilemma en het lokale opslagformaat. Bij dezelfde publicatie-URL blijft de lokale voortgang behouden. Een reeds afgerond dilemma uit v0.3 wordt omgezet naar een ingeleverde eerste ronde, zodat de student alleen de nieuwe lesfasen hoeft te doorlopen. Schema-1-back-ups blijven importeerbaar. Vernieuw de pagina na publicatie (Ctrl+F5). Het nieuwe welkomstscherm vermeldt **Versie 0.8.1**. Zie je dat nummer niet, controleer of GitHub Pages de nieuwe bestanden daadwerkelijk publiceert. Plaats de inhoud van de ZIP in de bestaande publicatiemap, vervang ook alle HTML-bestanden aan de root en de map js.
+Deze update (alleen nieuwe en gewijzigde bestanden, voor de volledige bestaande versie 0.8.1) behoudt de bestaande kaart, robotbeelden, het logo, het oorspronkelijke buurthuisdilemma en het lokale opslagformaat. Bij dezelfde publicatie-URL blijft de lokale voortgang behouden. Een reeds afgerond dilemma uit v0.3 wordt omgezet naar een ingeleverde eerste ronde, zodat de student alleen de nieuwe lesfasen hoeft te doorlopen. Schema-1-back-ups blijven importeerbaar. Vernieuw de pagina na publicatie (Ctrl+F5). Het nieuwe welkomstscherm vermeldt **Versie 0.8.2**. Zie je dat nummer niet, controleer of GitHub Pages de nieuwe bestanden daadwerkelijk publiceert. Plaats de inhoud van de ZIP in de bestaande publicatiemap, vervang ook alle HTML-bestanden aan de root en de map js.
+
+## Wat is nieuw in 0.8.2?
+
+- Open Welkom en druk op Shift. Kies op de docentpagina een willekeurig dilemma en klik op **Test reportage**. Alle 32 interviews zijn rechtstreeks te controleren, ook nog niet vrijgegeven edities.
+- In het reportagevenster staat duidelijk TESTMODUS met het volgnummer. Gebruik **Vorige reportage** of **Volgende reportage** om zonder leerlinginvulling door de hele reeks te gaan.
+- Je test precies hetzelfde beeld, gesprek en dezelfde browserstem als leerlingen. De test wijzigt geen leerlingantwoorden, nieuwsmeldingen, PDF-registraties, vrijgavecodes of tellingen. Leerlingen krijgen geen testknop.
+- De docentpagina is zoals voorheen een verborgen route, geen echte toegangsbeveiliging. De leerlingroute houdt de bestaande vrijgavevolgorde.
 
 ## Wat is nieuw in 0.8.1?
 
@@ -61,7 +68,7 @@ Sluit nog openstaande tabbladen van oudere TerAAstad-versies. Open de startpagin
 
 ### Inhoud herstellen
 
-Bij de live controle van v0.6.0 toonde het docentmenu slechts drie scenario’s zonder dimensies. De eerdere herstel-ZIP 0.6.1 bevat de volledige `data/scenarios.json` en `data/locaties.json`, plus de drie PowerPoints voor edities 4–6 uit v0.5.0, zodat beide updates niet afzonderlijk nodig zijn. De app controleert vóór het laden of alle 32 dilemma’s, hun primaire dimensies, nieuwsberichten en hoofdlocaties aanwezig zijn. Deze 0.8.1-update vereist een volledige 0.8.0-installatie.
+Bij de live controle van v0.6.0 toonde het docentmenu slechts drie scenario’s zonder dimensies. De eerdere herstel-ZIP 0.6.1 bevat de volledige `data/scenarios.json` en `data/locaties.json`, plus de drie PowerPoints voor edities 4–6 uit v0.5.0, zodat beide updates niet afzonderlijk nodig zijn. De app controleert vóór het laden of alle 32 dilemma’s, hun primaire dimensies, nieuwsberichten en hoofdlocaties aanwezig zijn. Deze 0.8.2-update vereist een volledige 0.8.1-installatie.
 
 ## Voor de docent
 

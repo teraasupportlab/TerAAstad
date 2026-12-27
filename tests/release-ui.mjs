@@ -4,7 +4,7 @@ import fs from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import {blank,read,save,TEACHER_DRAFT_KEY,TEST_RESET_KEY} from '../js/storage.js';
 import {freshProgress,complete,startSecond,finishComparison,choices} from '../js/scenario.js';
-import {formatReleaseCode,applyReleaseCode,releaseStatus,releaseCount} from '../js/release.js';
+import {formatReleaseCode,applyReleaseCode,releaseStatus,releaseCount,sequence} from '../js/release.js';
 const data=Object.fromEntries(await Promise.all(['robots','locaties','scenarios','nieuws'].map(async n=>[n,JSON.parse(await fs.readFile(new URL('../data/'+n+'.json',import.meta.url))) ])));
 globalThis.fetch=async url=>({ok:true,json:async()=>structuredClone(data[url.match(/data\/([^.]+)\.json/)[1]])});
 const users={student:new Map(),teacher:new Map()};
@@ -174,3 +174,32 @@ await boot('dashboard.html','dashboard');assert(!get('#celebrate'));assert(!get(
 await boot('portfolio.html?id='+data.scenarios.at(-1).id,'dashboard');await get('#export').handlers.click();assert(get('#dialog').open);assert.match(get('#dialog').innerHTML,/32 van 32/);assert.match(get('#dialog').innerHTML,/klAAs/);assert.deepEqual(downloads,['BurgerschAAp-portfolio-'+data.scenarios.at(-1).id+'.pdf']);
 await boot('index.html','dashboard');assert.match(get('#main').innerHTML,/Gefeliciteerd/);assert(get('#intro-celebrate'));get('#intro-celebrate').click();assert(get('#dialog').open);await boot('dashboard.html','dashboard');assert(get('#celebrate'));assert(get('#city-report-32'));assert.match(get('#main').innerHTML,/Eindportfolio/);await get('#bundle-pdf').onclick();assert.deepEqual(downloads,['BurgerschAAp-eindportfolio.pdf']);
 console.log('PASS: echte UI-handlers dashboard, locatiearchief, docentenhandleiding, tussenportfolio, laatste losse PDF, feestelijke afsluiting en eindportfolio.');
+
+// v0.8.2: inspect every interview on the teacher page, including unreleased
+// editions, without completing or writing any learner task or release.
+users.preview=new Map();
+await boot('docent.html','preview');
+const teacherBefore=JSON.stringify([...users.preview]);
+const ordered=sequence.map(([id])=>data.nieuws.items.find(n=>n.id===id));
+for(let i=0;i<ordered.length;i++){
+ const item=ordered[i];
+ get('#teacher-select').onchange({target:{value:item.id}});
+ get('#teacher-test-interview').click();
+ assert(get('#dialog').open);
+ assert(get('#dialog').innerHTML.includes(item.interview.beeld.asset));
+ assert(get('#dialog').innerHTML.includes('TESTMODUS · '+(i+1)+' / 32'));
+ assert(!get('#dialog').innerHTML.includes('scenario.html?id='));
+ if(i>0)assert(get('#dialog').innerHTML.includes('docent.html?id='+ordered[i-1].id+'&amp;test=reportage'));
+ else assert(!get('#dialog').innerHTML.includes('Vorige reportage'));
+ if(i<31)assert(get('#dialog').innerHTML.includes('docent.html?id='+ordered[i+1].id+'&amp;test=reportage'));
+ else assert(!get('#dialog').innerHTML.includes('Volgende reportage'));
+ get('#interview-evidence').click();get('#interview-evidence').click();
+ get('#interview-close').click();assert(!get('#dialog').open);
+ assert.equal(JSON.stringify([...users.preview]),teacherBefore,'teacher preview must not modify storage');
+}
+await boot('docent.html?id='+ordered[31].id+'&test=reportage','preview');assert(get('#dialog').open);assert.match(get('#dialog').innerHTML,/32 \/ 32/);get('#interview-close').click();
+get('#teacher-release').click();assert.equal(get('#teacher-release-code').value,formatReleaseCode(1));assert(!get('#release-select-2'));get('#teacher-test-release').click();assert(get('#dialog').open);
+assert.equal(JSON.stringify([...users.preview]),teacherBefore);
+await boot('journaal.html?id='+ordered[31].id+'&interview=1&test=reportage','preview');
+assert(!get('#dialog').innerHTML.includes('TESTMODUS'));assert(!get('#dialog').innerHTML.includes(ordered[31].titel));assert(!get('#main').innerHTML.includes('Test reportage'));assert(!get('#main').innerHTML.includes(ordered[31].titel));
+console.log('PASS docenttest: alle 32 reportages, navigatie, geen wijziging leerlingopslag/vrijgaven, leerlingroute blijft geblokkeerd.');
