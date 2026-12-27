@@ -41,6 +41,7 @@ assert.equal(utterances[0],'Welkom bij het Terraa journaal. Mijn naam is Journal
 assert.match(utterances.at(-1),/Terraakrant/);
 assert.equal(speechText('TerAA JournAAl, JournalistAA, TerAAstad, De TerAAkrant, kAArel, AAdje, HendicAAp, straat, A A.'),'Terraa journaal, Journalista, Terraastad, De Terraakrant, karel, Adje, Hendicap, straat, A.');
 assert.equal(speechText('terAA, terrAA, Ter A A stad, Ter AA krant'),'Terraa, Terraa, Terraastad, Terraakrant');
+assert.equal(speechText('ReporterAA'), 'Reportera');
 assert.equal(speechText('Normaal Nederlands: haar, gaan, meedoen en journaal.'),'Normaal Nederlands: haar, gaan, meedoen en journaal.');
 assert.equal(Object.keys(state.news.listened).length,3);assert(el('#stop').disabled);assert(!el('.tv-screen').classList.contains('speaking'));
 buttons[1].click();assert.equal(el('#tv-headline').textContent,news.items[1].titel);
@@ -91,7 +92,8 @@ console.log('PASS studentnieuws: één dossier per editie, actieve editie als st
 // order; a stop invalidates callbacks and no hidden item can open its report.
 for(const n of news.items){
  assert(openInterview(ctx,n));
- assert(modalData.body.includes(n.interview.locatie));
+ assert(modalData.body.includes(n.interview.locatie));assert(modalData.body.includes(n.interview.beeld.asset));assert(modalData.body.includes(n.interview.beeld.omschrijving));assert(modalData.body.includes('ReporterAA.png'));assert(!modalData.body.includes('JournalistAA.png'));assert.equal(el('#scene-robot-0').id,'scene-robot-0');
+ el('#interview-evidence').click();assert(el('#location-stage').classList.contains('evidence-view'));el('#interview-evidence').click();assert(!el('#location-stage').classList.contains('evidence-view'));
  for(const t of n.interview.gesprek)assert(modalData.body.includes(robots.find(r=>r.id===t.spreker).naam));
  el('#interview-play').click();const spoken=[];
  while(current){const u=current;spoken.push(u.text);assert.equal(u.lang,'nl-NL');current=null;u.onend?.()}

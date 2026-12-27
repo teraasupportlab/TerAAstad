@@ -91,13 +91,15 @@
     "id": "journalistaa",
     "naam": "JournalistAA",
     "afbeelding": "assets/robots/JournalistAA.png",
-    "beroep": "Journalist",
-    "bio": "Onderzoekt berichten, stelt vragen en controleert bronnen.",
+    "beroep": "Nieuwslezer",
+    "bio": "Presenteert het TerAA JournAAl in de studio, controleert bronnen en schakelt naar ReporterAA op locatie.",
     "interesses": [
       "Nieuws",
       "Onderzoek"
     ],
-    "relaties": []
+    "relaties": [
+      "reporteraa"
+    ]
   },
   {
     "id": "aadje",
@@ -554,5 +556,20 @@
       "De stad"
     ],
     "relaties": []
+  },
+  {
+    "id": "reporteraa",
+    "naam": "ReporterAA",
+    "afbeelding": "assets/robots/ReporterAA.png",
+    "beroep": "Verslaggever op locatie",
+    "bio": "Gaat met zijn microfoon naar de plek waar het nieuws speelt en interviewt de betrokken inwoners.",
+    "interesses": [
+      "Reportages",
+      "Interviews",
+      "Verschillende perspectieven"
+    ],
+    "relaties": [
+      "journalistaa"
+    ]
   }
 ]

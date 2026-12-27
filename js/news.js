@@ -1,4 +1,5 @@
-import {getChoice,isDone,voteText} from './scenario.js?v=0.7.0';
+import {cityReport,cityProgress,previousAtLocation} from './city-progress.js?v=0.8.0';
+import {getChoice,isDone,voteText} from './scenario.js?v=0.8.0';
 const $=s=>document.querySelector(s);
 const selectedId=()=>new URLSearchParams(location.search).get('id');
 
@@ -26,11 +27,16 @@ export function followupText(s,p){
   if(!c)return null;
   return {title:'Vervolg: '+s.titel,opening:'De redactie blikt terug op jouw voorstel: '+c.label+'. Dit zijn mogelijke gevolgen in de simulatie, geen besluiten of feiten over de echte wereld.',effects:c.gevolgen,closing:c.feedback,result:voteText(s,p.classroom?.result)};
 }
-function showFollowup(ctx,item){
-  const s=ctx.scenarios.find(s=>s.id===item.id), result=followupText(s,ctx.state.scenarios[item.id]);
-  if(!result)return;
-  ctx.modal(result.title,'<p class="eyebrow">Jouw fictieve vervolgbericht</p><p>'+ctx.esc(result.opening)+'</p><ul>'+result.effects.map(v=>'<li>'+ctx.esc(v)+'</li>').join('')+'</ul><p>'+ctx.esc(result.closing)+'</p><h3>Referendum in jouw klas</h3><p style="white-space:pre-line">'+ctx.esc(result.result)+'</p><a class="button primary" href="portfolio.html?id='+encodeURIComponent(item.id)+'">Bekijk mijn portfolio →</a>');
+export function openCityReport(ctx,id){
+  const item=articleFor(ctx.news,id),s=ctx.scenarios.find(s=>s.id===id);
+  if(!item||!s)return false;
+  const result=cityReport(s,ctx.state.scenarios[id]);if(!result)return false;
+  const {esc,modal}=ctx,loc=ctx.locaties.find(l=>l.id===s.locatieId),jr=ctx.robots?.find(r=>r.id==='journalistaa');
+  const speech=['Hier is JournalistAA met een vervolgbericht uit TerAAstad.',s.titel,result.winnerLine,...result.collective.flatMap(x=>[x.label,...x.effects]),result.change,'Mogelijke gevolgen van jouw voorstel:',...result.personalEffects,result.fiction].join(' ');
+  modal(result.title,'<div class="city-report"><div class="city-report-intro">'+(jr?'<img src="'+esc(jr.afbeelding)+'" alt="JournalistAA">':'')+'<div><span class="eyebrow">TerAA JournAAl · vervolgbericht</span><h3>'+esc(loc?.naam||'TerAAstad')+'</h3><p class="small">'+esc(result.fiction)+'</p></div></div><div class="city-speech"><button id="city-speak" class="button primary">▶ Luister naar JournalistAA</button><button id="city-stop" class="button outline" disabled>■ Stop</button><p class="small muted" id="city-speech-status" aria-live="polite">Lees mee of luister.</p></div><section class="city-report-box"><h3>Wat koos de klas?</h3><p>'+esc(result.winnerLine)+'</p>'+result.collective.map(w=>'<div class="city-winner"><strong>'+esc(w.label)+'</strong><ul>'+w.effects.map(e=>'<li>'+esc(e)+'</li>').join('')+'</ul></div>').join('')+'<details><summary>Bekijk de stemtelling</summary><p style="white-space:pre-line">'+esc(result.voteDetail)+'</p></details></section><section class="city-report-box"><h3>Jouw bijdrage</h3><p>'+esc(result.change)+'</p><p><strong>Mogelijke gevolgen van jouw voorstel:</strong></p><ul>'+result.personalEffects.map(e=>'<li>'+esc(e)+'</li>').join('')+'</ul><p>'+esc(result.closing)+'</p></section><div class="actions"><a class="button primary" href="portfolio.html?id='+encodeURIComponent(id)+'">Bekijk mijn portfolio →</a><a class="button outline" href="dashboard.html?locatie='+encodeURIComponent(s.locatieId)+'">Stad in ontwikkeling →</a></div></div>',()=>playDutchText(speech));
+  return true;
 }
+function showFollowup(ctx,item){return openCityReport(ctx,item.id)}
 // Only speech is normalized; the visual AA brand and transcript remain unchanged.
 // A normal Dutch double vowel (e.g. "journaal" or "straat") is left intact.
 export function speechText(text){
@@ -58,6 +64,17 @@ function browserSpeech(text,handlers={}){
   u.onstart=handlers.onstart||null;u.onend=handlers.onend||null;u.onerror=handlers.onerror||null;
   synth.speak(u);return u;
 }
+// Shared deliberate playback for a follow-up report or the final greeting.
+export function playDutchText(text){
+ const play=$('#city-speak'),stopButton=$('#city-stop'),status=$('#city-speech-status'),dlg=$('#dialog');
+ if(!play||!stopButton||!status||!dlg)return;
+ let token=0,playing=false;
+ const stop=(message='Voorlezen gestopt.')=>{token++;const was=playing;playing=false;if(was)window.speechSynthesis?.cancel();play.disabled=false;stopButton.disabled=true;status.textContent=message};
+ play.onclick=()=>{stop('');const t=++token;playing=true;play.disabled=true;stopButton.disabled=false;status.textContent='Wordt voorgelezen…';try{browserSpeech(text,{onend:()=>{if(t===token)stop('Voorlezen afgelopen.')},onerror:()=>{if(t===token)stop('Voorlezen lukt niet. Lees de tekst.')}})}catch(e){stop(e.message)}};
+ stopButton.onclick=()=>stop();
+ dlg.addEventListener('close',()=>{token++;if(playing){playing=false;window.speechSynthesis?.cancel()}},{once:true});
+ window.addEventListener('pagehide',()=>{token++;if(playing){playing=false;window.speechSynthesis?.cancel()}},{once:true});
+}
 // A local, fictional report. The transcript remains usable without speech.
 export function openInterview(ctx,item){
   if(!item?.interview||!ctx.news.items.some(n=>n.id===item.id))return false;
@@ -67,14 +84,23 @@ export function openInterview(ctx,item){
   const name=id=>person(id)?.naam||id;
   ctx.markNewsRead?.(item.id);
   let token=0,playing=false,position=-1;
-  const portraits=roster.map(id=>'<div class="interview-person" data-interview-person="'+esc(id)+'">'+(person(id)?'<img src="'+esc(person(id).afbeelding)+'" alt="'+esc(name(id))+'">':'')+'<b>'+esc(name(id))+'</b><small>'+esc(id==='journalistaa'?'Verslaggever':person(id)?.beroep||'Inwoner')+'</small></div>').join('');
-  modal('Interview op locatie','<section class="interview"><div class="interview-location"><span>TERAA JOURNAAL · OP LOCATIE</span><strong>'+esc(report.locatie)+'</strong><small>Fictieve reportage uit TerAAstad</small></div><div class="interview-cast">'+portraits+'</div><div class="interview-controls"><button class="button primary" id="interview-play">▶ Speel interview</button><button class="button outline" id="interview-stop" disabled>■ Stop</button><span id="interview-status" role="status">Lees mee of luister.</span></div><ol class="interview-transcript" id="interview-transcript">'+turns.map((t,i)=>'<li id="interview-line-'+i+'"><b>'+esc(name(t.spreker))+'</b><p>'+esc(t.tekst)+'</p></li>').join('')+'</ol><div class="actions"><button class="button outline" id="interview-close">Sluiten</button>'+(ctx.routeAction?.(item.id,{fromNews:true,prefix:true})||'')+'</div></section>',()=>{
+  const reporter=roster[0],guests=roster.filter(id=>id!==reporter),beeld=report.beeld;
+  const sceneValid=beeld&&/^assets\/reportages\/scenes-\d{2}\.png$/.test(beeld.asset)&&[0,1].includes(beeld.kolom)&&[0,1].includes(beeld.rij);
+  const sceneStyle=sceneValid?'background-image:url(&quot;'+esc(beeld.asset)+'&quot;);background-size:200% 200%;background-position:'+(beeld.kolom?100:0)+'% '+(beeld.rij?100:0)+'%':'';
+  const cast=roster.map((id,k)=>'<div class="location-robot" id="scene-robot-'+k+'" data-interview-person="'+esc(id)+'" data-slot="'+(k===0?'reporter':k===1?'guest-one':k===2?'guest-two':'offscreen')+'">'+(person(id)?'<img src="'+esc(person(id).afbeelding)+'" alt="'+esc(name(id))+'">':'')+'<span class="scene-name">'+esc(name(id))+'</span></div>').join('');
+  modal('Reportage op locatie','<section class="interview"><figure class="location-shot"><div class="location-stage" id="location-stage" style="'+sceneStyle+'" role="img" aria-label="'+esc(beeld?.omschrijving||report.locatie)+'"><div class="location-camera"><span class="loc-channel">TerAA <b>JournAAl</b></span><span class="loc-tag">OP LOCATIE</span></div>'+cast+'<div class="location-lower"><span id="scene-speaker">'+esc(name(reporter))+' · verslaggever</span><strong>'+esc(report.locatie)+'</strong><small>Fictieve reportage</small></div></div><figcaption>'+esc(beeld?.omschrijving||'Fictieve impressie uit TerAAstad')+'</figcaption></figure><div class="reportage-participants"><span>In gesprek:</span> '+roster.map(id=>esc(name(id))).join(' · ')+'</div><div class="interview-controls"><button class="button primary" id="interview-play">▶ Speel interview</button><button class="button outline" id="interview-stop" disabled>■ Stop</button><button class="button outline" id="interview-evidence" aria-pressed="false">Probleem in beeld</button><span id="interview-status" role="status">Lees mee of luister.</span></div><ol class="interview-transcript" id="interview-transcript">'+turns.map((t,i)=>'<li id="interview-line-'+i+'"><b>'+esc(name(t.spreker))+'</b><p>'+esc(t.tekst)+'</p></li>').join('')+'</ol><div class="actions"><button class="button outline" id="interview-close">Sluiten</button>'+(ctx.routeAction?.(item.id,{fromNews:true,prefix:true})||'')+'</div></section>',()=>{
     const dlg=$('#dialog');
     function setStatus(v){if($('#interview-status'))$('#interview-status').textContent=v}
     function active(i){
       if(position>=0)$('#interview-line-'+position)?.classList.remove('current');
       position=i;
-      for(const el of document.querySelectorAll('[data-interview-person]'))el.classList.toggle('speaking',i>=0&&el.dataset.interviewPerson===turns[i].spreker);
+      const speaker=i>=0?turns[i].spreker:reporter;
+      // A wide two-guest field shot; for longer panels we switch to the next
+      // interviewee while keeping ReporterAA and the problem visible.
+      const firstGuest=speaker===reporter?(turns.slice(Math.max(0,i+1)).find(t=>t.spreker!==reporter)?.spreker||guests[0]):speaker;
+      const secondGuest=guests.find(id=>id!==firstGuest);
+      roster.forEach((id,k)=>{const el=$('#scene-robot-'+k);if(!el)return;el.dataset.slot=id===reporter?'reporter':id===firstGuest?'guest-one':id===secondGuest?'guest-two':'offscreen';el.classList.toggle('speaking',i>=0&&id===speaker)});
+      if($('#scene-speaker'))$('#scene-speaker').textContent=name(speaker)+(speaker===reporter?' · verslaggever':' · '+(person(speaker)?.beroep||'inwoner'));
       if(i>=0){const el=$('#interview-line-'+i);el?.classList.add('current');const sc=$('#interview-transcript');if(sc&&el)sc.scrollTop=Math.max(0,el.offsetTop-8)}
     }
     function stop(status='Interview gestopt.'){
@@ -93,6 +119,7 @@ export function openInterview(ctx,item){
     }
     $('#interview-play').onclick=()=>{stop('');playing=true;$('#interview-play').disabled=true;$('#interview-stop').disabled=false;next(token,0)};
     $('#interview-stop').onclick=()=>stop();
+    let evidence=false;$('#interview-evidence').onclick=()=>{evidence=!evidence;$('#location-stage').classList.toggle('evidence-view',evidence);$('#interview-evidence').setAttribute?.('aria-pressed',String(evidence));$('#interview-evidence').textContent=evidence?'Terug naar interview':'Probleem in beeld'};
     $('#interview-close').onclick=()=>{stop();dlg.close()};
     dlg.addEventListener('close',()=>{token++;if(playing){playing=false;window.speechSynthesis?.cancel()}},{once:true});
     window.addEventListener('pagehide',()=>{token++;window.speechSynthesis?.cancel()},{once:true});
@@ -112,10 +139,11 @@ export function renderJournaal(ctx){
   function setStatus(s){$('#broadcast-status').textContent=s;show(s)}
   function refresh(){
     const n=selected();
+    const earlier=previousAtLocation(cityProgress(state,ctx.scenarios),n.locaties[0],n.id);
     $('#tv-headline').textContent=n.titel;
     $('#bulletin-list').innerHTML=news.items.map((item,i)=>'<button class="bulletin-item" data-index="'+i+'" aria-pressed="'+(i===index)+'"><span class="bulletin-nr">'+String(i+1).padStart(2,'0')+'</span><span><small>'+esc(item.rubriek)+(state.news.listened[item.id]?' · Afgespeeld ✓':'')+'</small><strong>'+esc(item.titel)+'</strong></span></button>').join('');
     for(const b of document.querySelectorAll('.bulletin-item'))b.onclick=()=>{stop(false);index=Number(b.dataset.index);refresh();setStatus('Bericht geselecteerd. Kies Dit bericht om het af te spelen.');document.querySelector('[data-index="'+index+'"]').focus()};
-    $('#bulletin-actions').innerHTML='<div class="news-links"><a class="button outline" href="'+link('krant',n.id)+'">Lees artikel</a><a class="button outline" href="'+locationLink(n.locaties[0],n.id)+'">Bezoek '+esc(locName(n.locaties[0]))+'</a></div>'+(n.interview?'<button class="button interview-launch" id="location-interview">🎙 Interview op locatie →</button>':'')+'<div class="news-route-action">'+(ctx.routeAction?.(n.id,{fromNews:true,prefix:true})||'')+'</div>'+(isDone(state.scenarios[n.id])?'<button class="followup-button" id="news-followup">Jouw fictieve vervolgbericht →</button>':'');
+    $('#bulletin-actions').innerHTML='<div class="news-links"><a class="button outline" href="'+link('krant',n.id)+'">Lees artikel</a><a class="button outline" href="'+locationLink(n.locaties[0],n.id)+'">Bezoek '+esc(locName(n.locaties[0]))+'</a></div>'+(earlier?'<a class="city-previous" href="dashboard.html?locatie='+encodeURIComponent(n.locaties[0])+'">Eerder op deze locatie →</a>':'')+(n.interview?'<button class="button interview-launch" id="location-interview">🎙 ReporterAA op locatie →</button>':'')+'<div class="news-route-action">'+(ctx.routeAction?.(n.id,{fromNews:true,prefix:true})||'')+'</div>'+(isDone(state.scenarios[n.id])?'<button class="followup-button" id="news-followup">Vervolgjournaal →</button>':'');
     $('#location-interview')?.addEventListener('click',()=>{stop(false);openInterview(ctx,n)});
     $('#news-followup')?.addEventListener('click',()=>{stop(false);showFollowup(ctx,n)});
     $('#stop').disabled=!playing;
@@ -162,7 +190,9 @@ export function renderJournaal(ctx){
   $('#transcript').onclick=()=>{const n=selected();ctx.markNewsRead?.(n.id);stop(false);modal('Transcript – '+n.titel,'<p>'+esc(n.journaal)+'</p><div class="actions"><a class="button outline" href="'+link('krant',n.id)+'">Lees achtergrond</a>'+(ctx.routeAction?.(n.id,{fromNews:true,prefix:true})||'')+'</div>')};
   window.addEventListener('pagehide',()=>{token++;if('speechSynthesis' in window)window.speechSynthesis.cancel()},{once:true});
   refresh();
-  if(new URLSearchParams(location.search).get('interview')==='1'&&selectedId()===selected().id)openInterview(ctx,selected());
+  const query=new URLSearchParams(location.search);
+  if(query.get('interview')==='1'&&selectedId()===selected().id)openInterview(ctx,selected());
+  else if(query.get('vervolg')==='1'&&selectedId()===selected().id&&cityProgress(state,ctx.scenarios).completed.some(r=>r.id===selected().id))openCityReport(ctx,selected().id);
 }
 export function renderKrant(ctx){
   const {main,news:allNews,locaties,state,esc,persist,show}=ctx;

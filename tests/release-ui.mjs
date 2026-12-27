@@ -3,7 +3,7 @@
 import fs from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import {blank,read,save,TEACHER_DRAFT_KEY,TEST_RESET_KEY} from '../js/storage.js';
-import {freshProgress,complete,startSecond,finishComparison} from '../js/scenario.js';
+import {freshProgress,complete,startSecond,finishComparison,choices} from '../js/scenario.js';
 import {formatReleaseCode,applyReleaseCode,releaseStatus,releaseCount} from '../js/release.js';
 const data=Object.fromEntries(await Promise.all(['robots','locaties','scenarios','nieuws'].map(async n=>[n,JSON.parse(await fs.readFile(new URL('../data/'+n+'.json',import.meta.url))) ])));
 globalThis.fetch=async url=>({ok:true,json:async()=>structuredClone(data[url.match(/data\/([^.]+)\.json/)[1]])});
@@ -43,7 +43,7 @@ const get=s=>elements.get(s);
 let timers=[];
 const nativeTimer=globalThis.setTimeout;
 globalThis.setTimeout=(fn,ms,...a)=>{if(ms===12000||ms===2000){timers.push(fn);return 1}return nativeTimer(fn,ms,...a)};
-const mappings={index:'intro',stad:'stad',scenario:'scenario',docent:'docent',portfolio:'portfolio',journaal:'journaal',krant:'krant'};
+const mappings={index:'intro',stad:'stad',scenario:'scenario',docent:'docent',portfolio:'portfolio',dashboard:'dashboard',handleiding:'handleiding',journaal:'journaal',krant:'krant'};
 async function boot(path,user='student'){
  const url=new URL(path,'https://teraasupportlab.github.io/TerAAstad/');
  elements=new Map();selectors={};downloads=[];body=new El('body');body.dataset={page:mappings[url.pathname.split('/').at(-1).split('.')[0]]};
@@ -161,3 +161,16 @@ await boot('stad.html?locatie=werk','map');assert(get('#main').innerHTML.include
 await boot('stad.html?locatie=werk&nieuws=rooster-01','map');assert(get('#main').innerHTML.includes(data.scenarios[3].titel));
 await boot('stad.html?locatie=werk&nieuws=veiligwerk-01','map');assert(!get('#main').innerHTML.includes('scenario.html?id=veiligwerk-01'));
 console.log('PASS stadskaart: actief dossier op een gedeelde locatie, eerder dossier en blokkering van toekomstig dossier.');
+
+
+// v0.8.0: dashboard, chronicle, guide, and automatic final celebration.
+users.dashboard=new Map();await boot('dashboard.html','dashboard');assert.match(get('#main').innerHTML,/Mijn stad/);assert.match(get('#main').innerHTML,/Tussenportfolio/);assert.match(get('#main').innerHTML,/id="bundle-pdf" disabled/);assert.match(get('#chronicle-feed').innerHTML,/Het verhaal/);assert(!get('#celebrate'));assert(!get('#main').innerHTML.includes(data.scenarios[1].titel));
+let ds=current();const makeRecord=(dossier)=>{const pp=freshProgress(dossier);const input={...answer,sources:[dossier.bronnen[0].id],choice:choices(dossier)[0].id};Object.assign(pp,input);assert(complete(pp,dossier));startSecond(pp,dossier,{confirmed:true});Object.assign(pp,input);assert(complete(pp,dossier));pp.explanations.final='Ik heb argumenten vergeleken.';assert(finishComparison(pp,dossier));return pp};
+ds.scenarios[s.id]=makeRecord(s);ds.release.exported[s.id]=new Date().toISOString();save(ds);
+await boot('dashboard.html','dashboard');assert(get('#city-report-1'));assert(!get('#city-report-2'));get('#city-report-1').click();assert(get('#dialog').open);assert.match(get('#dialog').innerHTML,/JournalistAA/);assert.match(get('#dialog').innerHTML,/geen klasuitslag/);get('#dialog').close();get('#chronicle-location').onchange({target:{value:'werk'}});assert(!get('#city-report-1'));get('#chronicle-location').onchange({target:{value:'all'}});assert(get('#city-report-1'));await get('#bundle-pdf').onclick();assert.deepEqual(downloads,['BurgerschAAp-tussenportfolio.pdf']);
+await boot('docent.html','teacher');assert.match(get('#main').innerHTML,/href="handleiding.html"/);await boot('handleiding.html','teacher');assert.match(get('#main').innerHTML,/Beoordelingscriteria/);assert.equal(get('#main').innerHTML.match(/class="guide-case"/g).length,32);assert(get('#periode-8'));assert(get('#print-guide'));assert.match(get('#main').innerHTML,/docentmateriaal\/BurgerschAAp-docentenhandleiding\.pdf/);assert(!get('#news-alert'));
+await boot('index.html','dashboard');ds=current();applyReleaseCode(ds,formatReleaseCode(32));for(const dossier of data.scenarios){ds.scenarios[dossier.id]=makeRecord(dossier);if(dossier.id!==data.scenarios.at(-1).id)ds.release.exported[dossier.id]=new Date().toISOString()}save(ds);
+await boot('dashboard.html','dashboard');assert(!get('#celebrate'));assert(!get('#city-report-32'));assert.match(get('#main').innerHTML,/31 <small>\/ 32/);
+await boot('portfolio.html?id='+data.scenarios.at(-1).id,'dashboard');await get('#export').handlers.click();assert(get('#dialog').open);assert.match(get('#dialog').innerHTML,/32 van 32/);assert.match(get('#dialog').innerHTML,/klAAs/);assert.deepEqual(downloads,['BurgerschAAp-portfolio-'+data.scenarios.at(-1).id+'.pdf']);
+await boot('index.html','dashboard');assert.match(get('#main').innerHTML,/Gefeliciteerd/);assert(get('#intro-celebrate'));get('#intro-celebrate').click();assert(get('#dialog').open);await boot('dashboard.html','dashboard');assert(get('#celebrate'));assert(get('#city-report-32'));assert.match(get('#main').innerHTML,/Eindportfolio/);await get('#bundle-pdf').onclick();assert.deepEqual(downloads,['BurgerschAAp-eindportfolio.pdf']);
+console.log('PASS: echte UI-handlers dashboard, locatiearchief, docentenhandleiding, tussenportfolio, laatste losse PDF, feestelijke afsluiting en eindportfolio.');

@@ -1,6 +1,6 @@
 // Fixed sequence. Append future dilemmas; never change earlier IDs or published codes.
 // Codes are classroom coordination on a static site, not authentication or encryption.
-import {isDone} from './scenario.js?v=0.7.0';
+import {isDone} from './scenario.js?v=0.8.0';
 export const sequence=[
  ['buurthuis-01','START'],
  ['plein-01','K7M4'],

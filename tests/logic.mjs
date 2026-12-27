@@ -8,11 +8,11 @@ const root=new URL('../',import.meta.url);
 for(const data of [robots,locaties,scenarios])assert.equal(data.length,new Set(data.map(x=>x.id)).size);
 for(const r of robots){await fs.access(new URL(r.afbeelding,root));assert(r.naam&&r.bio&&r.beroep);for(const rel of r.relaties)assert(robots.some(x=>x.id===rel))}
 await fs.access(new URL('assets/logo/ter-aa-logo.png',root));
-assert.equal(locaties.length,6);assert.equal(scenarios.length,32);assert.equal(robots.length,46);
+assert.equal(locaties.length,6);assert.equal(scenarios.length,32);assert.equal(robots.length,47);
 assert.deepEqual(new Set(scenarios.map(s=>s.dimensie)),new Set(["Politiek-juridisch","Economisch","Sociaal-maatschappelijk","Vitaal burgerschap"]));
 assert(scenarios.every(s=>s.toekomstThema));
 for(const l of locaties){await fs.access(new URL(l.afbeelding,root));assert(robots.some(r=>r.id===l.robotId));assert(l.positie.x>=0&&l.positie.x<=100&&l.positie.y>=0&&l.positie.y<=100);for(const id of l.scenarioIds)assert(scenarios.some(s=>s.id===id))}
-for(const f of ['index.html','stad.html','scenario.html','portfolio.html','journaal.html','krant.html','docent.html']){
+for(const f of ['index.html','stad.html','scenario.html','portfolio.html','journaal.html','krant.html','docent.html','dashboard.html','handleiding.html']){
  const content=await fs.readFile(new URL(f,root),'utf8');
  for(const m of content.matchAll(/(?:href|src)="([^"#?]+)(?:[#?][^"]*)?"/g))await fs.access(new URL(m[1],root));
  assert(content.includes('lang="nl"')&&content.includes('name="viewport"'));
@@ -34,11 +34,12 @@ for(const dim of new Set(scenarios.map(s=>s.dimensie)))assert.equal(scenarios.fi
 const used=new Set(scenarios.flatMap(s=>s.nodes.map(n=>n.spreker)));
 for(const item of news.items){
  assert(item.interview.locatie&&item.interview.gesprek.length>=5);
- assert.equal(item.interview.gesprek[0].spreker,'journalistaa');
+ assert.equal(item.interview.gesprek[0].spreker,'reporteraa');assert(!item.interview.gesprek.some(t=>t.spreker==='journalistaa'));const b=item.interview.beeld;assert(b?.omschrijving);assert([0,1].includes(b.kolom)&&[0,1].includes(b.rij));await fs.access(new URL(b.asset,root));
  assert(new Set(item.interview.gesprek.map(t=>t.spreker)).size>=3);
  for(const t of item.interview.gesprek){assert(robots.some(r=>r.id===t.spreker)&&t.tekst);used.add(t.spreker)}
 }
-assert.equal(used.size,46);
+used.add('journalistaa'); // the studio anchor remains a separate role
+assert.equal(used.size,47);assert.equal(new Set(news.items.map(n=>[n.interview.beeld.asset,n.interview.beeld.kolom,n.interview.beeld.rij].join('/'))).size,32);
 await fs.access(new URL('assets/nieuws/studio.webp',root));
 const old={schemaVersion:1,visited:{wonen:'2026-12-27T06:00:00.000Z'},scenarios:{}};
 assert.deepEqual(S.sanitize(old,locaties,scenarios).news,{opened:{},listened:{}});

@@ -1,5 +1,13 @@
 # Wijzigingslog
 
+## 0.8.0 — ReporterAA en afronding
+- Aparte ReporterAA met microfoon op alle 32 locaties; JournalistAA blijft in de studio.
+- 32 geïllustreerde locatiebeelden, bestaande betrokken robots, spreker in beeld en probleemweergave zonder robots.
+- Mijn stad: vier dimensies, acht periodes, groeiend stadsarchief en vervolgjournaal.
+- Tussentijds verzamelportfolio en volledig eindportfolio als één PDF; feestelijke afronding door klAAs.
+- Docentenhandleiding op aparte pagina en als PDF (10 pagina’s), inclusief planning en formatieve rubric.
+- De 32 PowerPoints, scenario’s en vrijgavecodes zijn ongewijzigd.
+
 ## 0.7.0 — 32 dilemma’s, robotinterviews en PowerPoints
 - Acht dilemma’s per burgerschapsdimensie; 32 afzonderlijke edities in de vaste leervolgorde.
 - 26 nieuwe klassikale PowerPoints van acht dia’s, met perspectieven, debat, referendum, reflectie en docentnotities. Zes oorspronkelijke PowerPoints behouden.
