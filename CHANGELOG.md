@@ -1,5 +1,13 @@
 # Wijzigingslog
 
+## 0.7.0 — 32 dilemma’s, robotinterviews en PowerPoints
+- Acht dilemma’s per burgerschapsdimensie; 32 afzonderlijke edities in de vaste leervolgorde.
+- 26 nieuwe klassikale PowerPoints van acht dia’s, met perspectieven, debat, referendum, reflectie en docentnotities. Zes oorspronkelijke PowerPoints behouden.
+- Alle 46 bestaande robots krijgen een rol; 37 ontbrekende portretten toegevoegd.
+- JournalistAA interviewt per dilemma betrokken bewoners; gesproken gesprek via Nederlandse browserstem, leesbaar transcript en actieve spreker. Direct bereikbaar vanuit het journaal, de krant en de kaart.
+- Docentmenu per periode, scrollbaar; vrijgavehistorie met 32 codes. Bestaande leerlingdata en eerste zes codes blijven behouden.
+- Alleen nieuwe en gewijzigde bestanden; geen verwijderingen.
+
 ## 0.6.2 — Dilemmaroute en blijvende vrijgavecodes
 - Zes vaste leerlingstappen met oranje huidige stap en groene voltooide stappen; hervatten via Welkom en Mijn dilemma.
 - Directe volgende actie vanuit Journaal, transcript en krant; kaart blijft beschikbaar. Wachtinstructie voor PowerPoint, groepsdebat en referendum, en duidelijke PDF-afronding.

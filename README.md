@@ -1,5 +1,5 @@
 # BurgerschAAp — TerAAstad
-**Versie 0.6.2 · begeleide leerlingroute en vrijgavehistorie · 27 december 2026**
+**Versie 0.7.0 · 32 dilemma’s, interviews en klassikale lessen · 27 december 2026**
 
 Een fictieve stad voor deelname, burgerschap en mediawijsheid op mbo-niveau. Alle verhalen, cijfers, citaten en simulatiegevolgen zijn verzonnen voor niet-commerciële onderwijsdoeleinden.
 
@@ -10,7 +10,16 @@ Een fictieve stad voor deelname, burgerschap en mediawijsheid op mbo-niveau. All
 3. De hoofdmap bevat `index.html`, `journaal.html`, `krant.html`, `stad.html`, `scenario.html`, `portfolio.html`, `docent.html` plus `css/`, `js/`, `data/`, `assets/` en `powerpoints/`.
 4. Publiceer de root via GitHub Pages en open de startpagina. Publicatie is niet vanuit deze ontwikkelsessie uitgevoerd.
 
-Deze update (alleen nieuwe en gewijzigde bestanden, voor de bestaande versie 0.6.1) behoudt de bestaande kaart, robotbeelden, het logo, het oorspronkelijke buurthuisdilemma en het lokale opslagformaat. Bij dezelfde publicatie-URL blijft de lokale voortgang behouden. Een reeds afgerond dilemma uit v0.3 wordt omgezet naar een ingeleverde eerste ronde, zodat de student alleen de nieuwe lesfasen hoeft te doorlopen. Schema-1-back-ups blijven importeerbaar. Vernieuw de pagina na publicatie (Ctrl+F5). Het nieuwe welkomstscherm vermeldt **Versie 0.6.2**. Zie je dat nummer niet, controleer of GitHub Pages de nieuwe bestanden daadwerkelijk publiceert. Plaats de inhoud van de ZIP in de bestaande publicatiemap, vervang ook alle HTML-bestanden aan de root en de map js.
+Deze update (alleen nieuwe en gewijzigde bestanden, voor de bestaande versie 0.6.2) behoudt de bestaande kaart, robotbeelden, het logo, het oorspronkelijke buurthuisdilemma en het lokale opslagformaat. Bij dezelfde publicatie-URL blijft de lokale voortgang behouden. Een reeds afgerond dilemma uit v0.3 wordt omgezet naar een ingeleverde eerste ronde, zodat de student alleen de nieuwe lesfasen hoeft te doorlopen. Schema-1-back-ups blijven importeerbaar. Vernieuw de pagina na publicatie (Ctrl+F5). Het nieuwe welkomstscherm vermeldt **Versie 0.7.0**. Zie je dat nummer niet, controleer of GitHub Pages de nieuwe bestanden daadwerkelijk publiceert. Plaats de inhoud van de ZIP in de bestaande publicatiemap, vervang ook alle HTML-bestanden aan de root en de map js.
+
+## Wat is nieuw in 0.7.0?
+
+- 32 dilemma’s: acht per burgerschapsdimensie, in vier edities per onderwijsperiode.
+- Alle 46 bestaande robotpersonages hebben een rol in de verhalen en reportages; 37 nieuwe portretbestanden uit de bestaande robotfamilie worden meegeleverd.
+- JournalistAA leest het nieuws én interviewt betrokken bewoners op locatie. Iedere editie bevat een interview met minimaal twee betrokken robotpersonages. Open het interview vanuit het journaal, krantenartikel of de bijbehorende locatie. Klik op **Speel interview** om de Nederlandse browserstem te gebruiken, of lees het volledige gesprek. De tekst blijft beschikbaar zonder geluid.
+- Alle 32 dossiers beschikken over een PowerPoint van acht dia’s met docentnotities. De ZIP bevat 26 nieuwe PowerPoints; de zes oorspronkelijke bestanden zijn ongewijzigd en blijven in de repository staan.
+- De docentenpagina kan verticaal scrollen en groepeert de 32 dilemma’s per periode. Alle eerder vrijgegeven codes blijven beschikbaar.
+- De eerste zes scenario-ID’s, vrijgavecodes, vragen, keuzeroutes en bestaande lokale voortgang veranderen niet.
 
 ## De zes stappen voor de leerling
 
@@ -43,11 +52,11 @@ Sluit nog openstaande tabbladen van oudere TerAAstad-versies. Open de startpagin
 
 ### Inhoud herstellen
 
-Bij de live controle van v0.6.0 toonde het docentmenu slechts drie scenario’s zonder dimensies. De eerdere herstel-ZIP 0.6.1 bevat de volledige `data/scenarios.json` en `data/locaties.json`, plus de drie PowerPoints voor edities 4–6 uit v0.5.0, zodat beide updates niet afzonderlijk nodig zijn. De app controleert vóór het laden of alle zes dilemma’s, hun primaire dimensies, nieuwsberichten en hoofdlocaties aanwezig zijn.
+Bij de live controle van v0.6.0 toonde het docentmenu slechts drie scenario’s zonder dimensies. De eerdere herstel-ZIP 0.6.1 bevat de volledige `data/scenarios.json` en `data/locaties.json`, plus de drie PowerPoints voor edities 4–6 uit v0.5.0, zodat beide updates niet afzonderlijk nodig zijn. De app controleert vóór het laden of alle 32 dilemma’s, hun primaire dimensies, nieuwsberichten en hoofdlocaties aanwezig zijn. Deze 0.7.0-update vereist een volledige 0.6.2-installatie.
 
 ## Voor de docent
 
-Open het welkomstscherm, klik zo nodig eenmaal in de pagina en druk kort op **Shift** (zonder andere toetsen). Bij loslaten opent de aparte docentenpagina. De docentlink staat niet meer in het studentenmenu of het klassikale tussenscherm. Op een apparaat zonder fysiek toetsenbord kan de docent rechtstreeks naar `docent.html` gaan. Shift is een verborgen navigatiesneltoets, geen wachtwoord of toegangsbeveiliging. Kies het dilemma, download de PowerPoint en gebruik de debat- en referendumaanwijzingen. Alle presentaties bevatten acht dia's en docentnotities.
+Open het welkomstscherm, klik zo nodig eenmaal in de pagina en druk kort op **Shift** (zonder andere toetsen). Bij loslaten opent de aparte docentenpagina. De docentlink staat niet meer in het studentenmenu of het klassikale tussenscherm. Op een apparaat zonder fysiek toetsenbord kan de docent rechtstreeks naar `docent.html` gaan. Shift is een verborgen navigatiesneltoets, geen wachtwoord of toegangsbeveiliging. Kies het dilemma (de lijst is per periode ingedeeld), download de PowerPoint en gebruik de debat- en referendumaanwijzingen. Alle 32 presentaties bevatten acht dia’s en docentnotities.
 
 | Dilemma | Primaire dimensie | PowerPoint |
 |---|---|---|
@@ -62,22 +71,48 @@ Laat de leerlingen eerst zelfstandig ronde 1 afronden. Organiseer daarna een kla
 
 Kopieer de uitslagcode en deel deze met de klas. Leerlingen kunnen de code invullen op het tussenscherm vóór ronde 2; de uitslag wordt in hun PDF opgenomen. De code is optioneel en bevat alleen aantallen en het scenario-ID. Het betreft een handmatige klassikale stemming, geen online stemserver. De docenttelling wordt per tabblad/sessie lokaal onthouden. Wis de telling vóór een nieuw referendum. De leerling bevestigt zelf deelname aan de klassikale les; dit is geen beveiligde vergrendeling of aanwezigheidsregistratie. De docent bepaalt het lesmoment.
 
-## Nieuwsvolgorde: zes afzonderlijke edities
+## Nieuwsvolgorde: 32 afzonderlijke edities
 
-| Editie | Nieuws | Hoofdlocatie | Nevenlocatie |
+| Editie | Periode | Dilemma | Primaire dimensie |
 |---|---|---|---|
-| 1 | Buurthuis wil toegankelijker worden | Buurthuis | Gemeentehuis |
-| 2 | Groen of parkeren op het gemeenteplein? | Gemeentehuis | Werkcentrum |
-| 3 | Gerucht over gezondheidscentrum zorgt voor vragen | Nieuwsredactie | Gezondheidscentrum |
-| 4 | Vast rooster of flexibel werken? | Werkcentrum | Buurthuis |
-| 5 | Een telefoonvrije ontmoetingsavond? | Gezondheidscentrum | Nieuwsredactie |
-| 6 | Camera’s bij de fietsenstalling? | Politiebureau | Gemeentehuis |
+| 1 | 1 | Iedereen moet naar binnen kunnen | Sociaal-maatschappelijk |
+| 2 | 1 | Meer groen of meer parkeerplaatsen? | Politiek-juridisch |
+| 3 | 1 | Deel je het bericht of controleer je eerst? | Sociaal-maatschappelijk |
+| 4 | 1 | Vast rooster of flexibel werken? | Economisch |
+| 5 | 2 | Een telefoonvrije ontmoetingsavond? | Vitaal burgerschap |
+| 6 | 2 | Camera’s bij de fietsenstalling? | Politiek-juridisch |
+| 7 | 2 | Een laptop voor iedereen | Economisch |
+| 8 | 2 | Veilig werken of sneller klaar? | Vitaal burgerschap |
+| 9 | 3 | Wie krijgt inspraak in de jongerenraad? | Politiek-juridisch |
+| 10 | 3 | Een plek in het sportteam | Sociaal-maatschappelijk |
+| 11 | 3 | Nu kopen, later betalen? | Economisch |
+| 12 | 3 | Tijd voor jezelf én een ander | Vitaal burgerschap |
+| 13 | 4 | Ruimte voor een demonstratie | Politiek-juridisch |
+| 14 | 4 | Nieuws dat iedereen begrijpt | Sociaal-maatschappelijk |
+| 15 | 4 | Een chatbot bij de servicedesk | Economisch |
+| 16 | 4 | Rust of reuring in de ontmoetingsruimte? | Vitaal burgerschap |
+| 17 | 5 | Een gemeente die digitaal bereikbaar is | Politiek-juridisch |
+| 18 | 5 | Een grens in de groepschat | Sociaal-maatschappelijk |
+| 19 | 5 | Repareren of vervangen? | Economisch |
+| 20 | 5 | Presteren of samen bewegen? | Vitaal burgerschap |
+| 21 | 6 | Snel beslissen of samen beslissen? | Politiek-juridisch |
+| 22 | 6 | Samen vieren in het buurthuis | Sociaal-maatschappelijk |
+| 23 | 6 | Een eerlijke stagevergoeding | Economisch |
+| 24 | 6 | Een kantine voor verschillende wensen | Vitaal burgerschap |
+| 25 | 7 | Een tweede kans na schade | Politiek-juridisch |
+| 26 | 7 | Iedereen kan de activiteit volgen | Sociaal-maatschappelijk |
+| 27 | 7 | Een eerlijke kans op werk | Economisch |
+| 28 | 7 | Een prettige ingang voor iedereen | Vitaal burgerschap |
+| 29 | 8 | Wie bepaalt wat waar is? | Politiek-juridisch |
+| 30 | 8 | Een buurt waar je jezelf kunt zijn | Sociaal-maatschappelijk |
+| 31 | 8 | Lokaal inkopen of de laagste prijs? | Economisch |
+| 32 | 8 | Een festival met ruimte om op adem te komen | Vitaal burgerschap |
 
-Het journaal en de krant tonen standaard het actieve dossier, of de laatste beschikbare editie wanneer de leerling wacht. In het selectiemenu staan alleen beschikbare edities. De leerling kan de stad verkennen, maar niet zomaar nieuwe dilemma’s starten. De onderliggende nieuwsgegevens behouden hun oorspronkelijke bundeling voor compatibiliteit; de applicatie zet ze om in afzonderlijke edities. Alle scenario-ID’s en zes PowerPoints zijn behouden.
+Het journaal en de krant tonen standaard het actieve dossier, of de laatste beschikbare editie wanneer de leerling wacht. Alleen vrijgegeven en bereikbare edities staan in het selectiemenu. Via de stadskaart opent de leerling het actieve dilemma op de betreffende locatie; eerdere edities blijven via het archief bereikbaar. De onderliggende nieuwsgegevens behouden hun oorspronkelijke bundeling voor compatibiliteit.
 
 ## Koppeling aan het burgerschapsonderwijs
 
-De zes dilemma’s dekken gezamenlijk alle vier bestaande dimensies af. De primaire dimensie staat bij het dilemma, in het docentmenu en in het portfolio. Een casus kan ook andere dimensies raken. Daarnaast noemen we een inhoudelijk aansluitend thema uit het voorgenomen nieuwe kader voor studiejaar 2027–2028: vrijheid en gelijkheid, individu en groep, maatschappijvisies en maatschappelijke vraagstukken, macht en besluitvorming. Dit is een didactische koppeling, geen definitief vastgesteld examenprogramma of bewijs dat een leerling aan alle vereisten voldoet. Bronnen: https://www.nvlm.nl/schoolvakken/burgerschap-mbo en https://www.internetconsultatie.nl/burgerschapsonderwijsmbo/b1 (geraadpleegd 27 december 2026).
+Er zijn acht dilemma’s per dimensie, verdeeld over acht onderwijsperiodes (vier dilemma’s per periode). De oorspronkelijke volgorde van de eerste zes blijft behouden; periodes 1 en 2 vormen samen een evenwichtig blok. De primaire dimensie staat bij het dilemma, in het docentmenu en in het portfolio. Een casus kan ook andere dimensies raken. Daarnaast noemen we een inhoudelijk aansluitend thema uit het voorgenomen nieuwe kader voor studiejaar 2027–2028: vrijheid en gelijkheid, individu en groep, maatschappijvisies en maatschappelijke vraagstukken, macht en besluitvorming. Dit is een didactische koppeling, geen definitief vastgesteld examenprogramma of bewijs dat een leerling aan alle vereisten voldoet. Bronnen: https://www.nvlm.nl/schoolvakken/burgerschap-mbo en https://www.internetconsultatie.nl/burgerschapsonderwijsmbo/b1 (geraadpleegd 27 december 2026).
 
 De nieuwsarchitectuur is uitbreidbaar: voeg aan `data/nieuws.json` een bericht toe dat exact verwijst naar een scenario-ID, bijbehorende locatie-ID's en lokaal beeld. Voeg een scenario toe aan `data/scenarios.json`, koppel dit aan de hoofdlocatie in `data/locaties.json`, voeg de PowerPoint toe en voeg het ID met een unieke code achteraan toe aan de vaste volgorde in `js/release.js`. Wijzig eerdere gepubliceerde IDs of codes niet.
 
@@ -86,14 +121,14 @@ De nieuwsarchitectuur is uitbreidbaar: voeg aan `data/nieuws.json` een bericht t
 - De merknaam AA wordt alleen bij het voorlezen genormaliseerd tot een gewone A: Terraastad, Journalista en Terraakrant (TerAA klinkt als terraa, met dubbele r en lange aa-klank). De AA-schrijfwijze in beeld blijft intact. Normale Nederlandse dubbele klinkers blijven staan.
 - JournalistAA gebruikt op verzoek **de Nederlandse browserstem** (Web Speech API, voorkeur voor nl-NL). Er is geen nieuw stemprofiel opgeslagen en geen extern AI-account vereist. Geen lokaal MP3-bestand: de beschikbaarheid, uitspraak en stemkwaliteit zijn afhankelijk van browser, besturingssysteem, ingestelde stemmen en eventueel de spraakdienst van die browser. Installeer/activeer zo nodig een Nederlandse voorleesstem. Het transcript is altijd beschikbaar.
 - De uitzending start pas na een bewuste klik; automatische geluidsweergave wordt niet afgedwongen. De eenvoudige mondanimatie is een visueel spreeksignaal tijdens de voorleesfunctie, geen fonetische lipsynchronisatie.
-- De nieuwe televisiestudio gebruikt de bestaande JournalistAA-robot als visuele referentie. De krant bevat een fictieve foto-impressie van het buurthuis. De andere artikelen gebruiken de bestaande TerAAstad-afbeelding of robotportretten, met vermelding dat het illustraties zijn.
+- De nieuwe televisiestudio gebruikt de bestaande JournalistAA-robot als visuele referentie. De krant bevat een fictieve foto-impressie van het buurthuis. De andere artikelen en interviews gebruiken de bestaande TerAAstad-afbeelding of robotportretten, met vermelding dat het fictieve illustraties zijn.
 - De originele Ter AA-logo-afbeelding, robotportretten en stadskaart van versie 0.2 zijn behouden.
 
 ## Techniek en opslag
 
 De app draait volledig client-side op een statische HTTPS-host. Geen accounts, analytics of backend. Nieuws en voortgang worden lokaal opgeslagen in dezelfde schema-1 localStorage; export/import van een JSON-back-up blijft beschikbaar. Vermijd echte namen, diagnoses of andere persoonlijke gegevens. De PDF wordt direct lokaal aangemaakt, zonder externe server of printdialoog. Alleen het geselecteerde afgeronde dilemma wordt gedownload of geprint. Bewaar een JSON-back-up wanneer studenten van browser of apparaat wisselen. Nieuwsregistratie is geen bewijs dat een student werkelijk heeft geluisterd of gelezen. De browseropslag en de uitslagcode zijn niet fraudebestendig.
 
-Desktop-layout ontworpen voor 1000 × 500 CSS-pixels; geen pagina-scroll. Langere portfolioverslagen hebben een intern leesvlak. Op smartphone is verticale scroll toegestaan. De daadwerkelijke browserweergave en toegankelijkheid moeten nog in een browser worden gevalideerd.
+Leerling-layout ontworpen voor 1000 × 500 CSS-pixels; geen pagina-scroll. De aparte docentenpagina mag verticaal scrollen. Langere portfolioverslagen hebben een intern leesvlak. Op smartphone is verticale scroll toegestaan. De daadwerkelijke browserweergave en toegankelijkheid moeten nog in een browser worden gevalideerd.
 
 ## Lokaal bekijken en testen
 
@@ -109,7 +144,7 @@ Open http://localhost:8765/ in je browser.
 npm test
 ```
 
-Hiermee worden gegevens, lokale afbeeldingen, alle 24 keuzevertakkingen, opslag, import/exportlogica, nieuwsverwijzingen, de afspeellijst (gesimuleerde spraak-API), artikelroutes en vervolgberichten gecontroleerd. De extra tests controleren vrijgavecodes, meldingen, blokkering tot PDF, behoud van oude toegang, docentknoppen en deelbare links via een DOM-model.
+Hiermee worden gegevens, lokale afbeeldingen, alle 128 keuzevertakkingen, opslag, import/exportlogica, nieuwsverwijzingen, de afspeellijst (gesimuleerde spraak-API), artikelroutes en vervolgberichten gecontroleerd. De extra tests controleren vrijgavecodes, meldingen, blokkering tot PDF, behoud van oude toegang, docentknoppen en deelbare links via een DOM-model.
 
 Het voorbereide browseracceptatiescript vraagt een werkende Chromium-installatie:
 

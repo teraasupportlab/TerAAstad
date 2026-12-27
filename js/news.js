@@ -1,4 +1,4 @@
-import {getChoice,isDone,voteText} from './scenario.js?v=0.6.1';
+import {getChoice,isDone,voteText} from './scenario.js?v=0.7.0';
 const $=s=>document.querySelector(s);
 const selectedId=()=>new URLSearchParams(location.search).get('id');
 
@@ -50,11 +50,54 @@ function browserSpeech(text,handlers={}){
   u.lang='nl-NL';u.rate=0.94;u.pitch=1;u.volume=1;
   const voices=synth.getVoices();
   const nl=voices.filter(v=>/^nl([-_]|$)/i.test(v.lang));
-  const voice=nl.find(v=>v.lang.toLowerCase()==='nl-nl'&&v.localService&&v.default)||nl.find(v=>v.lang.toLowerCase()==='nl-nl'&&v.localService)||nl.find(v=>v.lang.toLowerCase()==='nl-nl')||nl.find(v=>v.localService)||nl[0];
+  const preferred=nl.find(v=>v.lang.toLowerCase()==='nl-nl'&&v.localService&&v.default)||nl.find(v=>v.lang.toLowerCase()==='nl-nl'&&v.localService)||nl.find(v=>v.lang.toLowerCase()==='nl-nl')||nl.find(v=>v.localService)||nl[0];
+  const voice=handlers.voiceIndex>0&&nl.length>1?nl[handlers.voiceIndex%nl.length]:preferred;
   if(voices.length&&!voice)throw Error('Er is geen Nederlandse browserstem beschikbaar. Installeer of kies een Nederlandse stem in je apparaatinstellingen, of lees het transcript.');
   if(voice)u.voice=voice;
+  if(handlers.voiceIndex>0)u.pitch=handlers.voiceIndex%2?0.98:1.04;
   u.onstart=handlers.onstart||null;u.onend=handlers.onend||null;u.onerror=handlers.onerror||null;
   synth.speak(u);return u;
+}
+// A local, fictional report. The transcript remains usable without speech.
+export function openInterview(ctx,item){
+  if(!item?.interview||!ctx.news.items.some(n=>n.id===item.id))return false;
+  const {esc,modal}=ctx,report=item.interview,turns=report.gesprek;
+  const roster=[...new Set(turns.map(t=>t.spreker))];
+  const person=id=>ctx.robots?.find(r=>r.id===id);
+  const name=id=>person(id)?.naam||id;
+  ctx.markNewsRead?.(item.id);
+  let token=0,playing=false,position=-1;
+  const portraits=roster.map(id=>'<div class="interview-person" data-interview-person="'+esc(id)+'">'+(person(id)?'<img src="'+esc(person(id).afbeelding)+'" alt="'+esc(name(id))+'">':'')+'<b>'+esc(name(id))+'</b><small>'+esc(id==='journalistaa'?'Verslaggever':person(id)?.beroep||'Inwoner')+'</small></div>').join('');
+  modal('Interview op locatie','<section class="interview"><div class="interview-location"><span>TERAA JOURNAAL · OP LOCATIE</span><strong>'+esc(report.locatie)+'</strong><small>Fictieve reportage uit TerAAstad</small></div><div class="interview-cast">'+portraits+'</div><div class="interview-controls"><button class="button primary" id="interview-play">▶ Speel interview</button><button class="button outline" id="interview-stop" disabled>■ Stop</button><span id="interview-status" role="status">Lees mee of luister.</span></div><ol class="interview-transcript" id="interview-transcript">'+turns.map((t,i)=>'<li id="interview-line-'+i+'"><b>'+esc(name(t.spreker))+'</b><p>'+esc(t.tekst)+'</p></li>').join('')+'</ol><div class="actions"><button class="button outline" id="interview-close">Sluiten</button>'+(ctx.routeAction?.(item.id,{fromNews:true,prefix:true})||'')+'</div></section>',()=>{
+    const dlg=$('#dialog');
+    function setStatus(v){if($('#interview-status'))$('#interview-status').textContent=v}
+    function active(i){
+      if(position>=0)$('#interview-line-'+position)?.classList.remove('current');
+      position=i;
+      for(const el of document.querySelectorAll('[data-interview-person]'))el.classList.toggle('speaking',i>=0&&el.dataset.interviewPerson===turns[i].spreker);
+      if(i>=0){const el=$('#interview-line-'+i);el?.classList.add('current');const sc=$('#interview-transcript');if(sc&&el)sc.scrollTop=Math.max(0,el.offsetTop-8)}
+    }
+    function stop(status='Interview gestopt.'){
+      token++;playing=false;
+      window.speechSynthesis?.cancel();active(-1);
+      if($('#interview-play'))$('#interview-play').disabled=false;
+      if($('#interview-stop'))$('#interview-stop').disabled=true;
+      setStatus(status);
+    }
+    function next(t,i){
+      if(t!==token||!playing)return;
+      if(i>=turns.length){stop('Interview afgelopen. Je kunt verder met het dilemma.');return}
+      const line=turns[i];active(i);setStatus(name(line.spreker)+' spreekt…');
+      try{browserSpeech(line.tekst,{voiceIndex:roster.indexOf(line.spreker),onend:()=>next(t,i+1),onerror:()=>{if(t===token)stop('Voorlezen lukt niet. Lees het gesprek hieronder.')}})}
+      catch(e){stop(e.message)}
+    }
+    $('#interview-play').onclick=()=>{stop('');playing=true;$('#interview-play').disabled=true;$('#interview-stop').disabled=false;next(token,0)};
+    $('#interview-stop').onclick=()=>stop();
+    $('#interview-close').onclick=()=>{stop();dlg.close()};
+    dlg.addEventListener('close',()=>{token++;if(playing){playing=false;window.speechSynthesis?.cancel()}},{once:true});
+    window.addEventListener('pagehide',()=>{token++;window.speechSynthesis?.cancel()},{once:true});
+  });
+  return true;
 }
 export function renderJournaal(ctx){
   const {main,news:allNews,locaties,state,esc,persist,show,modal}=ctx;
@@ -72,7 +115,8 @@ export function renderJournaal(ctx){
     $('#tv-headline').textContent=n.titel;
     $('#bulletin-list').innerHTML=news.items.map((item,i)=>'<button class="bulletin-item" data-index="'+i+'" aria-pressed="'+(i===index)+'"><span class="bulletin-nr">'+String(i+1).padStart(2,'0')+'</span><span><small>'+esc(item.rubriek)+(state.news.listened[item.id]?' · Afgespeeld ✓':'')+'</small><strong>'+esc(item.titel)+'</strong></span></button>').join('');
     for(const b of document.querySelectorAll('.bulletin-item'))b.onclick=()=>{stop(false);index=Number(b.dataset.index);refresh();setStatus('Bericht geselecteerd. Kies Dit bericht om het af te spelen.');document.querySelector('[data-index="'+index+'"]').focus()};
-    $('#bulletin-actions').innerHTML='<div class="news-links"><a class="button outline" href="'+link('krant',n.id)+'">Lees artikel</a><a class="button outline" href="'+locationLink(n.locaties[0],n.id)+'">Bezoek '+esc(locName(n.locaties[0]))+'</a></div><div class="news-route-action">'+(ctx.routeAction?.(n.id,{fromNews:true,prefix:true})||'')+'</div>'+(isDone(state.scenarios[n.id])?'<button class="followup-button" id="news-followup">Jouw fictieve vervolgbericht →</button>':'');
+    $('#bulletin-actions').innerHTML='<div class="news-links"><a class="button outline" href="'+link('krant',n.id)+'">Lees artikel</a><a class="button outline" href="'+locationLink(n.locaties[0],n.id)+'">Bezoek '+esc(locName(n.locaties[0]))+'</a></div>'+(n.interview?'<button class="button interview-launch" id="location-interview">🎙 Interview op locatie →</button>':'')+'<div class="news-route-action">'+(ctx.routeAction?.(n.id,{fromNews:true,prefix:true})||'')+'</div>'+(isDone(state.scenarios[n.id])?'<button class="followup-button" id="news-followup">Jouw fictieve vervolgbericht →</button>':'');
+    $('#location-interview')?.addEventListener('click',()=>{stop(false);openInterview(ctx,n)});
     $('#news-followup')?.addEventListener('click',()=>{stop(false);showFollowup(ctx,n)});
     $('#stop').disabled=!playing;
     $('#play-all').disabled=playing;$('#play-item').disabled=playing;
@@ -118,6 +162,7 @@ export function renderJournaal(ctx){
   $('#transcript').onclick=()=>{const n=selected();ctx.markNewsRead?.(n.id);stop(false);modal('Transcript – '+n.titel,'<p>'+esc(n.journaal)+'</p><div class="actions"><a class="button outline" href="'+link('krant',n.id)+'">Lees achtergrond</a>'+(ctx.routeAction?.(n.id,{fromNews:true,prefix:true})||'')+'</div>')};
   window.addEventListener('pagehide',()=>{token++;if('speechSynthesis' in window)window.speechSynthesis.cancel()},{once:true});
   refresh();
+  if(new URLSearchParams(location.search).get('interview')==='1'&&selectedId()===selected().id)openInterview(ctx,selected());
 }
 export function renderKrant(ctx){
   const {main,news:allNews,locaties,state,esc,persist,show}=ctx;
@@ -132,7 +177,7 @@ export function renderKrant(ctx){
   }else{
     state.news.opened[n.id]=stamp();ctx.markNewsRead?.(n.id);persist();
     const next=news.items[(news.items.indexOf(n)+1)%news.items.length];
-    main.innerHTML='<article class="paper newspaper-article">'+masthead+strip+'<div class="paper-article-heading"><div class="paper-category">'+esc(n.rubriek)+' · JournalistAA '+badge(n)+'</div><h2>'+esc(n.titel)+'</h2><p class="paper-dek">'+esc(n.ondertitel)+'</p></div><div class="paper-article-grid"><figure class="paper-figure"><img src="'+esc(n.foto)+'" alt="'+esc(n.fotoAlt)+'"><figcaption>'+esc(n.fotoBijschrift)+'</figcaption><blockquote>'+esc(n.citaat)+'<cite>— '+esc(n.citaatNaam)+'</cite></blockquote></figure><div class="article-copy"><div class="paper-columns">'+n.alinea.map(t=>'<p>'+esc(t)+'</p>').join('')+'</div><p class="paper-source"><b>Bronnen:</b> '+esc(n.bron)+'</p><div class="paper-question"><b>'+esc(n.vraag)+'</b></div></div></div><footer class="paper-footer article-footer"><div class="paper-nav"><a href="'+editionLink('krant',edition.nummer)+'">← Voorpagina</a><button class="paper-follow" id="print-paper">Afdrukken</button>'+(news.items.length>1?'<a href="'+link('krant',next.id)+'">Volgend artikel →</a>':'')+'</div><div class="paper-actions">'+(isDone(state.scenarios[n.id])?'<button class="paper-follow" id="paper-followup">Vervolgbericht</button>':'')+'<a href="'+locationLink(n.locaties[1],n.id)+'">'+esc(locName(n.locaties[1]))+'</a><a href="'+locationLink(n.locaties[0],n.id)+'">'+esc(locName(n.locaties[0]))+'</a>'+(ctx.routeAction?.(n.id,{fromNews:true,prefix:true})||'')+'</div></footer></article>';
+    main.innerHTML='<article class="paper newspaper-article">'+masthead+strip+'<div class="paper-article-heading"><div class="paper-category">'+esc(n.rubriek)+' · JournalistAA '+badge(n)+'</div><h2>'+esc(n.titel)+'</h2><p class="paper-dek">'+esc(n.ondertitel)+'</p></div><div class="paper-article-grid"><figure class="paper-figure"><img src="'+esc(n.foto)+'" alt="'+esc(n.fotoAlt)+'"><figcaption>'+esc(n.fotoBijschrift)+'</figcaption><blockquote>'+esc(n.citaat)+'<cite>— '+esc(n.citaatNaam)+'</cite></blockquote></figure><div class="article-copy"><div class="paper-columns">'+n.alinea.map(t=>'<p>'+esc(t)+'</p>').join('')+'</div><p class="paper-source"><b>Bronnen:</b> '+esc(n.bron)+'</p><div class="paper-question"><b>'+esc(n.vraag)+'</b></div></div></div><footer class="paper-footer article-footer"><div class="paper-nav"><a href="'+editionLink('krant',edition.nummer)+'">← Voorpagina</a><button class="paper-follow" id="print-paper">Afdrukken</button>'+(news.items.length>1?'<a href="'+link('krant',next.id)+'">Volgend artikel →</a>':'')+'</div><div class="paper-actions">'+(isDone(state.scenarios[n.id])?'<button class="paper-follow" id="paper-followup">Vervolgbericht</button>':'')+(n.interview?'<a class="paper-interview" href="'+link('journaal',n.id)+'&interview=1">🎙 Interview</a>':'')+'<a href="'+locationLink(n.locaties[1],n.id)+'">'+esc(locName(n.locaties[1]))+'</a><a href="'+locationLink(n.locaties[0],n.id)+'">'+esc(locName(n.locaties[0]))+'</a>'+(ctx.routeAction?.(n.id,{fromNews:true,prefix:true})||'')+'</div></footer></article>';
     $('#paper-followup')?.addEventListener('click',()=>showFollowup(ctx,n));
     show('Artikel geopend: '+n.titel);
   }

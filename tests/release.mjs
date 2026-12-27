@@ -6,7 +6,7 @@ import {sequence,releaseCount,releaseStatus,canOpen,formatReleaseCode,parseRelea
 const get=n=>fs.readFile(new URL('../data/'+n+'.json',import.meta.url),'utf8').then(JSON.parse);
 const [news,locaties,scenarios]=await Promise.all(['nieuws','locaties','scenarios'].map(get));
 const ids=sequence.map(([id])=>id);
-assert.equal(releaseCount,6);assert.deepEqual(ids,scenarios.map(s=>s.id));assert.deepEqual(ids,news.items.map(s=>s.id));
+assert.equal(releaseCount,32);assert.deepEqual(ids,scenarios.map(s=>s.id));assert.deepEqual(ids,news.items.map(s=>s.id));
 let state=blank();
 assert.deepEqual(releaseStatus(state).availableIds,[ids[0]]);
 assert.equal(pendingAnnouncement(state),ids[0]);
@@ -18,7 +18,7 @@ assert.equal(parseReleaseCode(' AA-NIEUWS-02-k7m4 '),2);
 assert.equal(parseReleaseCode('AA:buurthuis-01:1,2,3,4'),null);
 assert.deepEqual(applyReleaseCode(state,'wrong'),{ok:false,changed:false});
 for(let i=1;i<=releaseCount;i++)assert.equal(parseReleaseCode(formatReleaseCode(i)),i);
-assert.equal(formatReleaseCode(0),'');assert.equal(formatReleaseCode(7),'');
+assert.equal(formatReleaseCode(0),'');assert.equal(formatReleaseCode(releaseCount+1),'');
 const done=s=>{
  const p=freshProgress(s);
  const fill=()=>Object.assign(p,{sources:[s.bronnen[0].id],choice:s.nodes.find(n=>n.type==='choice').keuzes[0].id,argument:'Onderbouwd voorstel',reflection1:'Reflectie A',reflection2:'Reflectie B'});
@@ -58,10 +58,10 @@ for(let i=1;i<releaseCount;i++){
  assert(releaseStatus(state).availableIds.includes(id));
 }
 function clearedByDownloadYet(st,id){return st.release.exported[id]!==undefined}
-assert(releaseStatus(state).finished);assert.equal(pendingAnnouncement(state),null);assert.equal(publishedNews(news,state).items.length,6);assert.deepEqual(unreadIds(state),[]);
+assert(releaseStatus(state).finished);assert.equal(pendingAnnouncement(state),null);assert.equal(publishedNews(news,state).items.length,releaseCount);assert.deepEqual(unreadIds(state),[]);
 assert(!applyReleaseCode(state,formatReleaseCode(1)).changed);
 const bad=blank();bad.release={through:999,seen:['unknown',ids[0],ids[0]],announced:['unknown'],exported:{[ids[1]]:'2026-12-27T09:00:00Z'},legacyAccess:[ids[2]],legacyDone:[ids[2]]};
-const sanitized=sanitize(bad,locaties,scenarios);assert.equal(sanitized.release.through,6);assert.deepEqual(sanitized.release.seen,[ids[0]]);assert.deepEqual(sanitized.release.exported,{});assert.deepEqual(sanitized.release.legacyAccess,[]);assert.deepEqual(sanitized.release.legacyDone,[]);
+const sanitized=sanitize(bad,locaties,scenarios);assert.equal(sanitized.release.through,releaseCount);assert.deepEqual(sanitized.release.seen,[ids[0]]);assert.deepEqual(sanitized.release.exported,{});assert.deepEqual(sanitized.release.legacyAccess,[]);assert.deepEqual(sanitized.release.legacyDone,[]);
 assert.deepEqual(releaseStatus(sanitized).availableIds,[ids[0]]);
 // Upgrade v0.5.0: completed work is retained and a later case stays locked until its turn.
 const old=blank();delete old.release;old.scenarios[ids[0]]=done(scenarios[0]);old.scenarios[ids[3]]=freshProgress(scenarios[3]);
@@ -73,8 +73,8 @@ const store=new Map();const storage={getItem:k=>store.get(k)??null,setItem:(k,v)
 globalThis.localStorage=storage;
 assert.equal(readTeacherRelease(),1);assert(saveTeacherRelease(2));assert.equal(readTeacherRelease(),2);
 assert(save(migrated));assert.equal(read(locaties,scenarios).release.through,2);assert(saveTeacherRelease(3));assert.equal(read(locaties,scenarios).release.through,2,'Teacher progression must not alter student release state.');
-assert(!saveTeacherRelease(9));assert(saveTeacherRelease(1));assert.equal(readTeacherRelease(),1);assert.equal(read(locaties,scenarios).release.through,2);
-console.log('PASS: alle zes vrijgaves, cumulatieve codes, blokkering tot PDF, meldingen, archief, migratie en gescheiden docent-/leerlingopslag.');
+assert(!saveTeacherRelease(releaseCount+1));assert(saveTeacherRelease(1));assert.equal(readTeacherRelease(),1);assert.equal(read(locaties,scenarios).release.through,2);
+console.log('PASS: alle 32 vrijgaven, cumulatieve codes, blokkering tot PDF, meldingen, archief, migratie en gescheiden docent-/leerlingopslag.');
 
 const stale=read(locaties,scenarios),otherTab=read(locaties,scenarios);
 assert(applyReleaseCode(otherTab,formatReleaseCode(4)).changed);assert(save(otherTab));

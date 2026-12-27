@@ -34,7 +34,32 @@
       "perspectieven": {
         "bestuur": "De raad kan bewoners helpen om hun vragen en voorstellen over toegang tot buurtvoorzieningen kenbaar te maken. Welke groep moet volgens jou worden geraadpleegd?"
       },
-      "editie": 1
+      "editie": 1,
+      "interview": {
+        "locatie": "het buurthuis",
+        "gesprek": [
+          {
+            "spreker": "journalistaa",
+            "tekst": "Ik sta hier bij het buurthuis. Wat houdt je tegen om zelf naar binnen te gaan?"
+          },
+          {
+            "spreker": "hendicaap",
+            "tekst": "De drie treden. Ik wil zelfstandig naar de spelavond, niet afhankelijk zijn van hulp."
+          },
+          {
+            "spreker": "journalistaa",
+            "tekst": "Waar moet de buurtvereniging nog rekening mee houden?"
+          },
+          {
+            "spreker": "karel",
+            "tekst": "We hebben zesduizend euro. Ik wil toegang verbeteren en ook activiteiten kunnen betalen."
+          },
+          {
+            "spreker": "journalistaa",
+            "tekst": "Welke oplossing is veilig en betaalbaar? Er is nog geen besluit. Wat vind jij?"
+          }
+        ]
+      }
     },
     {
       "id": "plein-01",
@@ -61,7 +86,32 @@
       "perspectieven": {
         "werk": "OndernemAAr vreest dat sommige klanten minder vaak komen als parkeren moeilijker wordt. Dat is een verwachting. Welke gegevens zou jij nodig hebben om dat te onderzoeken?"
       },
-      "editie": 1
+      "editie": 1,
+      "interview": {
+        "locatie": "het gemeenteplein",
+        "gesprek": [
+          {
+            "spreker": "journalistaa",
+            "tekst": "Ik sta hier bij het gemeenteplein. Waarom wil je het plein veranderen?"
+          },
+          {
+            "spreker": "karel",
+            "tekst": "Meer bomen en bankjes maken het plein prettiger om elkaar te ontmoeten."
+          },
+          {
+            "spreker": "journalistaa",
+            "tekst": "Wat betekent minder parkeerplek voor jouw winkel?"
+          },
+          {
+            "spreker": "ondernemaar",
+            "tekst": "Ik ben bezorgd over bereikbaarheid, maar we hebben nog geen cijfers over omzet en parkeren."
+          },
+          {
+            "spreker": "journalistaa",
+            "tekst": "Hoe delen we de beperkte ruimte? Er is nog geen besluit. Wat vind jij?"
+          }
+        ]
+      }
     },
     {
       "id": "bericht-01",
@@ -88,7 +138,32 @@
       "perspectieven": {
         "zorg": "sAAm is bezorgd over zijn afspraak. De mededeling van het centrum zegt dat de ingang tijdelijk wordt verbouwd en dat het centrum openblijft. Wat wil jij nog controleren?"
       },
-      "editie": 1
+      "editie": 1,
+      "interview": {
+        "locatie": "het gezondheidscentrum",
+        "gesprek": [
+          {
+            "spreker": "journalistaa",
+            "tekst": "Ik sta hier bij het gezondheidscentrum. Wat wil je weten na het gerucht?"
+          },
+          {
+            "spreker": "saam",
+            "tekst": "Ik wil weten of mijn afspraak doorgaat. Ik lees dat er alleen een ingang verbouwd wordt."
+          },
+          {
+            "spreker": "journalistaa",
+            "tekst": "Wat doe je voordat je een bericht doorstuurt?"
+          },
+          {
+            "spreker": "aadje",
+            "tekst": "Ik kijk wie het heeft geplaatst en of het centrum het bevestigt. De sluiting is niet bevestigd."
+          },
+          {
+            "spreker": "journalistaa",
+            "tekst": "Hoe brengen we betrouwbare informatie zonder paniek te zaaien? Er is nog geen besluit. Wat vind jij?"
+          }
+        ]
+      }
     },
     {
       "id": "rooster-01",
@@ -115,6 +190,31 @@
       "bron": "Fictieve bronnen uit het bijbehorende dilemma: overzicht, reacties en voorlopig voorstel.",
       "perspectieven": {
         "wonen": "Ook bij het buurthuis organiseren vrijwilligers activiteiten naast school, werk en privéafspraken. Wat betekent een onverwachte roosterwijziging voor iemand die al andere afspraken heeft?"
+      },
+      "interview": {
+        "locatie": "het Werkcentrum",
+        "gesprek": [
+          {
+            "spreker": "journalistaa",
+            "tekst": "Ik sta hier bij het Werkcentrum. Waarom vind je een vast rooster belangrijk?"
+          },
+          {
+            "spreker": "aadje",
+            "tekst": "Ik wil vooraf weten wanneer ik werk, zodat ik school en afspraken kan plannen."
+          },
+          {
+            "spreker": "journalistaa",
+            "tekst": "Waarom wil je ruimte voor extra diensten?"
+          },
+          {
+            "spreker": "ondernemaar",
+            "tekst": "Vooral maandag en vrijdag krijgen we veel aanvragen. Ik moet nog onderzoeken hoeveel extra uren nodig zijn."
+          },
+          {
+            "spreker": "journalistaa",
+            "tekst": "Hoe zorgen we voor eerlijke afspraken? Er is nog geen besluit. Wat vind jij?"
+          }
+        ]
       }
     },
     {
@@ -142,6 +242,31 @@
       "bron": "Fictieve bronnen uit het bijbehorende dilemma: overzicht, reacties en voorlopig voorstel.",
       "perspectieven": {
         "media": "De nieuwsredactie weet dat telefoons ook informatie, contact en vertaalmogelijkheden geven. Hoe kun je aandacht voor elkaar bevorderen zonder digitale hulpmiddelen onmogelijk te maken?"
+      },
+      "interview": {
+        "locatie": "de jongerenruimte",
+        "gesprek": [
+          {
+            "spreker": "journalistaa",
+            "tekst": "Ik sta hier bij de jongerenruimte. Wat hoop je met een telefoonpauze te bereiken?"
+          },
+          {
+            "spreker": "saam",
+            "tekst": "Meer aandacht voor elkaar. Maar sommige jongeren hebben een vertaalapp nodig."
+          },
+          {
+            "spreker": "journalistaa",
+            "tekst": "Waarom wil jij je telefoon soms bij je houden?"
+          },
+          {
+            "spreker": "aadje",
+            "tekst": "Ik wil bereikbaar zijn als dat nodig is. Ik vind samen praten ook belangrijk."
+          },
+          {
+            "spreker": "journalistaa",
+            "tekst": "Welke afspraak past bij verschillende behoeften? Er is nog geen besluit. Wat vind jij?"
+          }
+        ]
       }
     },
     {
@@ -169,6 +294,1407 @@
       "bron": "Fictieve bronnen uit het bijbehorende dilemma: overzicht, reacties en voorlopig voorstel.",
       "perspectieven": {
         "bestuur": "De raad moet ook luisteren naar inwoners die geen fiets hebben, omwonenden en mensen die langs de stalling lopen. Welk bewijs is nodig voordat de raad een maatregel kiest?"
+      },
+      "interview": {
+        "locatie": "de fietsenstalling",
+        "gesprek": [
+          {
+            "spreker": "journalistaa",
+            "tekst": "Ik sta hier bij de fietsenstalling. Wat weten we over de meldingen?"
+          },
+          {
+            "spreker": "agent",
+            "tekst": "Er zijn vier fietsen als vermist gemeld; we kennen niet alle omstandigheden."
+          },
+          {
+            "spreker": "journalistaa",
+            "tekst": "Wat wil de raad afwegen?"
+          },
+          {
+            "spreker": "democraat",
+            "tekst": "Veiligheid, privacy, alternatieven en wat inwoners ervan vinden. Er is nog geen besluit over camera’s."
+          },
+          {
+            "spreker": "journalistaa",
+            "tekst": "Hoe komen we tot een passende maatregel? Er is nog geen besluit. Wat vind jij?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "laptop-01",
+      "editie": 7,
+      "rubriek": "Economisch",
+      "titel": "Een laptop voor iedereen",
+      "ondertitel": "Een school wil twaalf laptops uitlenen; er is € 4.800 beschikbaar.",
+      "locaties": [
+        "werk",
+        "zorg"
+      ],
+      "foto": "assets/robots/hAArald.png",
+      "fotoAlt": "hAArald, geïnterviewd robotpersonage",
+      "fotoBijschrift": "hAArald in de fictieve casus.",
+      "journaal": "Vandaag nieuws uit Werkcentrum, reparatiebalie. Een school wil twaalf laptops uitlenen; er is € 4.800 beschikbaar. Een nieuwe laptop kost in de offerte € 600; een gecontroleerde refurbished laptop € 350. De levensduur en reparatiekosten zijn nog onbekend. JournalistAA spreekt met betrokken inwoners. Moet de school eerst refurbished laptops aanschaffen?",
+      "alinea": [
+        "Een school wil twaalf laptops uitlenen; er is € 4.800 beschikbaar. Een nieuwe laptop kost in de offerte € 600; een gecontroleerde refurbished laptop € 350. De levensduur en reparatiekosten zijn nog onbekend.",
+        "hAArald vertelt: “Ik wil goede reparabele laptops inzetten en zo meer leerlingen helpen.” ArmoedAA reageert: “Ik wil dat niemand tijdens lessen zonder betrouwbaar apparaat zit.” De redactie onderscheidt hun meningen van de feiten.",
+        "De voorstellen liggen nog open: koop refurbished laptops, koop nieuwe laptops of combineer nieuwe en refurbished laptops. Ook een eigen voorstel is mogelijk. Hoeveel laptops werken ook over twee jaar?"
+      ],
+      "citaat": "“Ik wil goede reparabele laptops inzetten en zo meer leerlingen helpen.”",
+      "citaatNaam": "hAArald, reparatietechnicus",
+      "vraag": "Moet de school eerst refurbished laptops aanschaffen?",
+      "bron": "Fictief verslag, interviews op locatie en onderzoeksnotitie.",
+      "perspectieven": {
+        "zorg": "Welke afspraak voorkomt dat een leerling door geldgebrek niet kan meedoen?"
+      },
+      "interview": {
+        "locatie": "Werkcentrum, reparatiebalie",
+        "gesprek": [
+          {
+            "spreker": "journalistaa",
+            "tekst": "Ik sta hier bij Werkcentrum, reparatiebalie. Wat vind jij belangrijk bij dit dilemma?"
+          },
+          {
+            "spreker": "haarald",
+            "tekst": "Ik wil goede reparabele laptops inzetten en zo meer leerlingen helpen."
+          },
+          {
+            "spreker": "journalistaa",
+            "tekst": "En hoe kijk jij hiernaar?"
+          },
+          {
+            "spreker": "armoedaa",
+            "tekst": "Ik wil dat niemand tijdens lessen zonder betrouwbaar apparaat zit."
+          },
+          {
+            "spreker": "journalistaa",
+            "tekst": "Hoeveel laptops werken ook over twee jaar? Er is nog geen besluit. Wat vind jij?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "veiligwerk-01",
+      "editie": 8,
+      "rubriek": "Vitaal burgerschap",
+      "titel": "Veilig werken of sneller klaar?",
+      "ondertitel": "De werkplaats wil twintig apparaten per dag nakijken.",
+      "locaties": [
+        "werk",
+        "zorg"
+      ],
+      "foto": "assets/robots/AArno.png",
+      "fotoAlt": "AArno, geïnterviewd robotpersonage",
+      "fotoBijschrift": "AArno in de fictieve casus.",
+      "journaal": "Vandaag nieuws uit Werkplaats. De werkplaats wil twintig apparaten per dag nakijken. Voor de nieuwe werkvolgorde zijn twee extra minuten per apparaat voorzien voor veiligheidscontrole. Het is nog onbekend hoeveel fouten de controle voorkomt. JournalistAA spreekt met betrokken inwoners. Moet de werkplaats minder apparaten plannen om veilig te kunnen werken?",
+      "alinea": [
+        "De werkplaats wil twintig apparaten per dag nakijken. Voor de nieuwe werkvolgorde zijn twee extra minuten per apparaat voorzien voor veiligheidscontrole. Het is nog onbekend hoeveel fouten de controle voorkomt.",
+        "AArno vertelt: “Ik wil elke controle rustig en volledig uitvoeren.” mAArtin reageert: “Ik wil opdrachten op tijd afkrijgen zonder risico’s over het hoofd te zien.” De redactie onderscheidt hun meningen van de feiten.",
+        "De voorstellen liggen nog open: plan altijd controletijd in, verlaag het aantal opdrachten of verdeel taken en controleer samen. Ook een eigen voorstel is mogelijk. Hoe meten we werkdruk en kwaliteit?"
+      ],
+      "citaat": "“Ik wil elke controle rustig en volledig uitvoeren.”",
+      "citaatNaam": "AArno, veiligheidsbegeleider",
+      "vraag": "Moet de werkplaats minder apparaten plannen om veilig te kunnen werken?",
+      "bron": "Fictief verslag, interviews op locatie en onderzoeksnotitie.",
+      "perspectieven": {
+        "zorg": "Hoe kun je een collega aanspreken als de werkdruk te hoog is?"
+      },
+      "interview": {
+        "locatie": "Werkplaats",
+        "gesprek": [
+          {
+            "spreker": "journalistaa",
+            "tekst": "Ik sta hier bij Werkplaats. Wat vind jij belangrijk bij dit dilemma?"
+          },
+          {
+            "spreker": "aarno",
+            "tekst": "Ik wil elke controle rustig en volledig uitvoeren."
+          },
+          {
+            "spreker": "journalistaa",
+            "tekst": "En hoe kijk jij hiernaar?"
+          },
+          {
+            "spreker": "maartin",
+            "tekst": "Ik wil opdrachten op tijd afkrijgen zonder risico’s over het hoofd te zien."
+          },
+          {
+            "spreker": "journalistaa",
+            "tekst": "Hoe meten we werkdruk en kwaliteit? Er is nog geen besluit. Wat vind jij?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "jongerenraad-01",
+      "editie": 9,
+      "rubriek": "Politiek-juridisch",
+      "titel": "Wie krijgt inspraak in de jongerenraad?",
+      "ondertitel": "De stad wil een adviesraad van zes jongeren maken.",
+      "locaties": [
+        "bestuur",
+        "wonen"
+      ],
+      "foto": "assets/robots/DiplomAAt.png",
+      "fotoAlt": "DiplomAAt, geïnterviewd robotpersonage",
+      "fotoBijschrift": "DiplomAAt in de fictieve casus.",
+      "journaal": "Vandaag nieuws uit Gemeentehuis. De stad wil een adviesraad van zes jongeren maken. Er zijn meer aanmeldingen dan plaatsen; de raad adviseert, maar beslist niet zelf. Nog onbekend is welke jongeren zich niet durven aanmelden. JournalistAA spreekt met betrokken inwoners. Is loting eerlijker dan verkiezingen voor een jongerenraad?",
+      "alinea": [
+        "De stad wil een adviesraad van zes jongeren maken. Er zijn meer aanmeldingen dan plaatsen; de raad adviseert, maar beslist niet zelf. Nog onbekend is welke jongeren zich niet durven aanmelden.",
+        "DiplomAAt vertelt: “Ik wil dat ook stille jongeren een kans krijgen.” DemocrAAt reageert: “Ik wil dat de raad duidelijk kan terugkoppelen aan de achterban.” De redactie onderscheidt hun meningen van de feiten.",
+        "De voorstellen liggen nog open: loot zes plaatsen onder aanmelders, laat jongeren hun vertegenwoordigers kiezen of combineer loting en open inspraakavonden. Ook een eigen voorstel is mogelijk. Wie wordt niet bereikt door deze aanmeldprocedure?"
+      ],
+      "citaat": "“Ik wil dat ook stille jongeren een kans krijgen.”",
+      "citaatNaam": "DiplomAAt, gespreksleider",
+      "vraag": "Is loting eerlijker dan verkiezingen voor een jongerenraad?",
+      "bron": "Fictief verslag, interviews op locatie en onderzoeksnotitie.",
+      "perspectieven": {
+        "wonen": "Hoe kan de raad verantwoording afleggen aan jongeren?"
+      },
+      "interview": {
+        "locatie": "Gemeentehuis",
+        "gesprek": [
+          {
+            "spreker": "journalistaa",
+            "tekst": "Ik sta hier bij Gemeentehuis. Wat vind jij belangrijk bij dit dilemma?"
+          },
+          {
+            "spreker": "diplomaat",
+            "tekst": "Ik wil dat ook stille jongeren een kans krijgen."
+          },
+          {
+            "spreker": "journalistaa",
+            "tekst": "En hoe kijk jij hiernaar?"
+          },
+          {
+            "spreker": "democraat",
+            "tekst": "Ik wil dat de raad duidelijk kan terugkoppelen aan de achterban."
+          },
+          {
+            "spreker": "journalistaa",
+            "tekst": "Wie wordt niet bereikt door deze aanmeldprocedure? Er is nog geen besluit. Wat vind jij?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sportteam-01",
+      "editie": 10,
+      "rubriek": "Sociaal-maatschappelijk",
+      "titel": "Een plek in het sportteam",
+      "ondertitel": "Voor een buurtsporttoernooi hebben zestien jongeren zich gemeld voor acht veldplaatsen.",
+      "locaties": [
+        "wonen",
+        "zorg"
+      ],
+      "foto": "assets/robots/AAli.png",
+      "fotoAlt": "AAli, geïnterviewd robotpersonage",
+      "fotoBijschrift": "AAli in de fictieve casus.",
+      "journaal": "Vandaag nieuws uit Sportveld bij het buurthuis. Voor een buurtsporttoernooi hebben zestien jongeren zich gemeld voor acht veldplaatsen. De organisator kan wissels afspreken; het toernooi is recreatief. De voorkeuren van alle deelnemers zijn nog niet gevraagd. JournalistAA spreekt met betrokken inwoners. Moet iedereen evenveel speeltijd krijgen?",
+      "alinea": [
+        "Voor een buurtsporttoernooi hebben zestien jongeren zich gemeld voor acht veldplaatsen. De organisator kan wissels afspreken; het toernooi is recreatief. De voorkeuren van alle deelnemers zijn nog niet gevraagd.",
+        "AAli vertelt: “Ik wil trainen en een sterk team samenstellen.” chAAng reageert: “Ik wil dat beginners ook echte speeltijd krijgen.” De redactie onderscheidt hun meningen van de feiten.",
+        "De voorstellen liggen nog open: selecteer op ervaring, verdeel speeltijd gelijk of maak twee gemengde teams met roulatie. Ook een eigen voorstel is mogelijk. Hoe ervaren beginners en ervaren spelers het toernooi?"
+      ],
+      "citaat": "“Ik wil trainen en een sterk team samenstellen.”",
+      "citaatNaam": "AAli, sportcoach",
+      "vraag": "Moet iedereen evenveel speeltijd krijgen?",
+      "bron": "Fictief verslag, interviews op locatie en onderzoeksnotitie.",
+      "perspectieven": {
+        "zorg": "Hoe maak je een teamafspraak die respectvol is?"
+      },
+      "interview": {
+        "locatie": "Sportveld bij het buurthuis",
+        "gesprek": [
+          {
+            "spreker": "journalistaa",
+            "tekst": "Ik sta hier bij Sportveld bij het buurthuis. Wat vind jij belangrijk bij dit dilemma?"
+          },
+          {
+            "spreker": "aali",
+            "tekst": "Ik wil trainen en een sterk team samenstellen."
+          },
+          {
+            "spreker": "journalistaa",
+            "tekst": "En hoe kijk jij hiernaar?"
+          },
+          {
+            "spreker": "chaang",
+            "tekst": "Ik wil dat beginners ook echte speeltijd krijgen."
+          },
+          {
+            "spreker": "journalistaa",
+            "tekst": "Hoe ervaren beginners en ervaren spelers het toernooi? Er is nog geen besluit. Wat vind jij?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "kooplater-01",
+      "editie": 11,
+      "rubriek": "Economisch",
+      "titel": "Nu kopen, later betalen?",
+      "ondertitel": "Een winkel wil achteraf betalen aanbieden bij online aankopen.",
+      "locaties": [
+        "werk",
+        "media"
+      ],
+      "foto": "assets/robots/sAArah.png",
+      "fotoAlt": "sAArah, geïnterviewd robotpersonage",
+      "fotoBijschrift": "sAArah in de fictieve casus.",
+      "journaal": "Vandaag nieuws uit Winkelwijk. Een winkel wil achteraf betalen aanbieden bij online aankopen. Een fictieve koptelefoon kost € 90; bij de proef blijven prijs en betaaltermijn zichtbaar. De winkel weet niet hoeveel klanten moeite hebben met meerdere betaalverzoeken. JournalistAA spreekt met betrokken inwoners. Moet een winkel achteraf betalen standaard aanbieden?",
+      "alinea": [
+        "Een winkel wil achteraf betalen aanbieden bij online aankopen. Een fictieve koptelefoon kost € 90; bij de proef blijven prijs en betaaltermijn zichtbaar. De winkel weet niet hoeveel klanten moeite hebben met meerdere betaalverzoeken.",
+        "sAArah vertelt: “Ik wil kunnen bestellen en later betalen als dat goed uitkomt.” ArmoedAA reageert: “Ik wil voorkomen dat klanten het overzicht over hun uitgaven verliezen.” De redactie onderscheidt hun meningen van de feiten.",
+        "De voorstellen liggen nog open: bied achteraf betalen standaard aan, bied alleen direct betalen aan of bied achteraf betalen met duidelijke vrijwillige limieten. Ook een eigen voorstel is mogelijk. Hoe controleren we of klanten de voorwaarden begrijpen?"
+      ],
+      "citaat": "“Ik wil kunnen bestellen en later betalen als dat goed uitkomt.”",
+      "citaatNaam": "sAArah, inwoner",
+      "vraag": "Moet een winkel achteraf betalen standaard aanbieden?",
+      "bron": "Fictief verslag, interviews op locatie en onderzoeksnotitie.",
+      "perspectieven": {
+        "media": "Welke informatie moet zichtbaar zijn voordat iemand bestelt?"
+      },
+      "interview": {
+        "locatie": "Winkelwijk",
+        "gesprek": [
+          {
+            "spreker": "journalistaa",
+            "tekst": "Ik sta hier bij Winkelwijk. Wat vind jij belangrijk bij dit dilemma?"
+          },
+          {
+            "spreker": "saarah",
+            "tekst": "Ik wil kunnen bestellen en later betalen als dat goed uitkomt."
+          },
+          {
+            "spreker": "journalistaa",
+            "tekst": "En hoe kijk jij hiernaar?"
+          },
+          {
+            "spreker": "armoedaa",
+            "tekst": "Ik wil voorkomen dat klanten het overzicht over hun uitgaven verliezen."
+          },
+          {
+            "spreker": "journalistaa",
+            "tekst": "Hoe controleren we of klanten de voorwaarden begrijpen? Er is nog geen besluit. Wat vind jij?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mantelzorg-01",
+      "editie": 12,
+      "rubriek": "Vitaal burgerschap",
+      "titel": "Tijd voor jezelf én een ander",
+      "ondertitel": "Een buurtgroep wil een wekelijkse ondersteuningsdienst organiseren.",
+      "locaties": [
+        "zorg",
+        "wonen"
+      ],
+      "foto": "assets/robots/MantelzorgAA.png",
+      "fotoAlt": "MantelzorgAA, geïnterviewd robotpersonage",
+      "fotoBijschrift": "MantelzorgAA in de fictieve casus.",
+      "journaal": "Vandaag nieuws uit Gezondheidscentrum. Een buurtgroep wil een wekelijkse ondersteuningsdienst organiseren. Vijf vrijwilligers willen helpen; sommige vrijwilligers hebben ook werk of school. Nog onbekend is hoeveel hulpvragen er elke week zijn. JournalistAA spreekt met betrokken inwoners. Moeten vrijwilligers vaste diensten afspreken?",
+      "alinea": [
+        "Een buurtgroep wil een wekelijkse ondersteuningsdienst organiseren. Vijf vrijwilligers willen helpen; sommige vrijwilligers hebben ook werk of school. Nog onbekend is hoeveel hulpvragen er elke week zijn.",
+        "MantelzorgAA vertelt: “Ik help graag, maar wil ook genoeg rust en tijd voor mijn afspraken.” OomAA reageert: “Ik wil weten op wie ik kan rekenen als ik hulp nodig heb.” De redactie onderscheidt hun meningen van de feiten.",
+        "De voorstellen liggen nog open: maak vaste vrijwillige diensten, laat vrijwilligers zelf losse taken kiezen of maak een rooster met achtervang. Ook een eigen voorstel is mogelijk. Hoeveel hulp is haalbaar zonder overbelasting?"
+      ],
+      "citaat": "“Ik help graag, maar wil ook genoeg rust en tijd voor mijn afspraken.”",
+      "citaatNaam": "MantelzorgAA, buurtvrijwilliger",
+      "vraag": "Moeten vrijwilligers vaste diensten afspreken?",
+      "bron": "Fictief verslag, interviews op locatie en onderzoeksnotitie.",
+      "perspectieven": {
+        "wonen": "Hoe bespreek je grenzen zonder iemand in de steek te laten?"
+      },
+      "interview": {
+        "locatie": "Gezondheidscentrum",
+        "gesprek": [
+          {
+            "spreker": "journalistaa",
+            "tekst": "Ik sta hier bij Gezondheidscentrum. Wat vind jij belangrijk bij dit dilemma?"
+          },
+          {
+            "spreker": "mantelzorgaa",
+            "tekst": "Ik help graag, maar wil ook genoeg rust en tijd voor mijn afspraken."
+          },
+          {
+            "spreker": "journalistaa",
+            "tekst": "En hoe kijk jij hiernaar?"
+          },
+          {
+            "spreker": "oomaa",
+            "tekst": "Ik wil weten op wie ik kan rekenen als ik hulp nodig heb."
+          },
+          {
+            "spreker": "journalistaa",
+            "tekst": "Hoeveel hulp is haalbaar zonder overbelasting? Er is nog geen besluit. Wat vind jij?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "demonstratie-01",
+      "editie": 13,
+      "rubriek": "Politiek-juridisch",
+      "titel": "Ruimte voor een demonstratie",
+      "ondertitel": "Een groep wil op het plein aandacht vragen voor schone lucht.",
+      "locaties": [
+        "bestuur",
+        "veiligheid"
+      ],
+      "foto": "assets/robots/ActivistAA.png",
+      "fotoAlt": "ActivistAA, geïnterviewd robotpersonage",
+      "fotoBijschrift": "ActivistAA in de fictieve casus.",
+      "journaal": "Vandaag nieuws uit Gemeenteplein. Een groep wil op het plein aandacht vragen voor schone lucht. Op dezelfde middag verwacht de stad bezoekers voor de markt. Nog onbekend zijn het aantal deelnemers en de behoeften van bezoekers. JournalistAA spreekt met betrokken inwoners. Moet het plein ruimte bieden aan zowel markt als demonstratie?",
+      "alinea": [
+        "Een groep wil op het plein aandacht vragen voor schone lucht. Op dezelfde middag verwacht de stad bezoekers voor de markt. Nog onbekend zijn het aantal deelnemers en de behoeften van bezoekers.",
+        "ActivistAA vertelt: “Ik wil zichtbaar mijn mening laten horen op het plein.” AgAAnt reageert: “Ik wil dat bezoekers, demonstranten en hulpdiensten veilig gebruik kunnen maken van de ruimte.” De redactie onderscheidt hun meningen van de feiten.",
+        "De voorstellen liggen nog open: onderzoek gebruik van het plein met passende afspraken, onderzoek een andere gelijkwaardige locatie of overleg met alle betrokkenen over tijd en ruimte. Ook een eigen voorstel is mogelijk. Welke informatie is nodig voor een passend plan?"
+      ],
+      "citaat": "“Ik wil zichtbaar mijn mening laten horen op het plein.”",
+      "citaatNaam": "ActivistAA, betrokken inwoner",
+      "vraag": "Moet het plein ruimte bieden aan zowel markt als demonstratie?",
+      "bron": "Fictief verslag, interviews op locatie en onderzoeksnotitie.",
+      "perspectieven": {
+        "veiligheid": "Waarom telt ook het standpunt van mensen die het oneens zijn?"
+      },
+      "interview": {
+        "locatie": "Gemeenteplein",
+        "gesprek": [
+          {
+            "spreker": "journalistaa",
+            "tekst": "Ik sta hier bij Gemeenteplein. Wat vind jij belangrijk bij dit dilemma?"
+          },
+          {
+            "spreker": "activistaa",
+            "tekst": "Ik wil zichtbaar mijn mening laten horen op het plein."
+          },
+          {
+            "spreker": "journalistaa",
+            "tekst": "En hoe kijk jij hiernaar?"
+          },
+          {
+            "spreker": "agent",
+            "tekst": "Ik wil dat bezoekers, demonstranten en hulpdiensten veilig gebruik kunnen maken van de ruimte."
+          },
+          {
+            "spreker": "journalistaa",
+            "tekst": "Welke informatie is nodig voor een passend plan? Er is nog geen besluit. Wat vind jij?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "begrijpelijk-01",
+      "editie": 14,
+      "rubriek": "Sociaal-maatschappelijk",
+      "titel": "Nieuws dat iedereen begrijpt",
+      "ondertitel": "De krant wil een belangrijk buurtbericht publiceren.",
+      "locaties": [
+        "media",
+        "wonen"
+      ],
+      "foto": "assets/robots/DyslexiAA.png",
+      "fotoAlt": "DyslexiAA, geïnterviewd robotpersonage",
+      "fotoBijschrift": "DyslexiAA in de fictieve casus.",
+      "journaal": "Vandaag nieuws uit Nieuwsredactie. De krant wil een belangrijk buurtbericht publiceren. De oorspronkelijke tekst telt 540 woorden en bevat vaktaal. De redactie heeft nog niet getest wat lezers daadwerkelijk begrijpen. JournalistAA spreekt met betrokken inwoners. Moet elk belangrijk nieuwsbericht een eenvoudige samenvatting hebben?",
+      "alinea": [
+        "De krant wil een belangrijk buurtbericht publiceren. De oorspronkelijke tekst telt 540 woorden en bevat vaktaal. De redactie heeft nog niet getest wat lezers daadwerkelijk begrijpen.",
+        "DyslexiAA vertelt: “Ik wil korte duidelijke zinnen en een overzicht van de hoofdpunten.” sAAm reageert: “Ik wil ook dat belangrijke details en verschillende talen niet vergeten worden.” De redactie onderscheidt hun meningen van de feiten.",
+        "De voorstellen liggen nog open: publiceer een kort helder bericht, publiceer alleen de volledige tekst of bied een samenvatting met de volledige tekst en audio. Ook een eigen voorstel is mogelijk. Hoe testen we de begrijpelijkheid bij verschillende lezers?"
+      ],
+      "citaat": "“Ik wil korte duidelijke zinnen en een overzicht van de hoofdpunten.”",
+      "citaatNaam": "DyslexiAA, proeflezer",
+      "vraag": "Moet elk belangrijk nieuwsbericht een eenvoudige samenvatting hebben?",
+      "bron": "Fictief verslag, interviews op locatie en onderzoeksnotitie.",
+      "perspectieven": {
+        "wonen": "Welke informatie mag niet wegvallen bij het vereenvoudigen?"
+      },
+      "interview": {
+        "locatie": "Nieuwsredactie",
+        "gesprek": [
+          {
+            "spreker": "journalistaa",
+            "tekst": "Ik sta hier bij Nieuwsredactie. Wat vind jij belangrijk bij dit dilemma?"
+          },
+          {
+            "spreker": "dyslexiaa",
+            "tekst": "Ik wil korte duidelijke zinnen en een overzicht van de hoofdpunten."
+          },
+          {
+            "spreker": "journalistaa",
+            "tekst": "En hoe kijk jij hiernaar?"
+          },
+          {
+            "spreker": "saam",
+            "tekst": "Ik wil ook dat belangrijke details en verschillende talen niet vergeten worden."
+          },
+          {
+            "spreker": "journalistaa",
+            "tekst": "Hoe testen we de begrijpelijkheid bij verschillende lezers? Er is nog geen besluit. Wat vind jij?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "servicedesk-01",
+      "editie": 15,
+      "rubriek": "Economisch",
+      "titel": "Een chatbot bij de servicedesk",
+      "ondertitel": "Een fictieve servicedesk ontvangt honderd vragen per week.",
+      "locaties": [
+        "werk",
+        "media"
+      ],
+      "foto": "assets/robots/AAdrie.png",
+      "fotoAlt": "AAdrie, geïnterviewd robotpersonage",
+      "fotoBijschrift": "AAdrie in de fictieve casus.",
+      "journaal": "Vandaag nieuws uit Werkcentrum, servicedesk. Een fictieve servicedesk ontvangt honderd vragen per week. Veertig vragen lijken op eerdere eenvoudige vragen; complexe vragen vragen vaak maatwerk. De kwaliteit van automatische antwoorden is nog niet getest. JournalistAA spreekt met betrokken inwoners. Moet een chatbot eenvoudige helpdeskvragen afhandelen?",
+      "alinea": [
+        "Een fictieve servicedesk ontvangt honderd vragen per week. Veertig vragen lijken op eerdere eenvoudige vragen; complexe vragen vragen vaak maatwerk. De kwaliteit van automatische antwoorden is nog niet getest.",
+        "AAdrie vertelt: “Ik wil dat simpele vragen snel worden beantwoord, ook buiten kantooruren.” sAArtje reageert: “Ik wil dat klanten makkelijk een medewerker kunnen spreken als het systeem niet helpt.” De redactie onderscheidt hun meningen van de feiten.",
+        "De voorstellen liggen nog open: start een beperkte chatbotproef, houd alle vragen bij medewerkers of combineer chatbot en directe menselijke overname. Ook een eigen voorstel is mogelijk. Hoe meten we de kwaliteit én wachttijd?"
+      ],
+      "citaat": "“Ik wil dat simpele vragen snel worden beantwoord, ook buiten kantooruren.”",
+      "citaatNaam": "AAdrie, servicedeskmedewerker",
+      "vraag": "Moet een chatbot eenvoudige helpdeskvragen afhandelen?",
+      "bron": "Fictief verslag, interviews op locatie en onderzoeksnotitie.",
+      "perspectieven": {
+        "media": "Welke afspraak beschermt klanten en medewerkers?"
+      },
+      "interview": {
+        "locatie": "Werkcentrum, servicedesk",
+        "gesprek": [
+          {
+            "spreker": "journalistaa",
+            "tekst": "Ik sta hier bij Werkcentrum, servicedesk. Wat vind jij belangrijk bij dit dilemma?"
+          },
+          {
+            "spreker": "aadrie",
+            "tekst": "Ik wil dat simpele vragen snel worden beantwoord, ook buiten kantooruren."
+          },
+          {
+            "spreker": "journalistaa",
+            "tekst": "En hoe kijk jij hiernaar?"
+          },
+          {
+            "spreker": "saartje",
+            "tekst": "Ik wil dat klanten makkelijk een medewerker kunnen spreken als het systeem niet helpt."
+          },
+          {
+            "spreker": "journalistaa",
+            "tekst": "Hoe meten we de kwaliteit én wachttijd? Er is nog geen besluit. Wat vind jij?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rust-01",
+      "editie": 16,
+      "rubriek": "Vitaal burgerschap",
+      "titel": "Rust of reuring in de ontmoetingsruimte?",
+      "ondertitel": "De jongerenruimte is open voor lezen, praten en spelen.",
+      "locaties": [
+        "zorg",
+        "wonen"
+      ],
+      "foto": "assets/robots/AutistAA.png",
+      "fotoAlt": "AutistAA, geïnterviewd robotpersonage",
+      "fotoBijschrift": "AutistAA in de fictieve casus.",
+      "journaal": "Vandaag nieuws uit Ontmoetingsruimte. De jongerenruimte is open voor lezen, praten en spelen. Er is één grote zaal en een kleine aparte ruimte beschikbaar. Nog onbekend is welke momenten en ruimtes deelnemers het liefst gebruiken. JournalistAA spreekt met betrokken inwoners. Moet de ontmoetingsruimte vaste stille tijden hebben?",
+      "alinea": [
+        "De jongerenruimte is open voor lezen, praten en spelen. Er is één grote zaal en een kleine aparte ruimte beschikbaar. Nog onbekend is welke momenten en ruimtes deelnemers het liefst gebruiken.",
+        "AutistAA vertelt: “Ik wil een rustige plek kunnen kiezen als de zaal druk is.” AAdhd reageert: “Ik wil graag samen iets actiefs doen en ruimte hebben om te bewegen.” De redactie onderscheidt hun meningen van de feiten.",
+        "De voorstellen liggen nog open: maak vaste rustige tijden, laat bezoekers samen afspraken maken per activiteit of richt een rustige zone en actieve zone in. Ook een eigen voorstel is mogelijk. Hoe vragen we alle bezoekers naar behoeften zonder etiketten?"
+      ],
+      "citaat": "“Ik wil een rustige plek kunnen kiezen als de zaal druk is.”",
+      "citaatNaam": "AutistAA, medeorganisator",
+      "vraag": "Moet de ontmoetingsruimte vaste stille tijden hebben?",
+      "bron": "Fictief verslag, interviews op locatie en onderzoeksnotitie.",
+      "perspectieven": {
+        "wonen": "Hoe help je iemand mee te doen zonder zelf iets over die persoon in te vullen?"
+      },
+      "interview": {
+        "locatie": "Ontmoetingsruimte",
+        "gesprek": [
+          {
+            "spreker": "journalistaa",
+            "tekst": "Ik sta hier bij Ontmoetingsruimte. Wat vind jij belangrijk bij dit dilemma?"
+          },
+          {
+            "spreker": "autistaa",
+            "tekst": "Ik wil een rustige plek kunnen kiezen als de zaal druk is."
+          },
+          {
+            "spreker": "journalistaa",
+            "tekst": "En hoe kijk jij hiernaar?"
+          },
+          {
+            "spreker": "aadhd",
+            "tekst": "Ik wil graag samen iets actiefs doen en ruimte hebben om te bewegen."
+          },
+          {
+            "spreker": "journalistaa",
+            "tekst": "Hoe vragen we alle bezoekers naar behoeften zonder etiketten? Er is nog geen besluit. Wat vind jij?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "loket-01",
+      "editie": 17,
+      "rubriek": "Politiek-juridisch",
+      "titel": "Een gemeente die digitaal bereikbaar is",
+      "ondertitel": "De gemeente onderzoekt een digitaal informatie- en afsprakenloket.",
+      "locaties": [
+        "bestuur",
+        "media"
+      ],
+      "foto": "assets/robots/BraAIlle.png",
+      "fotoAlt": "BraAIlle, geïnterviewd robotpersonage",
+      "fotoBijschrift": "BraAIlle in de fictieve casus.",
+      "journaal": "Vandaag nieuws uit Gemeenteloket. De gemeente onderzoekt een digitaal informatie- en afsprakenloket. Er zijn twaalf huidige fysieke loketuren per week; het digitale loket is nog een proef. Toegankelijkheid en gebruikerservaring zijn nog niet getest. JournalistAA spreekt met betrokken inwoners. Moet digitaal het eerste kanaal voor het gemeenteloket worden?",
+      "alinea": [
+        "De gemeente onderzoekt een digitaal informatie- en afsprakenloket. Er zijn twaalf huidige fysieke loketuren per week; het digitale loket is nog een proef. Toegankelijkheid en gebruikerservaring zijn nog niet getest.",
+        "BraAIlle vertelt: “Ik wil zelfstandig digitale formulieren kunnen gebruiken met passende hulpmiddelen.” OopAA reageert: “Ik wil ook persoonlijk hulp kunnen vragen bij een ingewikkelde afspraak.” De redactie onderscheidt hun meningen van de feiten.",
+        "De voorstellen liggen nog open: verplaats de meeste afspraken naar digitaal, behoud alle fysieke openingsuren of bied toegankelijk digitaal gebruik én hulp op afspraak. Ook een eigen voorstel is mogelijk. Wie kan niet zelfstandig via het proefloket handelen?"
+      ],
+      "citaat": "“Ik wil zelfstandig digitale formulieren kunnen gebruiken met passende hulpmiddelen.”",
+      "citaatNaam": "BraAIlle, tester digitale toegankelijkheid",
+      "vraag": "Moet digitaal het eerste kanaal voor het gemeenteloket worden?",
+      "bron": "Fictief verslag, interviews op locatie en onderzoeksnotitie.",
+      "perspectieven": {
+        "media": "Hoe zorg je dat iedereen een gelijkwaardige kans op hulp heeft?"
+      },
+      "interview": {
+        "locatie": "Gemeenteloket",
+        "gesprek": [
+          {
+            "spreker": "journalistaa",
+            "tekst": "Ik sta hier bij Gemeenteloket. Wat vind jij belangrijk bij dit dilemma?"
+          },
+          {
+            "spreker": "braaille",
+            "tekst": "Ik wil zelfstandig digitale formulieren kunnen gebruiken met passende hulpmiddelen."
+          },
+          {
+            "spreker": "journalistaa",
+            "tekst": "En hoe kijk jij hiernaar?"
+          },
+          {
+            "spreker": "oopaa",
+            "tekst": "Ik wil ook persoonlijk hulp kunnen vragen bij een ingewikkelde afspraak."
+          },
+          {
+            "spreker": "journalistaa",
+            "tekst": "Wie kan niet zelfstandig via het proefloket handelen? Er is nog geen besluit. Wat vind jij?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "groepschat-01",
+      "editie": 18,
+      "rubriek": "Sociaal-maatschappelijk",
+      "titel": "Een grens in de groepschat",
+      "ondertitel": "In een fictieve groepschat is een kwetsende grap over een deelnemer gedeeld.",
+      "locaties": [
+        "media",
+        "wonen"
+      ],
+      "foto": "assets/robots/SlachtoffAA.png",
+      "fotoAlt": "SlachtoffAA, geïnterviewd robotpersonage",
+      "fotoBijschrift": "SlachtoffAA in de fictieve casus.",
+      "journaal": "Vandaag nieuws uit Buurthuis, mediaclub. In een fictieve groepschat is een kwetsende grap over een deelnemer gedeeld. De beheerder heeft het bericht verwijderd en beluistert de betrokkenen apart. De beheerder weet nog niet welke deelnemers zich onveilig voelen. JournalistAA spreekt met betrokken inwoners. Moet de groep een duidelijke consequentie afspreken voor kwetsende berichten?",
+      "alinea": [
+        "In een fictieve groepschat is een kwetsende grap over een deelnemer gedeeld. De beheerder heeft het bericht verwijderd en beluistert de betrokkenen apart. De beheerder weet nog niet welke deelnemers zich onveilig voelen.",
+        "SlachtoffAA vertelt: “Ik wil serieus genomen worden en niet gedwongen worden om het direct uit te praten.” Regenboog reageert: “Ik wil een duidelijke groepsafspraak en ruimte voor herstel als dat veilig en vrijwillig is.” De redactie onderscheidt hun meningen van de feiten.",
+        "De voorstellen liggen nog open: stel duidelijke regels en gevolgen vast, organiseer vrijwillig herstelgesprek met begeleiding of combineer regels, meldmogelijkheid en vrijwillig herstel. Ook een eigen voorstel is mogelijk. Hoe kan iemand veilig melden zonder publieke herhaling van de grap?"
+      ],
+      "citaat": "“Ik wil serieus genomen worden en niet gedwongen worden om het direct uit te praten.”",
+      "citaatNaam": "SlachtoffAA, betrokken deelnemer",
+      "vraag": "Moet de groep een duidelijke consequentie afspreken voor kwetsende berichten?",
+      "bron": "Fictief verslag, interviews op locatie en onderzoeksnotitie.",
+      "perspectieven": {
+        "wonen": "Welke reactie helpt zonder verdere vernedering?"
+      },
+      "interview": {
+        "locatie": "Buurthuis, mediaclub",
+        "gesprek": [
+          {
+            "spreker": "journalistaa",
+            "tekst": "Ik sta hier bij Buurthuis, mediaclub. Wat vind jij belangrijk bij dit dilemma?"
+          },
+          {
+            "spreker": "slachtoffaa",
+            "tekst": "Ik wil serieus genomen worden en niet gedwongen worden om het direct uit te praten."
+          },
+          {
+            "spreker": "journalistaa",
+            "tekst": "En hoe kijk jij hiernaar?"
+          },
+          {
+            "spreker": "regenboog",
+            "tekst": "Ik wil een duidelijke groepsafspraak en ruimte voor herstel als dat veilig en vrijwillig is."
+          },
+          {
+            "spreker": "journalistaa",
+            "tekst": "Hoe kan iemand veilig melden zonder publieke herhaling van de grap? Er is nog geen besluit. Wat vind jij?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "reparatie-01",
+      "editie": 19,
+      "rubriek": "Economisch",
+      "titel": "Repareren of vervangen?",
+      "ondertitel": "Een bedrijf heeft twintig oude monitoren waarvan vijf defect zijn.",
+      "locaties": [
+        "werk",
+        "wonen"
+      ],
+      "foto": "assets/robots/DuurzAAm.png",
+      "fotoAlt": "DuurzAAm, geïnterviewd robotpersonage",
+      "fotoBijschrift": "DuurzAAm in de fictieve casus.",
+      "journaal": "Vandaag nieuws uit Reparatiecentrum. Een bedrijf heeft twintig oude monitoren waarvan vijf defect zijn. De voorlopige reparatie-offerte is € 80 per defecte monitor; vervanging kost € 160 per monitor. Energiegebruik, resterende levensduur en beschikbaarheid van onderdelen zijn onbekend. JournalistAA spreekt met betrokken inwoners. Moet reparatie altijd eerst worden onderzocht?",
+      "alinea": [
+        "Een bedrijf heeft twintig oude monitoren waarvan vijf defect zijn. De voorlopige reparatie-offerte is € 80 per defecte monitor; vervanging kost € 160 per monitor. Energiegebruik, resterende levensduur en beschikbaarheid van onderdelen zijn onbekend.",
+        "DuurzAAm vertelt: “Ik wil bruikbare apparaten langer inzetten en afval beperken.” hAArrie reageert: “Ik wil betrouwbare werkplekken en vooraf weten wat onderhoud kost.” De redactie onderscheidt hun meningen van de feiten.",
+        "De voorstellen liggen nog open: repareer na technische controle, vervang defecte monitoren of test en repareer waar zinvol, vervang de rest. Ook een eigen voorstel is mogelijk. Wat zijn de kosten en effecten over de hele gebruiksduur?"
+      ],
+      "citaat": "“Ik wil bruikbare apparaten langer inzetten en afval beperken.”",
+      "citaatNaam": "DuurzAAm, adviseur hergebruik",
+      "vraag": "Moet reparatie altijd eerst worden onderzocht?",
+      "bron": "Fictief verslag, interviews op locatie en onderzoeksnotitie.",
+      "perspectieven": {
+        "wonen": "Wat betekent de keuze voor bedrijf én omgeving?"
+      },
+      "interview": {
+        "locatie": "Reparatiecentrum",
+        "gesprek": [
+          {
+            "spreker": "journalistaa",
+            "tekst": "Ik sta hier bij Reparatiecentrum. Wat vind jij belangrijk bij dit dilemma?"
+          },
+          {
+            "spreker": "duurzaam",
+            "tekst": "Ik wil bruikbare apparaten langer inzetten en afval beperken."
+          },
+          {
+            "spreker": "journalistaa",
+            "tekst": "En hoe kijk jij hiernaar?"
+          },
+          {
+            "spreker": "haarrie",
+            "tekst": "Ik wil betrouwbare werkplekken en vooraf weten wat onderhoud kost."
+          },
+          {
+            "spreker": "journalistaa",
+            "tekst": "Wat zijn de kosten en effecten over de hele gebruiksduur? Er is nog geen besluit. Wat vind jij?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sportdag-01",
+      "editie": 20,
+      "rubriek": "Vitaal burgerschap",
+      "titel": "Presteren of samen bewegen?",
+      "ondertitel": "Het Gezondheidscentrum organiseert een sportdag met twintig deelnemers.",
+      "locaties": [
+        "zorg",
+        "wonen"
+      ],
+      "foto": "assets/robots/HoogbegAAfd.png",
+      "fotoAlt": "HoogbegAAfd, geïnterviewd robotpersonage",
+      "fotoBijschrift": "HoogbegAAfd in de fictieve casus.",
+      "journaal": "Vandaag nieuws uit Sportdag in de wijk. Het Gezondheidscentrum organiseert een sportdag met twintig deelnemers. De organisatie kan wedstrijden en aangepaste activiteiten aanbieden. De interesses en benodigde voorzieningen zijn nog niet geïnventariseerd. JournalistAA spreekt met betrokken inwoners. Moet de sportdag vooral draaien om competitie?",
+      "alinea": [
+        "Het Gezondheidscentrum organiseert een sportdag met twintig deelnemers. De organisatie kan wedstrijden en aangepaste activiteiten aanbieden. De interesses en benodigde voorzieningen zijn nog niet geïnventariseerd.",
+        "HoogbegAAfd vertelt: “Ik wil mezelf uitdagen met een meetbaar doel.” HendicAAp reageert: “Ik wil activiteiten kunnen kiezen die bij mijn mogelijkheden passen en samen plezier maken.” De redactie onderscheidt hun meningen van de feiten.",
+        "De voorstellen liggen nog open: organiseer een wedstrijd met toegankelijkheidsopties, laat iedereen vrij activiteiten kiezen of combineer vrije activiteiten met vrijwillige wedstrijden. Ook een eigen voorstel is mogelijk. Welke voorzieningen en keuzes maken deelname mogelijk?"
+      ],
+      "citaat": "“Ik wil mezelf uitdagen met een meetbaar doel.”",
+      "citaatNaam": "HoogbegAAfd, sportdeelnemer",
+      "vraag": "Moet de sportdag vooral draaien om competitie?",
+      "bron": "Fictief verslag, interviews op locatie en onderzoeksnotitie.",
+      "perspectieven": {
+        "wonen": "Hoe respecteer je verschillende doelen van deelnemers?"
+      },
+      "interview": {
+        "locatie": "Sportdag in de wijk",
+        "gesprek": [
+          {
+            "spreker": "journalistaa",
+            "tekst": "Ik sta hier bij Sportdag in de wijk. Wat vind jij belangrijk bij dit dilemma?"
+          },
+          {
+            "spreker": "hoogbegaafd",
+            "tekst": "Ik wil mezelf uitdagen met een meetbaar doel."
+          },
+          {
+            "spreker": "journalistaa",
+            "tekst": "En hoe kijk jij hiernaar?"
+          },
+          {
+            "spreker": "hendicaap",
+            "tekst": "Ik wil activiteiten kunnen kiezen die bij mijn mogelijkheden passen en samen plezier maken."
+          },
+          {
+            "spreker": "journalistaa",
+            "tekst": "Welke voorzieningen en keuzes maken deelname mogelijk? Er is nog geen besluit. Wat vind jij?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "besluit-01",
+      "editie": 21,
+      "rubriek": "Politiek-juridisch",
+      "titel": "Snel beslissen of samen beslissen?",
+      "ondertitel": "De fictieve raad moet kiezen hoe een wijkbudget wordt verdeeld.",
+      "locaties": [
+        "bestuur",
+        "media"
+      ],
+      "foto": "assets/robots/AutocrAAt.png",
+      "fotoAlt": "AutocrAAt, geïnterviewd robotpersonage",
+      "fotoBijschrift": "AutocrAAt in de fictieve casus.",
+      "journaal": "Vandaag nieuws uit Raadzaal, debat over bestuursmodellen. De fictieve raad moet kiezen hoe een wijkbudget wordt verdeeld. De begroting reserveert € 10.000; er zijn drie voorstellen. De raad heeft behoeften van bewoners nog niet volledig verzameld. JournalistAA spreekt met betrokken inwoners. Moet snelheid belangrijker zijn dan inspraak?",
+      "alinea": [
+        "De fictieve raad moet kiezen hoe een wijkbudget wordt verdeeld. De begroting reserveert € 10.000; er zijn drie voorstellen. De raad heeft behoeften van bewoners nog niet volledig verzameld.",
+        "AutocrAAt vertelt: “In mijn debatrol pleit ik voor één snelle beslisser met duidelijke controle achteraf.” DictAAtor reageert: “In mijn debatrol laat ik zien wat mis kan gaan als kritiek en macht niet worden gecontroleerd.” De redactie onderscheidt hun meningen van de feiten.",
+        "De voorstellen liggen nog open: organiseer inspraak en openbare afweging, laat een gemandateerde commissie voorstellen voorbereiden of combineer korte raadpleging met een openbaar raadsbesluit. Ook een eigen voorstel is mogelijk. Hoe zorgen we voor controle, rechten en tegenspraak?"
+      ],
+      "citaat": "“In mijn debatrol pleit ik voor één snelle beslisser met duidelijke controle achteraf.”",
+      "citaatNaam": "AutocrAAt, speler in bestuursdebat",
+      "vraag": "Moet snelheid belangrijker zijn dan inspraak?",
+      "bron": "Fictief verslag, interviews op locatie en onderzoeksnotitie.",
+      "perspectieven": {
+        "media": "Waarom is het gevaarlijk als één bestuurder ongecontroleerde macht heeft?"
+      },
+      "interview": {
+        "locatie": "Raadzaal, debat over bestuursmodellen",
+        "gesprek": [
+          {
+            "spreker": "journalistaa",
+            "tekst": "Ik sta hier bij Raadzaal, debat over bestuursmodellen. Wat vind jij belangrijk bij dit dilemma?"
+          },
+          {
+            "spreker": "autocraat",
+            "tekst": "In mijn debatrol pleit ik voor één snelle beslisser met duidelijke controle achteraf."
+          },
+          {
+            "spreker": "journalistaa",
+            "tekst": "En hoe kijk jij hiernaar?"
+          },
+          {
+            "spreker": "dictaator",
+            "tekst": "In mijn debatrol laat ik zien wat mis kan gaan als kritiek en macht niet worden gecontroleerd."
+          },
+          {
+            "spreker": "journalistaa",
+            "tekst": "Hoe kan de raad macht controleren?"
+          },
+          {
+            "spreker": "democraat",
+            "tekst": "Ik wil inspraak, vrije kritiek, controle en een openbaar besluit. Rechten mogen niet afhankelijk zijn van één bestuurder."
+          },
+          {
+            "spreker": "journalistaa",
+            "tekst": "Hoe zorgen we voor controle, rechten en tegenspraak? Er is nog geen besluit. Wat vind jij?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "feest-01",
+      "editie": 22,
+      "rubriek": "Sociaal-maatschappelijk",
+      "titel": "Samen vieren in het buurthuis",
+      "ondertitel": "De buurtvereniging wil vier feestavonden in het jaar organiseren.",
+      "locaties": [
+        "wonen",
+        "media"
+      ],
+      "foto": "assets/robots/ReligiAA.png",
+      "fotoAlt": "ReligiAA, geïnterviewd robotpersonage",
+      "fotoBijschrift": "ReligiAA in de fictieve casus.",
+      "journaal": "Vandaag nieuws uit Buurthuis. De buurtvereniging wil vier feestavonden in het jaar organiseren. Bewoners hebben zes verschillende ideeën aangedragen; het materiaalbudget is beperkt. Niet iedereen heeft al meegedacht over de activiteiten. JournalistAA spreekt met betrokken inwoners. Moet de vereniging vooral gezamenlijke feesten organiseren?",
+      "alinea": [
+        "De buurtvereniging wil vier feestavonden in het jaar organiseren. Bewoners hebben zes verschillende ideeën aangedragen; het materiaalbudget is beperkt. Niet iedereen heeft al meegedacht over de activiteiten.",
+        "ReligiAA vertelt: “Ik wil ruimte voor de tradities die bewoners belangrijk vinden, zonder deelname te verplichten.” PAAblo reageert: “Ik wil dat verschillende bewoners elkaar leren kennen en iedereen welkom is.” De redactie onderscheidt hun meningen van de feiten.",
+        "De voorstellen liggen nog open: kies vier vieringen via bewonersstemming, organiseer vier gezamenlijke thema-avonden of reserveer ruimte voor eigen initiatieven én gezamenlijke avonden. Ook een eigen voorstel is mogelijk. Wie is nog niet vertegenwoordigd in de voorstellen?"
+      ],
+      "citaat": "“Ik wil ruimte voor de tradities die bewoners belangrijk vinden, zonder deelname te verplichten.”",
+      "citaatNaam": "ReligiAA, buurtorganisator",
+      "vraag": "Moet de vereniging vooral gezamenlijke feesten organiseren?",
+      "bron": "Fictief verslag, interviews op locatie en onderzoeksnotitie.",
+      "perspectieven": {
+        "media": "Hoe kan iedereen deelnemen of afzien van deelname zonder druk?"
+      },
+      "interview": {
+        "locatie": "Buurthuis",
+        "gesprek": [
+          {
+            "spreker": "journalistaa",
+            "tekst": "Ik sta hier bij Buurthuis. Wat vind jij belangrijk bij dit dilemma?"
+          },
+          {
+            "spreker": "religiaa",
+            "tekst": "Ik wil ruimte voor de tradities die bewoners belangrijk vinden, zonder deelname te verplichten."
+          },
+          {
+            "spreker": "journalistaa",
+            "tekst": "En hoe kijk jij hiernaar?"
+          },
+          {
+            "spreker": "paablo",
+            "tekst": "Ik wil dat verschillende bewoners elkaar leren kennen en iedereen welkom is."
+          },
+          {
+            "spreker": "journalistaa",
+            "tekst": "Wie is nog niet vertegenwoordigd in de voorstellen? Er is nog geen besluit. Wat vind jij?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stage-01",
+      "editie": 23,
+      "rubriek": "Economisch",
+      "titel": "Een eerlijke stagevergoeding",
+      "ondertitel": "Een bedrijf wil vier stageplaatsen aanbieden.",
+      "locaties": [
+        "werk",
+        "bestuur"
+      ],
+      "foto": "assets/robots/WerkloozAA.png",
+      "fotoAlt": "WerkloozAA, geïnterviewd robotpersonage",
+      "fotoBijschrift": "WerkloozAA in de fictieve casus.",
+      "journaal": "Vandaag nieuws uit Werkcentrum. Een bedrijf wil vier stageplaatsen aanbieden. In de fictieve begroting is € 400 per maand beschikbaar voor alle stageplaatsen samen. Reiskosten en begeleidingskosten verschillen; ze zijn nog niet uitgezocht. JournalistAA spreekt met betrokken inwoners. Moet elke stagiair dezelfde vergoeding krijgen?",
+      "alinea": [
+        "Een bedrijf wil vier stageplaatsen aanbieden. In de fictieve begroting is € 400 per maand beschikbaar voor alle stageplaatsen samen. Reiskosten en begeleidingskosten verschillen; ze zijn nog niet uitgezocht.",
+        "WerkloozAA vertelt: “Ik wil dat stage lopen haalbaar is, ook voor studenten met weinig geld.” OndernemAAr reageert: “Ik wil goede begeleiding kunnen bieden en de uitgaven kunnen plannen.” De redactie onderscheidt hun meningen van de feiten.",
+        "De voorstellen liggen nog open: verdeel het bedrag gelijk over vier stagiairs, vergoed aantoonbare noodzakelijke reiskosten binnen het budget of reserveer basisvergoeding en extra hulp uit het budget. Ook een eigen voorstel is mogelijk. Welke kosten en regels moeten vooraf worden gecontroleerd?"
+      ],
+      "citaat": "“Ik wil dat stage lopen haalbaar is, ook voor studenten met weinig geld.”",
+      "citaatNaam": "WerkloozAA, werkzoekende",
+      "vraag": "Moet elke stagiair dezelfde vergoeding krijgen?",
+      "bron": "Fictief verslag, interviews op locatie en onderzoeksnotitie.",
+      "perspectieven": {
+        "bestuur": "Welke afspraak maak je vóór het begin van de stage?"
+      },
+      "interview": {
+        "locatie": "Werkcentrum",
+        "gesprek": [
+          {
+            "spreker": "journalistaa",
+            "tekst": "Ik sta hier bij Werkcentrum. Wat vind jij belangrijk bij dit dilemma?"
+          },
+          {
+            "spreker": "werkloozaa",
+            "tekst": "Ik wil dat stage lopen haalbaar is, ook voor studenten met weinig geld."
+          },
+          {
+            "spreker": "journalistaa",
+            "tekst": "En hoe kijk jij hiernaar?"
+          },
+          {
+            "spreker": "ondernemaar",
+            "tekst": "Ik wil goede begeleiding kunnen bieden en de uitgaven kunnen plannen."
+          },
+          {
+            "spreker": "journalistaa",
+            "tekst": "Welke kosten en regels moeten vooraf worden gecontroleerd? Er is nog geen besluit. Wat vind jij?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "kantine-01",
+      "editie": 24,
+      "rubriek": "Vitaal burgerschap",
+      "titel": "Een kantine voor verschillende wensen",
+      "ondertitel": "De kantine wil een nieuw aanbod samenstellen voor bezoekers.",
+      "locaties": [
+        "zorg",
+        "werk"
+      ],
+      "foto": "assets/robots/HumAAn.png",
+      "fotoAlt": "HumAAn, geïnterviewd robotpersonage",
+      "fotoBijschrift": "HumAAn in de fictieve casus.",
+      "journaal": "Vandaag nieuws uit Gezondheidscentrum, kantine. De kantine wil een nieuw aanbod samenstellen voor bezoekers. Er passen zes lunchopties in het assortiment en er is een beperkt budget. Wensen, allergeneninformatie en toegankelijkheid moeten nog worden geïnventariseerd. JournalistAA spreekt met betrokken inwoners. Moet de kantine vooral kiezen voor betaalbare basisopties?",
+      "alinea": [
+        "De kantine wil een nieuw aanbod samenstellen voor bezoekers. Er passen zes lunchopties in het assortiment en er is een beperkt budget. Wensen, allergeneninformatie en toegankelijkheid moeten nog worden geïnventariseerd.",
+        "HumAAn vertelt: “Ik wil betaalbare en duidelijke keuzes voor verschillende bezoekers.” sAArah reageert: “Ik wil zelf kunnen kiezen en weten welke ingrediënten in een product zitten.” De redactie onderscheidt hun meningen van de feiten.",
+        "De voorstellen liggen nog open: kies enkele betaalbare gevarieerde opties, laat bezoekers wekelijks kiezen uit wisselende opties of maak een basisaanbod met wisselende aanvullende opties. Ook een eigen voorstel is mogelijk. Hoe brengen we wensen en ingrediënten duidelijk in beeld?"
+      ],
+      "citaat": "“Ik wil betaalbare en duidelijke keuzes voor verschillende bezoekers.”",
+      "citaatNaam": "HumAAn, buurtvrijwilliger",
+      "vraag": "Moet de kantine vooral kiezen voor betaalbare basisopties?",
+      "bron": "Fictief verslag, interviews op locatie en onderzoeksnotitie.",
+      "perspectieven": {
+        "werk": "Hoe bespreek je aanbod zonder oordeel over iemands lichaam of eetkeuze?"
+      },
+      "interview": {
+        "locatie": "Gezondheidscentrum, kantine",
+        "gesprek": [
+          {
+            "spreker": "journalistaa",
+            "tekst": "Ik sta hier bij Gezondheidscentrum, kantine. Wat vind jij belangrijk bij dit dilemma?"
+          },
+          {
+            "spreker": "humaan",
+            "tekst": "Ik wil betaalbare en duidelijke keuzes voor verschillende bezoekers."
+          },
+          {
+            "spreker": "journalistaa",
+            "tekst": "En hoe kijk jij hiernaar?"
+          },
+          {
+            "spreker": "saarah",
+            "tekst": "Ik wil zelf kunnen kiezen en weten welke ingrediënten in een product zitten."
+          },
+          {
+            "spreker": "journalistaa",
+            "tekst": "Hoe brengen we wensen en ingrediënten duidelijk in beeld? Er is nog geen besluit. Wat vind jij?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "herstel-01",
+      "editie": 25,
+      "rubriek": "Politiek-juridisch",
+      "titel": "Een tweede kans na schade",
+      "ondertitel": "In de fictieve zaak is tijdens een woordenwisseling een buurthuisraam beschadigd.",
+      "locaties": [
+        "veiligheid",
+        "bestuur"
+      ],
+      "foto": "assets/robots/MagistrAAt.png",
+      "fotoAlt": "MagistrAAt, geïnterviewd robotpersonage",
+      "fotoBijschrift": "MagistrAAt in de fictieve casus.",
+      "journaal": "Vandaag nieuws uit Gemeenschapsruimte bij het politiebureau. In de fictieve zaak is tijdens een woordenwisseling een buurthuisraam beschadigd. De schade is vastgesteld; betrokkenen bespreken vrijwillig hoe herstel mogelijk is. De wensen van de benadeelde en de haalbaarheid van afspraken moeten nog worden vastgesteld. JournalistAA spreekt met betrokken inwoners. Moet vrijwillig herstel een plek krijgen in deze fictieve zaak?",
+      "alinea": [
+        "In de fictieve zaak is tijdens een woordenwisseling een buurthuisraam beschadigd. De schade is vastgesteld; betrokkenen bespreken vrijwillig hoe herstel mogelijk is. De wensen van de benadeelde en de haalbaarheid van afspraken moeten nog worden vastgesteld.",
+        "MagistrAAt vertelt: “Ik wil een zorgvuldig en controleerbaar proces dat alle rechten respecteert.” ReclasserAAr reageert: “Ik wil herhaling voorkomen en helpen afspraken na te komen, zonder druk op de benadeelde.” De redactie onderscheidt hun meningen van de feiten.",
+        "De voorstellen liggen nog open: onderzoek vergoeding en duidelijke afspraken, bied vrijwillig begeleid herstelgesprek aan of combineer passende herstelafspraken met begeleiding. Ook een eigen voorstel is mogelijk. Wat wil de benadeelde en wat is haalbaar?"
+      ],
+      "citaat": "“Ik wil een zorgvuldig en controleerbaar proces dat alle rechten respecteert.”",
+      "citaatNaam": "MagistrAAt, gespreksbegeleider",
+      "vraag": "Moet vrijwillig herstel een plek krijgen in deze fictieve zaak?",
+      "bron": "Fictief verslag, interviews op locatie en onderzoeksnotitie.",
+      "perspectieven": {
+        "bestuur": "Welke rechten en grenzen moeten bij elk proces bewaakt worden?"
+      },
+      "interview": {
+        "locatie": "Gemeenschapsruimte bij het politiebureau",
+        "gesprek": [
+          {
+            "spreker": "journalistaa",
+            "tekst": "Ik sta hier bij Gemeenschapsruimte bij het politiebureau. Wat vind jij belangrijk bij dit dilemma?"
+          },
+          {
+            "spreker": "magistraat",
+            "tekst": "Ik wil een zorgvuldig en controleerbaar proces dat alle rechten respecteert."
+          },
+          {
+            "spreker": "journalistaa",
+            "tekst": "En hoe kijk jij hiernaar?"
+          },
+          {
+            "spreker": "reclasseraar",
+            "tekst": "Ik wil herhaling voorkomen en helpen afspraken na te komen, zonder druk op de benadeelde."
+          },
+          {
+            "spreker": "journalistaa",
+            "tekst": "Wat betekent zorgvuldigheid voor de andere betrokkenen?"
+          },
+          {
+            "spreker": "advocaat",
+            "tekst": "Iedereen moet duidelijke informatie over afspraken, rechten en grenzen krijgen."
+          },
+          {
+            "spreker": "criminaal",
+            "tekst": "Ik speel de fictieve rol van de inwoner die schade veroorzaakte. Ik wil verantwoordelijkheid nemen en een haalbare afspraak maken."
+          },
+          {
+            "spreker": "slachtoffaa",
+            "tekst": "Ik wil zelf bepalen of ik aan een gesprek deelneem. Herstel mag geen druk betekenen."
+          },
+          {
+            "spreker": "journalistaa",
+            "tekst": "Wat wil de benadeelde en wat is haalbaar? Er is nog geen besluit. Wat vind jij?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gebarentaal-01",
+      "editie": 26,
+      "rubriek": "Sociaal-maatschappelijk",
+      "titel": "Iedereen kan de activiteit volgen",
+      "ondertitel": "De vereniging organiseert een workshop voor dertig deelnemers.",
+      "locaties": [
+        "wonen",
+        "zorg"
+      ],
+      "foto": "assets/robots/GebAAr.png",
+      "fotoAlt": "GebAAr, geïnterviewd robotpersonage",
+      "fotoBijschrift": "GebAAr in de fictieve casus.",
+      "journaal": "Vandaag nieuws uit Buurthuis, activiteitenzaal. De vereniging organiseert een workshop voor dertig deelnemers. De organisatie heeft een scherm en kan vooraf materialen delen. Er is nog niet gevraagd welke communicatiemiddelen deelnemers nodig hebben. JournalistAA spreekt met betrokken inwoners. Moet elke workshop meerdere communicatievormen aanbieden?",
+      "alinea": [
+        "De vereniging organiseert een workshop voor dertig deelnemers. De organisatie heeft een scherm en kan vooraf materialen delen. Er is nog niet gevraagd welke communicatiemiddelen deelnemers nodig hebben.",
+        "GebAAr vertelt: “Ik wil informatie kunnen volgen op een manier die voor mij werkt.” non-binAAr reageert: “Ik wil dat deelnemers hun behoeften vooraf kunnen aangeven zonder zich te hoeven verantwoorden.” De redactie onderscheidt hun meningen van de feiten.",
+        "De voorstellen liggen nog open: gebruik visuele instructies en geschreven informatie, vraag deelnemers vooraf welke ondersteuning ze wensen of combineer toegankelijke standaardinformatie met ondersteuning op verzoek. Ook een eigen voorstel is mogelijk. Hoe vraag je naar behoeften zonder persoonlijke informatie openbaar te maken?"
+      ],
+      "citaat": "“Ik wil informatie kunnen volgen op een manier die voor mij werkt.”",
+      "citaatNaam": "GebAAr, adviseur communicatie",
+      "vraag": "Moet elke workshop meerdere communicatievormen aanbieden?",
+      "bron": "Fictief verslag, interviews op locatie en onderzoeksnotitie.",
+      "perspectieven": {
+        "zorg": "Hoe controleer je of iedereen mee kan doen?"
+      },
+      "interview": {
+        "locatie": "Buurthuis, activiteitenzaal",
+        "gesprek": [
+          {
+            "spreker": "journalistaa",
+            "tekst": "Ik sta hier bij Buurthuis, activiteitenzaal. Wat vind jij belangrijk bij dit dilemma?"
+          },
+          {
+            "spreker": "gebaar",
+            "tekst": "Ik wil informatie kunnen volgen op een manier die voor mij werkt."
+          },
+          {
+            "spreker": "journalistaa",
+            "tekst": "En hoe kijk jij hiernaar?"
+          },
+          {
+            "spreker": "non-binaar",
+            "tekst": "Ik wil dat deelnemers hun behoeften vooraf kunnen aangeven zonder zich te hoeven verantwoorden."
+          },
+          {
+            "spreker": "journalistaa",
+            "tekst": "Hoe vraag je naar behoeften zonder persoonlijke informatie openbaar te maken? Er is nog geen besluit. Wat vind jij?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "vacature-01",
+      "editie": 27,
+      "rubriek": "Economisch",
+      "titel": "Een eerlijke kans op werk",
+      "ondertitel": "Een ICT-bedrijf heeft één vacature met twaalf kandidaten.",
+      "locaties": [
+        "werk",
+        "bestuur"
+      ],
+      "foto": "assets/robots/MigrAAnt.png",
+      "fotoAlt": "MigrAAnt, geïnterviewd robotpersonage",
+      "fotoBijschrift": "MigrAAnt in de fictieve casus.",
+      "journaal": "Vandaag nieuws uit Werkcentrum, vacaturebalie. Een ICT-bedrijf heeft één vacature met twaalf kandidaten. De vacature noemt drie relevante vaardigheden; de selectieprocedure is nog niet vastgesteld. Nog onbekend is of de selectie kandidaten gelijkwaardig beoordeelt. JournalistAA spreekt met betrokken inwoners. Moet een praktische opdracht zwaarder tellen dan een gesprek?",
+      "alinea": [
+        "Een ICT-bedrijf heeft één vacature met twaalf kandidaten. De vacature noemt drie relevante vaardigheden; de selectieprocedure is nog niet vastgesteld. Nog onbekend is of de selectie kandidaten gelijkwaardig beoordeelt.",
+        "MigrAAnt vertelt: “Ik wil dat kandidaten beoordeeld worden op vaardigheden die bij het werk passen.” WerkloozAA reageert: “Ik wil een duidelijke procedure met dezelfde kansen voor iedereen.” De redactie onderscheidt hun meningen van de feiten.",
+        "De voorstellen liggen nog open: gebruik een uniforme praktische opdracht, gebruik gestructureerde gesprekken met dezelfde vragen of combineer een opdracht met een kort gestructureerd gesprek. Ook een eigen voorstel is mogelijk. Hoe voorkomen we dat irrelevante kenmerken invloed hebben?"
+      ],
+      "citaat": "“Ik wil dat kandidaten beoordeeld worden op vaardigheden die bij het werk passen.”",
+      "citaatNaam": "MigrAAnt, werkzoekende",
+      "vraag": "Moet een praktische opdracht zwaarder tellen dan een gesprek?",
+      "bron": "Fictief verslag, interviews op locatie en onderzoeksnotitie.",
+      "perspectieven": {
+        "bestuur": "Welke criteria zijn echt nodig voor deze functie?"
+      },
+      "interview": {
+        "locatie": "Werkcentrum, vacaturebalie",
+        "gesprek": [
+          {
+            "spreker": "journalistaa",
+            "tekst": "Ik sta hier bij Werkcentrum, vacaturebalie. Wat vind jij belangrijk bij dit dilemma?"
+          },
+          {
+            "spreker": "migraant",
+            "tekst": "Ik wil dat kandidaten beoordeeld worden op vaardigheden die bij het werk passen."
+          },
+          {
+            "spreker": "journalistaa",
+            "tekst": "En hoe kijk jij hiernaar?"
+          },
+          {
+            "spreker": "werkloozaa",
+            "tekst": "Ik wil een duidelijke procedure met dezelfde kansen voor iedereen."
+          },
+          {
+            "spreker": "journalistaa",
+            "tekst": "Hoe voorkomen we dat irrelevante kenmerken invloed hebben? Er is nog geen besluit. Wat vind jij?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rookruimte-01",
+      "editie": 28,
+      "rubriek": "Vitaal burgerschap",
+      "titel": "Een prettige ingang voor iedereen",
+      "ondertitel": "Bezoekers ervaren soms rook bij de ingang van het centrum.",
+      "locaties": [
+        "zorg",
+        "wonen"
+      ],
+      "foto": "assets/robots/hAArrie.png",
+      "fotoAlt": "hAArrie, geïnterviewd robotpersonage",
+      "fotoBijschrift": "hAArrie in de fictieve casus.",
+      "journaal": "Vandaag nieuws uit Ingang van het gezondheidscentrum. Bezoekers ervaren soms rook bij de ingang van het centrum. De organisatie onderzoekt de toegangsroute en mogelijke afspraken. De organisatie heeft bezoekers nog niet geraadpleegd en moet geldende regels controleren. JournalistAA spreekt met betrokken inwoners. Moet de entree volledig rookvrij zijn?",
+      "alinea": [
+        "Bezoekers ervaren soms rook bij de ingang van het centrum. De organisatie onderzoekt de toegangsroute en mogelijke afspraken. De organisatie heeft bezoekers nog niet geraadpleegd en moet geldende regels controleren.",
+        "hAArrie vertelt: “Ik wil een duidelijke afspraak en een plek waar anderen geen overlast ervaren.” OopAA reageert: “Ik wil dat ik zonder rook bij mijn afspraak kan komen.” De redactie onderscheidt hun meningen van de feiten.",
+        "De voorstellen liggen nog open: maak de gehele entree rookvrij met duidelijke informatie, onderzoek een afgelegen toegestane plek buiten de looproute of combineer rookvrije toegang met overleg en vrijwillige ondersteuning. Ook een eigen voorstel is mogelijk. Welke afspraken zijn uitvoerbaar en passen bij de geldende regels?"
+      ],
+      "citaat": "“Ik wil een duidelijke afspraak en een plek waar anderen geen overlast ervaren.”",
+      "citaatNaam": "hAArrie, werkplaatsbeheerder",
+      "vraag": "Moet de entree volledig rookvrij zijn?",
+      "bron": "Fictief verslag, interviews op locatie en onderzoeksnotitie.",
+      "perspectieven": {
+        "wonen": "Hoe spreek je iemand respectvol aan op gedeelde ruimte?"
+      },
+      "interview": {
+        "locatie": "Ingang van het gezondheidscentrum",
+        "gesprek": [
+          {
+            "spreker": "journalistaa",
+            "tekst": "Ik sta hier bij Ingang van het gezondheidscentrum. Wat vind jij belangrijk bij dit dilemma?"
+          },
+          {
+            "spreker": "haarrie",
+            "tekst": "Ik wil een duidelijke afspraak en een plek waar anderen geen overlast ervaren."
+          },
+          {
+            "spreker": "journalistaa",
+            "tekst": "En hoe kijk jij hiernaar?"
+          },
+          {
+            "spreker": "oopaa",
+            "tekst": "Ik wil dat ik zonder rook bij mijn afspraak kan komen."
+          },
+          {
+            "spreker": "journalistaa",
+            "tekst": "Welke afspraken zijn uitvoerbaar en passen bij de geldende regels? Er is nog geen besluit. Wat vind jij?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "broncheck-01",
+      "editie": 29,
+      "rubriek": "Politiek-juridisch",
+      "titel": "Wie bepaalt wat waar is?",
+      "ondertitel": "Een fictieve campagne beweert dat een nieuw stadsplan iedereen geld oplevert.",
+      "locaties": [
+        "media",
+        "bestuur"
+      ],
+      "foto": "assets/robots/PropagAAnda.png",
+      "fotoAlt": "PropagAAnda, geïnterviewd robotpersonage",
+      "fotoBijschrift": "PropagAAnda in de fictieve casus.",
+      "journaal": "Vandaag nieuws uit Nieuwsredactie. Een fictieve campagne beweert dat een nieuw stadsplan iedereen geld oplevert. De campagne geeft geen berekening; de gemeente heeft alleen een voorlopig voorstel gepubliceerd. De effecten zijn nog niet berekend en bronnen zijn niet onafhankelijk gecontroleerd. JournalistAA spreekt met betrokken inwoners. Moet de redactie een onbewezen campagneclaim publiceren?",
+      "alinea": [
+        "Een fictieve campagne beweert dat een nieuw stadsplan iedereen geld oplevert. De campagne geeft geen berekening; de gemeente heeft alleen een voorlopig voorstel gepubliceerd. De effecten zijn nog niet berekend en bronnen zijn niet onafhankelijk gecontroleerd.",
+        "PropagAAnda vertelt: “In mijn debatrol probeer ik aandacht te krijgen met een overtuigende boodschap, ook als details ontbreken.” sAAm reageert: “Ik wil dat inwoners het verschil kunnen zien tussen reclame, meningen en controleerbare feiten.” De redactie onderscheidt hun meningen van de feiten.",
+        "De voorstellen liggen nog open: publiceer alleen gecontroleerde feiten en benoem onzekerheid, publiceer de campagne met duidelijke context en bronvermelding of vraag onafhankelijke uitleg en publiceer daarna een vergelijking. Ook een eigen voorstel is mogelijk. Welke bewijzen zijn nodig voor een uitspraak over geld?"
+      ],
+      "citaat": "“In mijn debatrol probeer ik aandacht te krijgen met een overtuigende boodschap, ook als details ontbreken.”",
+      "citaatNaam": "PropagAAnda, fictieve campagnemaker",
+      "vraag": "Moet de redactie een onbewezen campagneclaim publiceren?",
+      "bron": "Fictief verslag, interviews op locatie en onderzoeksnotitie.",
+      "perspectieven": {
+        "bestuur": "Hoe herken en controleer je overtuigende boodschappen?"
+      },
+      "interview": {
+        "locatie": "Nieuwsredactie",
+        "gesprek": [
+          {
+            "spreker": "journalistaa",
+            "tekst": "Ik sta hier bij Nieuwsredactie. Waarop is de campagneclaim gebaseerd?"
+          },
+          {
+            "spreker": "propagaanda",
+            "tekst": "In mijn debatrol probeer ik aandacht te krijgen met een overtuigende boodschap, ook als details ontbreken."
+          },
+          {
+            "spreker": "journalistaa",
+            "tekst": "Hoe lees jij dit bericht?"
+          },
+          {
+            "spreker": "saam",
+            "tekst": "Ik wil dat inwoners het verschil kunnen zien tussen reclame, meningen en controleerbare feiten."
+          },
+          {
+            "spreker": "journalistaa",
+            "tekst": "Welke bewijzen zijn nodig voor een uitspraak over geld? Er is nog geen besluit. Wat vind jij?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "welkom-01",
+      "editie": 30,
+      "rubriek": "Sociaal-maatschappelijk",
+      "titel": "Een buurt waar je jezelf kunt zijn",
+      "ondertitel": "Nieuwe en bestaande bewoners organiseren een gezamenlijke kennismakingsavond.",
+      "locaties": [
+        "wonen",
+        "media"
+      ],
+      "foto": "assets/robots/non-binAAr.png",
+      "fotoAlt": "non-binAAr, geïnterviewd robotpersonage",
+      "fotoBijschrift": "non-binAAr in de fictieve casus.",
+      "journaal": "Vandaag nieuws uit Buurthuis. Nieuwe en bestaande bewoners organiseren een gezamenlijke kennismakingsavond. Er zijn drie activiteitenruimtes en deelname is vrijwillig. Nog onbekend is welke drempels bewoners ervaren. JournalistAA spreekt met betrokken inwoners. Moet een kennismakingsronde verplicht zijn voor bezoekers?",
+      "alinea": [
+        "Nieuwe en bestaande bewoners organiseren een gezamenlijke kennismakingsavond. Er zijn drie activiteitenruimtes en deelname is vrijwillig. Nog onbekend is welke drempels bewoners ervaren.",
+        "non-binAAr vertelt: “Ik wil dat mensen zelf kunnen aangeven hoe ze aangesproken willen worden.” HumAAn reageert: “Ik wil dat bewoners elkaar op een open en respectvolle manier ontmoeten.” De redactie onderscheidt hun meningen van de feiten.",
+        "De voorstellen liggen nog open: maak een begeleide kennismakingsronde, laat iedereen vrij aansluiten bij activiteiten of combineer vrijwillige kennismaking met vrije activiteiten. Ook een eigen voorstel is mogelijk. Hoe maken we aansluiten makkelijk zonder persoonlijke uitleg te eisen?"
+      ],
+      "citaat": "“Ik wil dat mensen zelf kunnen aangeven hoe ze aangesproken willen worden.”",
+      "citaatNaam": "non-binAAr, activiteitenorganisator",
+      "vraag": "Moet een kennismakingsronde verplicht zijn voor bezoekers?",
+      "bron": "Fictief verslag, interviews op locatie en onderzoeksnotitie.",
+      "perspectieven": {
+        "media": "Wat doe je als iemand anders aangesproken wil worden?"
+      },
+      "interview": {
+        "locatie": "Buurthuis",
+        "gesprek": [
+          {
+            "spreker": "journalistaa",
+            "tekst": "Ik sta hier bij Buurthuis. Wat vind jij belangrijk bij dit dilemma?"
+          },
+          {
+            "spreker": "non-binaar",
+            "tekst": "Ik wil dat mensen zelf kunnen aangeven hoe ze aangesproken willen worden."
+          },
+          {
+            "spreker": "journalistaa",
+            "tekst": "En hoe kijk jij hiernaar?"
+          },
+          {
+            "spreker": "humaan",
+            "tekst": "Ik wil dat bewoners elkaar op een open en respectvolle manier ontmoeten."
+          },
+          {
+            "spreker": "journalistaa",
+            "tekst": "Hoe maken we aansluiten makkelijk zonder persoonlijke uitleg te eisen? Er is nog geen besluit. Wat vind jij?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "inkoop-01",
+      "editie": 31,
+      "rubriek": "Economisch",
+      "titel": "Lokaal inkopen of de laagste prijs?",
+      "ondertitel": "Een kleine organisatie wil vijftig werkshirts bestellen.",
+      "locaties": [
+        "werk",
+        "bestuur"
+      ],
+      "foto": "assets/robots/PAAblo.png",
+      "fotoAlt": "PAAblo, geïnterviewd robotpersonage",
+      "fotoBijschrift": "PAAblo in de fictieve casus.",
+      "journaal": "Vandaag nieuws uit Winkelwijk, inkoopbalie. Een kleine organisatie wil vijftig werkshirts bestellen. Een lokale offerte kost € 20 per shirt; een andere offerte € 14. Levensduur, arbeidsomstandigheden, transport en kwaliteit zijn nog onbekend. JournalistAA spreekt met betrokken inwoners. Moet de organisatie meer betalen voor lokaal inkopen?",
+      "alinea": [
+        "Een kleine organisatie wil vijftig werkshirts bestellen. Een lokale offerte kost € 20 per shirt; een andere offerte € 14. Levensduur, arbeidsomstandigheden, transport en kwaliteit zijn nog onbekend.",
+        "PAAblo vertelt: “Ik wil dat we ook kwaliteit en gevolgen voor de omgeving meenemen.” OndernemAAr reageert: “Ik wil dat de organisatie binnen budget blijft en voldoende shirts kan kopen.” De redactie onderscheidt hun meningen van de feiten.",
+        "De voorstellen liggen nog open: kies de goedkoopste offerte na kwaliteitscontrole, kies lokaal na controle van voorwaarden of vergelijk beide op totale kosten, kwaliteit en voorwaarden. Ook een eigen voorstel is mogelijk. Welke gegevens maken de offertes echt vergelijkbaar?"
+      ],
+      "citaat": "“Ik wil dat we ook kwaliteit en gevolgen voor de omgeving meenemen.”",
+      "citaatNaam": "PAAblo, cultuurorganisator",
+      "vraag": "Moet de organisatie meer betalen voor lokaal inkopen?",
+      "bron": "Fictief verslag, interviews op locatie en onderzoeksnotitie.",
+      "perspectieven": {
+        "bestuur": "Hoe leg je de keuze uit aan mensen die een ander belang hebben?"
+      },
+      "interview": {
+        "locatie": "Winkelwijk, inkoopbalie",
+        "gesprek": [
+          {
+            "spreker": "journalistaa",
+            "tekst": "Ik sta hier bij Winkelwijk, inkoopbalie. Wat vind jij belangrijk bij dit dilemma?"
+          },
+          {
+            "spreker": "paablo",
+            "tekst": "Ik wil dat we ook kwaliteit en gevolgen voor de omgeving meenemen."
+          },
+          {
+            "spreker": "journalistaa",
+            "tekst": "En hoe kijk jij hiernaar?"
+          },
+          {
+            "spreker": "ondernemaar",
+            "tekst": "Ik wil dat de organisatie binnen budget blijft en voldoende shirts kan kopen."
+          },
+          {
+            "spreker": "journalistaa",
+            "tekst": "Welke gegevens maken de offertes echt vergelijkbaar? Er is nog geen besluit. Wat vind jij?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "festival-01",
+      "editie": 32,
+      "rubriek": "Vitaal burgerschap",
+      "titel": "Een festival met ruimte om op adem te komen",
+      "ondertitel": "De stad organiseert een festival met muziek, workshops en ontmoetingen.",
+      "locaties": [
+        "zorg",
+        "wonen"
+      ],
+      "foto": "assets/robots/GebAAr.png",
+      "fotoAlt": "GebAAr, geïnterviewd robotpersonage",
+      "fotoBijschrift": "GebAAr in de fictieve casus.",
+      "journaal": "Vandaag nieuws uit Stadsfestival. De stad organiseert een festival met muziek, workshops en ontmoetingen. Er is één kleine ruimte beschikbaar als rustige plek; vrijwilligers kunnen informatie geven. De behoeften en routes van bezoekers zijn nog niet getest. JournalistAA spreekt met betrokken inwoners. Moet het festival een vaste rustige ruimte aanbieden?",
+      "alinea": [
+        "De stad organiseert een festival met muziek, workshops en ontmoetingen. Er is één kleine ruimte beschikbaar als rustige plek; vrijwilligers kunnen informatie geven. De behoeften en routes van bezoekers zijn nog niet getest.",
+        "GebAAr vertelt: “Ik wil duidelijke informatie en een plek waar ik even rustig kan zijn.” sAArah reageert: “Ik wil dat bezoekers vrij kunnen genieten en activiteiten makkelijk kunnen vinden.” De redactie onderscheidt hun meningen van de feiten.",
+        "De voorstellen liggen nog open: reserveer de ruimte als rustige plek, bied rustige momenten in bestaande ruimtes of maak een rustige plek en toegankelijke informatiepunten. Ook een eigen voorstel is mogelijk. Hoe inventariseren we behoeften en controleren we routes?"
+      ],
+      "citaat": "“Ik wil duidelijke informatie en een plek waar ik even rustig kan zijn.”",
+      "citaatNaam": "GebAAr, adviseur communicatie",
+      "vraag": "Moet het festival een vaste rustige ruimte aanbieden?",
+      "bron": "Fictief verslag, interviews op locatie en onderzoeksnotitie.",
+      "perspectieven": {
+        "wonen": "Welke afspraken maken het festival prettig voor verschillende bezoekers?"
+      },
+      "interview": {
+        "locatie": "Stadsfestival",
+        "gesprek": [
+          {
+            "spreker": "journalistaa",
+            "tekst": "Ik sta hier bij Stadsfestival. Wat vind jij belangrijk bij dit dilemma?"
+          },
+          {
+            "spreker": "gebaar",
+            "tekst": "Ik wil duidelijke informatie en een plek waar ik even rustig kan zijn."
+          },
+          {
+            "spreker": "journalistaa",
+            "tekst": "En hoe kijk jij hiernaar?"
+          },
+          {
+            "spreker": "saarah",
+            "tekst": "Ik wil dat bezoekers vrij kunnen genieten en activiteiten makkelijk kunnen vinden."
+          },
+          {
+            "spreker": "journalistaa",
+            "tekst": "Hoe inventariseren we behoeften en controleren we routes? Er is nog geen besluit. Wat vind jij?"
+          }
+        ]
       }
     }
   ],
@@ -188,6 +1714,214 @@
       "intro": "Werk, welzijn en veiligheid",
       "fictief": "Onderwijssimulatie · alle berichten en cijfers zijn fictief.",
       "strip": "WERK · WELZIJN · VEILIGHEID"
+    },
+    {
+      "nummer": 7,
+      "datum": "27 december 2026",
+      "naam": "De TerAAkrant",
+      "intro": "Nieuws uit TerAAstad",
+      "fictief": "Onderwijssimulatie · alle berichten en cijfers zijn fictief.",
+      "strip": "BURGERSCHAP · TERAASTAD · NIEUWS"
+    },
+    {
+      "nummer": 8,
+      "datum": "27 december 2026",
+      "naam": "De TerAAkrant",
+      "intro": "Nieuws uit TerAAstad",
+      "fictief": "Onderwijssimulatie · alle berichten en cijfers zijn fictief.",
+      "strip": "BURGERSCHAP · TERAASTAD · NIEUWS"
+    },
+    {
+      "nummer": 9,
+      "datum": "27 december 2026",
+      "naam": "De TerAAkrant",
+      "intro": "Nieuws uit TerAAstad",
+      "fictief": "Onderwijssimulatie · alle berichten en cijfers zijn fictief.",
+      "strip": "BURGERSCHAP · TERAASTAD · NIEUWS"
+    },
+    {
+      "nummer": 10,
+      "datum": "27 december 2026",
+      "naam": "De TerAAkrant",
+      "intro": "Nieuws uit TerAAstad",
+      "fictief": "Onderwijssimulatie · alle berichten en cijfers zijn fictief.",
+      "strip": "BURGERSCHAP · TERAASTAD · NIEUWS"
+    },
+    {
+      "nummer": 11,
+      "datum": "27 december 2026",
+      "naam": "De TerAAkrant",
+      "intro": "Nieuws uit TerAAstad",
+      "fictief": "Onderwijssimulatie · alle berichten en cijfers zijn fictief.",
+      "strip": "BURGERSCHAP · TERAASTAD · NIEUWS"
+    },
+    {
+      "nummer": 12,
+      "datum": "27 december 2026",
+      "naam": "De TerAAkrant",
+      "intro": "Nieuws uit TerAAstad",
+      "fictief": "Onderwijssimulatie · alle berichten en cijfers zijn fictief.",
+      "strip": "BURGERSCHAP · TERAASTAD · NIEUWS"
+    },
+    {
+      "nummer": 13,
+      "datum": "27 december 2026",
+      "naam": "De TerAAkrant",
+      "intro": "Nieuws uit TerAAstad",
+      "fictief": "Onderwijssimulatie · alle berichten en cijfers zijn fictief.",
+      "strip": "BURGERSCHAP · TERAASTAD · NIEUWS"
+    },
+    {
+      "nummer": 14,
+      "datum": "27 december 2026",
+      "naam": "De TerAAkrant",
+      "intro": "Nieuws uit TerAAstad",
+      "fictief": "Onderwijssimulatie · alle berichten en cijfers zijn fictief.",
+      "strip": "BURGERSCHAP · TERAASTAD · NIEUWS"
+    },
+    {
+      "nummer": 15,
+      "datum": "27 december 2026",
+      "naam": "De TerAAkrant",
+      "intro": "Nieuws uit TerAAstad",
+      "fictief": "Onderwijssimulatie · alle berichten en cijfers zijn fictief.",
+      "strip": "BURGERSCHAP · TERAASTAD · NIEUWS"
+    },
+    {
+      "nummer": 16,
+      "datum": "27 december 2026",
+      "naam": "De TerAAkrant",
+      "intro": "Nieuws uit TerAAstad",
+      "fictief": "Onderwijssimulatie · alle berichten en cijfers zijn fictief.",
+      "strip": "BURGERSCHAP · TERAASTAD · NIEUWS"
+    },
+    {
+      "nummer": 17,
+      "datum": "27 december 2026",
+      "naam": "De TerAAkrant",
+      "intro": "Nieuws uit TerAAstad",
+      "fictief": "Onderwijssimulatie · alle berichten en cijfers zijn fictief.",
+      "strip": "BURGERSCHAP · TERAASTAD · NIEUWS"
+    },
+    {
+      "nummer": 18,
+      "datum": "27 december 2026",
+      "naam": "De TerAAkrant",
+      "intro": "Nieuws uit TerAAstad",
+      "fictief": "Onderwijssimulatie · alle berichten en cijfers zijn fictief.",
+      "strip": "BURGERSCHAP · TERAASTAD · NIEUWS"
+    },
+    {
+      "nummer": 19,
+      "datum": "27 december 2026",
+      "naam": "De TerAAkrant",
+      "intro": "Nieuws uit TerAAstad",
+      "fictief": "Onderwijssimulatie · alle berichten en cijfers zijn fictief.",
+      "strip": "BURGERSCHAP · TERAASTAD · NIEUWS"
+    },
+    {
+      "nummer": 20,
+      "datum": "27 december 2026",
+      "naam": "De TerAAkrant",
+      "intro": "Nieuws uit TerAAstad",
+      "fictief": "Onderwijssimulatie · alle berichten en cijfers zijn fictief.",
+      "strip": "BURGERSCHAP · TERAASTAD · NIEUWS"
+    },
+    {
+      "nummer": 21,
+      "datum": "27 december 2026",
+      "naam": "De TerAAkrant",
+      "intro": "Nieuws uit TerAAstad",
+      "fictief": "Onderwijssimulatie · alle berichten en cijfers zijn fictief.",
+      "strip": "BURGERSCHAP · TERAASTAD · NIEUWS"
+    },
+    {
+      "nummer": 22,
+      "datum": "27 december 2026",
+      "naam": "De TerAAkrant",
+      "intro": "Nieuws uit TerAAstad",
+      "fictief": "Onderwijssimulatie · alle berichten en cijfers zijn fictief.",
+      "strip": "BURGERSCHAP · TERAASTAD · NIEUWS"
+    },
+    {
+      "nummer": 23,
+      "datum": "27 december 2026",
+      "naam": "De TerAAkrant",
+      "intro": "Nieuws uit TerAAstad",
+      "fictief": "Onderwijssimulatie · alle berichten en cijfers zijn fictief.",
+      "strip": "BURGERSCHAP · TERAASTAD · NIEUWS"
+    },
+    {
+      "nummer": 24,
+      "datum": "27 december 2026",
+      "naam": "De TerAAkrant",
+      "intro": "Nieuws uit TerAAstad",
+      "fictief": "Onderwijssimulatie · alle berichten en cijfers zijn fictief.",
+      "strip": "BURGERSCHAP · TERAASTAD · NIEUWS"
+    },
+    {
+      "nummer": 25,
+      "datum": "27 december 2026",
+      "naam": "De TerAAkrant",
+      "intro": "Nieuws uit TerAAstad",
+      "fictief": "Onderwijssimulatie · alle berichten en cijfers zijn fictief.",
+      "strip": "BURGERSCHAP · TERAASTAD · NIEUWS"
+    },
+    {
+      "nummer": 26,
+      "datum": "27 december 2026",
+      "naam": "De TerAAkrant",
+      "intro": "Nieuws uit TerAAstad",
+      "fictief": "Onderwijssimulatie · alle berichten en cijfers zijn fictief.",
+      "strip": "BURGERSCHAP · TERAASTAD · NIEUWS"
+    },
+    {
+      "nummer": 27,
+      "datum": "27 december 2026",
+      "naam": "De TerAAkrant",
+      "intro": "Nieuws uit TerAAstad",
+      "fictief": "Onderwijssimulatie · alle berichten en cijfers zijn fictief.",
+      "strip": "BURGERSCHAP · TERAASTAD · NIEUWS"
+    },
+    {
+      "nummer": 28,
+      "datum": "27 december 2026",
+      "naam": "De TerAAkrant",
+      "intro": "Nieuws uit TerAAstad",
+      "fictief": "Onderwijssimulatie · alle berichten en cijfers zijn fictief.",
+      "strip": "BURGERSCHAP · TERAASTAD · NIEUWS"
+    },
+    {
+      "nummer": 29,
+      "datum": "27 december 2026",
+      "naam": "De TerAAkrant",
+      "intro": "Nieuws uit TerAAstad",
+      "fictief": "Onderwijssimulatie · alle berichten en cijfers zijn fictief.",
+      "strip": "BURGERSCHAP · TERAASTAD · NIEUWS"
+    },
+    {
+      "nummer": 30,
+      "datum": "27 december 2026",
+      "naam": "De TerAAkrant",
+      "intro": "Nieuws uit TerAAstad",
+      "fictief": "Onderwijssimulatie · alle berichten en cijfers zijn fictief.",
+      "strip": "BURGERSCHAP · TERAASTAD · NIEUWS"
+    },
+    {
+      "nummer": 31,
+      "datum": "27 december 2026",
+      "naam": "De TerAAkrant",
+      "intro": "Nieuws uit TerAAstad",
+      "fictief": "Onderwijssimulatie · alle berichten en cijfers zijn fictief.",
+      "strip": "BURGERSCHAP · TERAASTAD · NIEUWS"
+    },
+    {
+      "nummer": 32,
+      "datum": "27 december 2026",
+      "naam": "De TerAAkrant",
+      "intro": "Nieuws uit TerAAstad",
+      "fictief": "Onderwijssimulatie · alle berichten en cijfers zijn fictief.",
+      "strip": "BURGERSCHAP · TERAASTAD · NIEUWS"
     }
   ]
 }

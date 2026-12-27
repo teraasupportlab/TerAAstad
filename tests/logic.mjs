@@ -8,7 +8,7 @@ const root=new URL('../',import.meta.url);
 for(const data of [robots,locaties,scenarios])assert.equal(data.length,new Set(data.map(x=>x.id)).size);
 for(const r of robots){await fs.access(new URL(r.afbeelding,root));assert(r.naam&&r.bio&&r.beroep);for(const rel of r.relaties)assert(robots.some(x=>x.id===rel))}
 await fs.access(new URL('assets/logo/ter-aa-logo.png',root));
-assert.equal(locaties.length,6);assert.equal(scenarios.length,6);
+assert.equal(locaties.length,6);assert.equal(scenarios.length,32);assert.equal(robots.length,46);
 assert.deepEqual(new Set(scenarios.map(s=>s.dimensie)),new Set(["Politiek-juridisch","Economisch","Sociaal-maatschappelijk","Vitaal burgerschap"]));
 assert(scenarios.every(s=>s.toekomstThema));
 for(const l of locaties){await fs.access(new URL(l.afbeelding,root));assert(robots.some(r=>r.id===l.robotId));assert(l.positie.x>=0&&l.positie.x<=100&&l.positie.y>=0&&l.positie.y<=100);for(const id of l.scenarioIds)assert(scenarios.some(s=>s.id===id))}
@@ -24,12 +24,21 @@ const rectangles=locaties.map(l=>({id:l.id,left:l.positie.x-14,right:l.positie.x
 for(const r of rectangles)assert(r.left>=0&&r.right<=100&&r.top>=0&&r.bottom<=100);
 for(let i=0;i<rectangles.length;i++)for(let j=i+1;j<rectangles.length;j++){const a=rectangles[i],b=rectangles[j];assert(a.right<=b.left||b.right<=a.left||a.bottom<=b.top||b.bottom<=a.top,'Klikgebieden overlappen: '+a.id+' / '+b.id)}
 console.log('PASS: kaartbestand en zes niet-overlappende klikgebieden binnen kaartgrenzen.');
-const news=await read('nieuws');assert.equal(news.edities.length,2);for(const editie of news.edities)assert.equal(news.items.filter(n=>n.editie===editie.nummer).length,3);assert.equal(news.items.length,scenarios.length);
+const news=await read('nieuws');assert.equal(news.edities.length,28);for(const editie of news.edities)assert.equal(news.items.filter(n=>n.editie===editie.nummer).length,editie.nummer<=2?3:1);assert.equal(news.items.length,scenarios.length);
 assert.equal(new Set(news.items.map(x=>x.id)).size,news.items.length);
 for(const item of news.items){
  const s=scenarios.find(x=>x.id===item.id);assert(s&&item.locaties[0]===s.locatieId);assert(item.journaal&&item.alinea.length>=3&&item.titel);await fs.access(new URL(item.foto,root));
  for(const id of item.locaties)assert(locaties.some(l=>l.id===id));assert(locaties.find(l=>l.id===s.locatieId).scenarioIds.includes(s.id));
 }
+for(const dim of new Set(scenarios.map(s=>s.dimensie)))assert.equal(scenarios.filter(s=>s.dimensie===dim).length,8);
+const used=new Set(scenarios.flatMap(s=>s.nodes.map(n=>n.spreker)));
+for(const item of news.items){
+ assert(item.interview.locatie&&item.interview.gesprek.length>=5);
+ assert.equal(item.interview.gesprek[0].spreker,'journalistaa');
+ assert(new Set(item.interview.gesprek.map(t=>t.spreker)).size>=3);
+ for(const t of item.interview.gesprek){assert(robots.some(r=>r.id===t.spreker)&&t.tekst);used.add(t.spreker)}
+}
+assert.equal(used.size,46);
 await fs.access(new URL('assets/nieuws/studio.webp',root));
 const old={schemaVersion:1,visited:{wonen:'2026-12-27T06:00:00.000Z'},scenarios:{}};
 assert.deepEqual(S.sanitize(old,locaties,scenarios).news,{opened:{},listened:{}});
@@ -76,4 +85,4 @@ for(const s of scenarios){
  same.explanations.final='Ik hoorde andere argumenten maar blijf bij mijn afweging.';assert(finishComparison(same,s));
 }
 assert.throws(()=>S.sanitize(null,locaties,scenarios));
-console.log('PASS: alle 24 keuzeroutes, migratie oude voortgang, gelijkspel, lege tweede ronde, verplichte verschillen en ongewijzigde antwoorden.');
+console.log('PASS: alle 128 keuzeroutes, migratie oude voortgang, gelijkspel, lege tweede ronde, verplichte verschillen en ongewijzigde antwoorden.');

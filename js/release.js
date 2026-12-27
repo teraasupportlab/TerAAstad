@@ -1,13 +1,39 @@
 // Fixed sequence. Append future dilemmas; never change earlier IDs or published codes.
 // Codes are classroom coordination on a static site, not authentication or encryption.
-import {isDone} from './scenario.js?v=0.6.1';
+import {isDone} from './scenario.js?v=0.7.0';
 export const sequence=[
  ['buurthuis-01','START'],
  ['plein-01','K7M4'],
  ['bericht-01','R2V9'],
  ['rooster-01','H6P3'],
  ['telefoon-01','W8F2'],
- ['camera-01','D4N7']
+ ['camera-01','D4N7'],
+ ['laptop-01','F7BE'],
+ ['veiligwerk-01','6A57'],
+ ['jongerenraad-01','1739'],
+ ['sportteam-01','8ABA'],
+ ['kooplater-01','72EA'],
+ ['mantelzorg-01','CDB8'],
+ ['demonstratie-01','7480'],
+ ['begrijpelijk-01','226F'],
+ ['servicedesk-01','EF79'],
+ ['rust-01','6644'],
+ ['loket-01','B941'],
+ ['groepschat-01','539A'],
+ ['reparatie-01','F024'],
+ ['sportdag-01','395B'],
+ ['besluit-01','F623'],
+ ['feest-01','6C45'],
+ ['stage-01','9EF1'],
+ ['kantine-01','B967'],
+ ['herstel-01','258D'],
+ ['gebarentaal-01','823E'],
+ ['vacature-01','7F48'],
+ ['rookruimte-01','0B4B'],
+ ['broncheck-01','E1A6'],
+ ['welkom-01','6EC4'],
+ ['inkoop-01','5522'],
+ ['festival-01','0BCF']
 ];
 export const releaseCount=sequence.length;
 export const blankRelease=()=>({through:1,seen:[],announced:[],exported:{},legacyAccess:[],legacyDone:[]});

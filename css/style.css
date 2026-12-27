@@ -268,3 +268,39 @@ nav .nav-dilemma{color:#172e31;background:#f4a347}nav .nav-dilemma:hover{backgro
 @media(max-width:370px){.release-list li{grid-template-columns:20px minmax(0,1fr)}.release-list .release-code-select,.release-list .release-state{grid-column:2;justify-self:start}.route-speaker .dilemma-route{grid-template-columns:1fr}}
 @media print{.dilemma-route,.news-route-action{display:none!important}}
 @media(min-width:901px){body[data-page="scenario"] main,body[data-page="portfolio"] main,body[data-page="docent"] main{display:flex;flex-direction:column}body[data-page="scenario"] .scenario-layout,body[data-page="portfolio"] .portfolio-layout,body[data-page="docent"] .release-desk,body[data-page="docent"] .teacher-layout{height:auto;flex:1;min-height:0}body[data-page="scenario"] .page-heading,body[data-page="portfolio"] .page-heading,body[data-page="docent"] .page-heading{flex-shrink:0}}
+
+/* v0.7.0: reporter on location, with a persistent accessible transcript. */
+.interview-launch{width:100%;margin:4px 0;background:#086c6d;color:#fff;min-height:33px;padding:7px 10px;font-size:12px}
+dialog:has(.interview){width:740px;max-width:calc(100vw - 28px);padding:17px}
+.interview{display:flex;flex-direction:column;gap:8px;min-width:0}
+.interview-location{border-radius:8px;background:#102d35;color:white;padding:9px 13px;display:grid;gap:3px}
+.interview-location span{font-size:10px;font-weight:bold;letter-spacing:1.2px;color:#ffb75a}
+.interview-location strong{font-size:17px}
+.interview-location small{font-size:10px;color:#d4e5e3}
+.interview-cast{background:linear-gradient(0deg,#163d437d,#163d436b),url('../assets/stad/terAAstad.webp') center/cover;display:flex;gap:5px;align-items:flex-end;justify-content:center;flex-wrap:wrap;border-radius:10px;padding:6px;min-height:120px}
+.interview-person{flex:1 1 98px;max-width:210px;min-width:80px;text-align:center;padding:4px 5px 6px;border:2px solid transparent;border-radius:8px;color:white;background:#122e37cc}
+.interview-person img,.dialog-body .interview-person img{width:100%;max-width:130px;height:110px;object-fit:contain;display:block;margin:auto;filter:drop-shadow(0 3px 4px #0005)}
+.interview-person b,.interview-person small{display:block;overflow-wrap:anywhere;line-height:1.2}
+.interview-person b{font-size:13px}.interview-person small{font-size:10px;color:#dce7e5}
+.interview-person.speaking{border-color:#f8a340;background:#153b43}
+.interview-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.interview-controls .button{min-height:34px}.interview-controls span{font-size:12px;color:#496369}
+.interview-transcript{display:flex;flex-direction:column;gap:6px;max-height:210px;overflow:auto;overscroll-behavior:contain;list-style:none;padding:0!important;margin:0;position:relative}
+.interview-transcript li{border:1px solid #d5e0dc;border-radius:8px;padding:8px;background:#f5f8f6}
+.interview-transcript li.current{border-color:#d99438;background:#fff0d6}
+.interview-transcript li b{font-size:12px;color:#15635e}.interview-transcript li p{font-size:13px;margin:3px 0 0}
+.interview .actions{margin-top:0}.paper-interview{font-weight:bold;color:#075b56}
+@media(min-width:901px){
+ body[data-page="docent"]{align-items:flex-start;padding:18px 0}
+ body[data-page="docent"] .shell{height:auto;min-height:500px;overflow:visible}
+ body[data-page="docent"] header{border-radius:19px 19px 0 0}
+ body[data-page="docent"] main{overflow:visible}
+ body[data-page="docent"] .release-desk,body[data-page="docent"] .teacher-layout{flex:0 0 auto;align-items:start}
+ .release-list,.teacher-plan{overflow:visible}
+ .release-share{position:sticky;top:15px}
+ .release-list strong{font-size:13px}.release-list li{min-height:49px}
+ .route-speaker .dilemma-route{gap:2px}.route-speaker .dilemma-route li{min-height:25px;padding:3px 5px}
+ .route-speaker .route-person img{width:106px;height:106px}
+ .route-person b{overflow-wrap:anywhere}
+}
+@media(max-width:600px){.interview-person img,.dialog-body .interview-person img{height:82px}.interview-person{flex-basis:82px}.interview-transcript{max-height:240px}}

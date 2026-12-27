@@ -14,7 +14,11 @@
     "intro": "Hier overleggen inwoners en raadsleden over de toekomst van TerAAstad.",
     "vraag": "Wie zou jij raadplegen voordat de stad een nieuw plan uitvoert?",
     "scenarioIds": [
-      "plein-01"
+      "plein-01",
+      "jongerenraad-01",
+      "demonstratie-01",
+      "loket-01",
+      "besluit-01"
     ]
   },
   {
@@ -32,7 +36,8 @@
     "intro": "Hier kunnen inwoners een melding doen en vragen stellen over veiligheid.",
     "vraag": "Waarom is het belangrijk om feiten en vermoedens uit elkaar te houden?",
     "scenarioIds": [
-      "camera-01"
+      "camera-01",
+      "herstel-01"
     ]
   },
   {
@@ -50,7 +55,11 @@
     "intro": "Een plek waar inwoners elkaar ontmoeten, activiteiten organiseren en plannen maken voor de buurt.",
     "vraag": "Kan iedereen op dezelfde manier meedoen aan een activiteit?",
     "scenarioIds": [
-      "buurthuis-01"
+      "buurthuis-01",
+      "sportteam-01",
+      "feest-01",
+      "gebarentaal-01",
+      "welkom-01"
     ]
   },
   {
@@ -68,7 +77,15 @@
     "intro": "Hier denken inwoners na over werk, geld, talenten en eerlijke afspraken.",
     "vraag": "Wat vind jij belangrijk bij afspraken tussen een werkgever en een werknemer?",
     "scenarioIds": [
-      "rooster-01"
+      "rooster-01",
+      "laptop-01",
+      "veiligwerk-01",
+      "kooplater-01",
+      "servicedesk-01",
+      "reparatie-01",
+      "stage-01",
+      "vacature-01",
+      "inkoop-01"
     ]
   },
   {
@@ -86,7 +103,13 @@
     "intro": "In deze wijk helpen inwoners elkaar om te leren, fit te blijven en hulp te vinden.",
     "vraag": "Wat maakt het makkelijker om hulp te vragen als je die nodig hebt?",
     "scenarioIds": [
-      "telefoon-01"
+      "telefoon-01",
+      "mantelzorg-01",
+      "rust-01",
+      "sportdag-01",
+      "kantine-01",
+      "rookruimte-01",
+      "festival-01"
     ]
   },
   {
@@ -104,7 +127,10 @@
     "intro": "Journalisten zoeken uit wat er gebeurt en onderzoeken of informatie klopt.",
     "vraag": "Wat controleer je voordat je een nieuwsbericht doorstuurt?",
     "scenarioIds": [
-      "bericht-01"
+      "bericht-01",
+      "begrijpelijk-01",
+      "groepschat-01",
+      "broncheck-01"
     ]
   }
 ]

@@ -1,24 +1,19 @@
-# Testresultaten — v0.6.2
+# Testresultaten — v0.7.0
 
 Datum: 27 december 2026
 
-## Nieuwe controles voor 0.6.2 — geslaagd
-- Alle zes leerlingfasen tonen de juiste actieve stap, inclusief hervatknop op Welkom en Mijn dilemma. Nieuwsbericht en krant bieden direct de eerste invulling aan. De klassikale wachtinstructie, tweede invulling, vergelijking, PDF en wachten op de volgende vrijgave zijn gecontroleerd via de echte app-handlers in het DOM-model.
-- Alle zes docentcodes verschijnen één voor één; codes van toekomstige dilemma's staan niet in de getoonde lijst. Na herladen blijven eerdere codes zichtbaar, selecteerbaar en gekoppeld aan hun eigen deelbare URL; reset toont alleen editie 1.
-- Alle oude tests zijn opnieuw uitgevoerd; geen wijzigingen aan de bestaande PPTX-bestanden of release-/opslaglogica.
-
 ## Uitgevoerd en geslaagd
-- Node-syntaxcontrole voor applicatiemodules en tests.
-- `npm test`: 24 keuzeroutes in zes dilemma’s, beide invulrondes, snapshots, verplichte verklaringen, referendum, eindreflectie, PDF-generatie en heropening, lokale opslag en back-ups.
-- Alle zes uitgiftes in volgorde; geldige, ongeldige, dubbele en cumulatieve codes; PDF-downloadregistratie vóór een volgende uitgifte; melding éénmaal per nieuw dossier; ongelezen status en archief.
-- Docentvrijgave en leerlingvoortgang zijn gescheiden; een nieuwe klas reset alleen de docentvolgorde. Vrijgavecode blijft behouden bij een tweede tabblad.
-- Bestaande v0.5.0/v0.6.0-voortgang blijft bewaard; eerder gestarte of afgeronde latere dilemma’s zijn pas toegankelijk binnen hun eigen vrijgave en volgorde. Eerder afgerond werk telt zonder fictieve downloadregistratie.
-- Gesimuleerde nieuwsweergave en Nederlandse spraak-API: één artikel per zichtbare editie, actieve editie als standaard, zes artikeldossiers, geen toekomstige artikelen via directe links, terugblik, eerdere edities.
-- DOM-model met werkelijke applicatiehandlers: nieuwsmelding, verkeerde en juiste code, docentknoppen, deelbare link, geblokkeerde directe scenario-/kaart-/portfolioroutes, PDF-downloadhandeling en nieuwe melding. De testreset is getest: annuleren bewaart data, bevestigen wist leerling- en docentgegevens en brengt de eerste editie terug. Dit model is geen echte browser.
-- Shift-toets blijft enige navigatie van Welkom naar de verborgen docentpagina; geen docentlink in het leerlingmenu. De zes bestaande PPTX-bestanden zijn ongewijzigd en worden in deze update niet opnieuw meegeleverd.
-- ZIP-integriteit, bytevergelijking met versie 0.6.1 en reconstructie van de volledige installatie. Geen verwijderingen.
 
-## Niet als browserresultaat claimen
-- In de uitvoeromgeving ontbreekt het uitvoerbare Chromium-browserbestand. Werkelijke lay-out, native downloadprompt, clipboard, toetsenbord/schermlezer, Teams-linkopening en echte Nederlandse browserspraak zijn niet end-to-end in een live browser gecontroleerd. Hiervoor is `tests/check.mjs` uitgebreid.
-- Live v0.6.0: Shift, vrijgavecode/link en blokkade van dilemma 2 vóór afronding zijn gecontroleerd. De docentlijst laadde slechts drie volledige scenario’s. Versie 0.6.2 is lokaal getest; de live publicatie van 0.6.2 is nog niet gecontroleerd.
-- Een statische site heeft geen centrale pushserver of beveiligde klassenvrijgave. De docent deelt een code of link; de app kan alleen registreren dat de PDF als download is aangeboden.
+- `npm test`: alle 32 dilemma’s (acht per dimensie), alle 128 keuzevertakkingen, bronverwijzingen, eerste en tweede invulling, vergelijking, reflectie, referendum, PDF-generatie en heropening, lokale opslag en back-ups.
+- Alle 32 interviews: bestaande robot-ID’s, portretbestanden, minimaal twee betrokken bewoners, Nederlandse spreekvolgorde via gesimuleerde spraak-API, tekstalternatief, stopknop, ontbrekende NL-stem, geblokkeerde reportage.
+- Alle 32 vrijgaven achter elkaar: cumulatieve en ongeldige codes, blokkering tot PDF, meldingen, archief, migratie en gescheiden docent-/leerlingopslag. De zes oorspronkelijke codes blijven gelijk. Docent: alle eerdere codes selecteerbaar na herladen, zonder toekomstige codes zichtbaar te maken.
+- DOM-model met werkelijke applicatiehandlers: nieuwsmeldingen, docentknoppen, deelbare link, PDF-downloadhandeling, testreset, alle zes leerlingfasen en hervatlinks; actieve en eerdere dossiers op dezelfde stadskaartlocatie, toekomstige dossiers geblokkeerd.
+- Docenttoegang via losse Shift op Welkom, geen zichtbare docentlink in leerlingmenu; alle 32 PowerPoints aanwezig.
+- Alle 26 nieuwe PowerPoints met acht dia’s en docentnotities: pakketintegriteit, geometrie, import/heropening en diaweergave gecontroleerd; 208 dia’s gerenderd. De zes bestaande PowerPoints zijn ongewijzigd.
+- ZIP-integriteit, bytevergelijking met versie 0.6.2 en reconstructie van de volledige installatie. Geen verwijderingen.
+
+## Nog te controleren in echte browser
+
+- De uitvoeromgeving heeft geen werkend Chromium-browserbestand. Browserlay-out, daadwerkelijke Nederlandse stemmen, toetsenbord, downloadprompt en clipboard zijn niet in een echte browser gecontroleerd; bovenstaande UI-tests zijn een DOM-model en gesimuleerde spraak. Controleer dit na publicatie op GitHub Pages.
+- GitHub Pages is statisch: deel de code of link met leerlingen. Er is geen pushserver en geen beveiligde docenttoegang of centrale registratie van inleveringen. De PDF-download wordt geregistreerd zodra de PDF is aangemaakt en aangeboden.
+- Laat een burgerschapsdocent de fictieve cases beoordelen voor gebruik in formele beoordeling. De vier oorspronkelijke dimensies en voorgenomen toekomstige thema’s zijn didactische indelingen.

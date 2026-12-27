@@ -4,7 +4,7 @@ import fs from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import {blank,read,save,TEACHER_DRAFT_KEY,TEST_RESET_KEY} from '../js/storage.js';
 import {freshProgress,complete,startSecond,finishComparison} from '../js/scenario.js';
-import {formatReleaseCode,applyReleaseCode,releaseStatus} from '../js/release.js';
+import {formatReleaseCode,applyReleaseCode,releaseStatus,releaseCount} from '../js/release.js';
 const data=Object.fromEntries(await Promise.all(['robots','locaties','scenarios','nieuws'].map(async n=>[n,JSON.parse(await fs.readFile(new URL('../data/'+n+'.json',import.meta.url))) ])));
 globalThis.fetch=async url=>({ok:true,json:async()=>structuredClone(data[url.match(/data\/([^.]+)\.json/)[1]])});
 const users={student:new Map(),teacher:new Map()};
@@ -101,21 +101,21 @@ console.log('PASS testreset met bevestiging: leerlingdata, referendums en docent
 
 // v0.6.2: all released codes remain visible and independently shareable.
 await boot('docent.html','teacher');get('#teacher-release').click();
-for(let n=2;n<=6;n++){
+for(let n=2;n<=releaseCount;n++){
  get('#release-next').click();
  for(let k=1;k<=n;k++){assert(get('#release-select-'+k));assert(get('#main').innerHTML.includes('<code>'+formatReleaseCode(k)+'</code>'))}
- for(let k=n+1;k<=6;k++){assert(!get('#release-select-'+k));assert(!get('#main').innerHTML.includes(formatReleaseCode(k)))}
+ for(let k=n+1;k<=releaseCount;k++){assert(!get('#release-select-'+k));assert(!get('#main').innerHTML.includes(formatReleaseCode(k)))}
  assert.equal(get('#teacher-release-code').value,formatReleaseCode(n));
 }
 assert(!get('#release-next'));
 await boot('docent.html','teacher');get('#teacher-release').click();
-for(let n=1;n<=6;n++){
+for(let n=1;n<=releaseCount;n++){
  get('#release-select-'+n).click();assert.equal(get('#teacher-release-code').value,formatReleaseCode(n));
  assert.equal(new URL(get('#teacher-release-link').value).searchParams.get('vrijgave'),formatReleaseCode(n));
- assert.equal(get('#main').innerHTML.match(/<code>AA-NIEUWS-/g).length,6);
+ assert.equal(get('#main').innerHTML.match(/<code>AA-NIEUWS-/g).length,releaseCount);
 }
 get('#reset-release').click();get('#confirm-release').click();assert(get('#release-select-1'));assert(!get('#release-select-2'));
-console.log('PASS docent: alle zes vrijgavecodes blijven zichtbaar na herladen, oude code en bijbehorende link kunnen worden geselecteerd, niet-vrijgegeven codes ontbreken.');
+console.log('PASS docent: alle 32 vrijgavecodes blijven zichtbaar na herladen, oude code en bijbehorende link kunnen worden geselecteerd, niet-vrijgegeven codes ontbreken.');
 
 // The same six-step route resumes the exact persisted lesson state.
 users.route=new Map();
@@ -146,3 +146,18 @@ await boot('portfolio.html?id='+id,'route');expectPhase(6);assert(get('#export')
 await get('#export').handlers.click();assert(!get('#main').innerHTML.includes('aria-current="step"'));assert(get('#main').innerHTML.includes('Volgende vrijgavecode'));
 await boot('index.html','route');assert(get('#intro-code'));assert(!get('#main').innerHTML.includes('aria-current="step"'));
 console.log('PASS leerling: alle zes stappen en hervatlinks, klassikale wachtinstructie, vergelijking, PDF en wachten op volgende vrijgave.');
+
+// A location hosting several scenarios must focus the released active one, not a future story.
+users.map=new Map();
+await boot('index.html','map');
+let mapState=current();applyReleaseCode(mapState,formatReleaseCode(7));
+for(const dossier of data.scenarios.slice(0,6)){
+ const p=freshProgress(dossier);const option=dossier.nodes.find(n=>n.type==='choice').keuzes[0].id;
+ const input={...answer,sources:[dossier.bronnen[0].id],choice:option};
+ Object.assign(p,input);assert(complete(p,dossier));startSecond(p,dossier,{confirmed:true});Object.assign(p,input);assert(complete(p,dossier));p.explanations.final='Ik heb argumenten afgewogen.';assert(finishComparison(p,dossier));mapState.scenarios[dossier.id]=p;mapState.release.exported[dossier.id]=new Date().toISOString();
+}
+save(mapState);
+await boot('stad.html?locatie=werk','map');assert(get('#main').innerHTML.includes('scenario.html?id=laptop-01'));assert(!get('#main').innerHTML.includes('scenario.html?id=veiligwerk-01'));
+await boot('stad.html?locatie=werk&nieuws=rooster-01','map');assert(get('#main').innerHTML.includes(data.scenarios[3].titel));
+await boot('stad.html?locatie=werk&nieuws=veiligwerk-01','map');assert(!get('#main').innerHTML.includes('scenario.html?id=veiligwerk-01'));
+console.log('PASS stadskaart: actief dossier op een gedeelde locatie, eerder dossier en blokkering van toekomstig dossier.');

@@ -887,5 +887,3983 @@
       "tegen": "Opnamen kunnen privacy raken; alternatieven zonder camera’s zijn nog niet onderzocht.",
       "rollen": "Fietsers, omwonenden, AgAAnt en raadsleden"
     }
+  },
+  {
+    "id": "laptop-01",
+    "versie": 1,
+    "locatieId": "werk",
+    "niveau": "Mbo 2 · verdieping mogelijk",
+    "titel": "Een laptop voor iedereen",
+    "dimensie": "Economisch",
+    "toekomstThema": "Maatschappij en werk",
+    "duur": "15–20 min",
+    "leerdoelen": [
+      "De belangen van hAArald en ArmoedAA herkennen",
+      "Feiten, verwachtingen en ontbrekende informatie onderscheiden",
+      "Een keuze beargumenteren binnen economisch",
+      "Na debat opnieuw afwegen en reflecteren"
+    ],
+    "startNode": "situatie",
+    "hints": {
+      "context": "Welke afspraak voorkomt dat een leerling door geldgebrek niet kan meedoen?",
+      "sources": "Hoeveel laptops werken ook over twee jaar?",
+      "choice": "Weeg de twee belangen en gebruik ten minste één bron.",
+      "outcome": "Hoeveel laptops werken ook over twee jaar?",
+      "end": "Welke afspraak voorkomt dat een leerling door geldgebrek niet kan meedoen?"
+    },
+    "bronnen": [
+      {
+        "id": "bron-1",
+        "titel": "Situatie bij Werkcentrum, reparatiebalie",
+        "type": "Fictief verslag",
+        "tekst": "Een school wil twaalf laptops uitlenen; er is € 4.800 beschikbaar. Een nieuwe laptop kost in de offerte € 600; een gecontroleerde refurbished laptop € 350."
+      },
+      {
+        "id": "bron-2",
+        "titel": "Interviews op locatie",
+        "type": "Fictieve getuigenissen",
+        "tekst": "hAArald: “Ik wil goede reparabele laptops inzetten en zo meer leerlingen helpen.” ArmoedAA: “Ik wil dat niemand tijdens lessen zonder betrouwbaar apparaat zit.” Dit zijn standpunten en ervaringen, geen bewezen effecten."
+      },
+      {
+        "id": "bron-3",
+        "titel": "Wat weten we nog niet?",
+        "type": "Fictieve onderzoeksnotitie",
+        "tekst": "De levensduur en reparatiekosten zijn nog onbekend. Hoeveel laptops werken ook over twee jaar?"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "situatie",
+        "type": "context",
+        "spreker": "haarald",
+        "tekst": "Een school wil twaalf laptops uitlenen; er is € 4.800 beschikbaar. Een nieuwe laptop kost in de offerte € 600; een gecontroleerde refurbished laptop € 350. hAArald en ArmoedAA denken verschillend over de aanpak.",
+        "nextNode": "onderzoek"
+      },
+      {
+        "id": "onderzoek",
+        "type": "sources",
+        "spreker": "armoedaa",
+        "tekst": "Ik wil dat niemand tijdens lessen zonder betrouwbaar apparaat zit. De levensduur en reparatiekosten zijn nog onbekend. Bekijk de drie bronnen.",
+        "nextNode": "keuze"
+      },
+      {
+        "id": "keuze",
+        "type": "choice",
+        "spreker": "haarald",
+        "tekst": "Welk voorstel adviseer jij? Onderbouw je keuze met een bron en houd rekening met beide belangen.",
+        "keuzes": [
+          {
+            "id": "a",
+            "label": "Koop refurbished laptops",
+            "nextNode": "gevolg-a",
+            "gevolgen": [
+              "Kans: Meer leerlingen kunnen lenen.",
+              "Aandachtspunt: controle en garantie zijn nodig.",
+              "Nog te onderzoeken: Hoeveel laptops werken ook over twee jaar?"
+            ],
+            "feedback": "Leg uit hoe jouw voorstel rekening houdt met hAArald én ArmoedAA. Hoeveel laptops werken ook over twee jaar?"
+          },
+          {
+            "id": "b",
+            "label": "Koop nieuwe laptops",
+            "nextNode": "gevolg-b",
+            "gevolgen": [
+              "Kans: Mogelijk langere garantie.",
+              "Aandachtspunt: Minder apparaten passen in het budget.",
+              "Nog te onderzoeken: Hoeveel laptops werken ook over twee jaar?"
+            ],
+            "feedback": "Leg uit hoe jouw voorstel rekening houdt met hAArald én ArmoedAA. Hoeveel laptops werken ook over twee jaar?"
+          },
+          {
+            "id": "c",
+            "label": "Combineer nieuwe en refurbished laptops",
+            "nextNode": "gevolg-c",
+            "gevolgen": [
+              "Kans: Meer keuze.",
+              "Aandachtspunt: verschillende modellen kosten extra beheer.",
+              "Nog te onderzoeken: Hoeveel laptops werken ook over twee jaar?"
+            ],
+            "feedback": "Leg uit hoe jouw voorstel rekening houdt met hAArald én ArmoedAA. Hoeveel laptops werken ook over twee jaar?"
+          },
+          {
+            "id": "eigen",
+            "label": "Stel een eigen oplossing voor",
+            "nextNode": "gevolg-eigen",
+            "gevolgen": [
+              "Kans: beschrijf welke verbetering je verwacht.",
+              "Aandachtspunt: wie kan nadeel ondervinden?",
+              "Nog te onderzoeken: Hoeveel laptops werken ook over twee jaar?"
+            ],
+            "feedback": "Onderbouw je eigen oplossing met een bron en bespreek welke voorwaarden nodig zijn."
+          }
+        ]
+      },
+      {
+        "id": "gevolg-a",
+        "type": "outcome",
+        "spreker": "armoedaa",
+        "nextNode": "reflectie"
+      },
+      {
+        "id": "gevolg-b",
+        "type": "outcome",
+        "spreker": "armoedaa",
+        "nextNode": "reflectie"
+      },
+      {
+        "id": "gevolg-c",
+        "type": "outcome",
+        "spreker": "armoedaa",
+        "nextNode": "reflectie"
+      },
+      {
+        "id": "gevolg-eigen",
+        "type": "outcome",
+        "spreker": "armoedaa",
+        "nextNode": "reflectie"
+      },
+      {
+        "id": "reflectie",
+        "type": "end",
+        "spreker": "klaas",
+        "tekst": "Denk terug aan beide standpunten. Er is ruimte voor verschillende onderbouwde keuzes.",
+        "reflectievragen": [
+          "Welke afspraak voorkomt dat een leerling door geldgebrek niet kan meedoen?",
+          "Hoeveel laptops werken ook over twee jaar? Leg uit hoe je dat zou onderzoeken."
+        ],
+        "bewijsstuk": "Een onderbouwd voorstel, klassikaal debat, vergelijking en reflectie."
+      }
+    ],
+    "docent": {
+      "stelling": "Kies voorstel A: Koop refurbished laptops.",
+      "voor": "Meer leerlingen kunnen lenen.",
+      "tegen": "Controle en garantie zijn nodig.",
+      "rollen": "hAArald, ArmoedAA, andere betrokkenen en een gespreksleider"
+    }
+  },
+  {
+    "id": "veiligwerk-01",
+    "versie": 1,
+    "locatieId": "werk",
+    "niveau": "Mbo 2 · verdieping mogelijk",
+    "titel": "Veilig werken of sneller klaar?",
+    "dimensie": "Vitaal burgerschap",
+    "toekomstThema": "Individu en groep",
+    "duur": "15–20 min",
+    "leerdoelen": [
+      "De belangen van AArno en mAArtin herkennen",
+      "Feiten, verwachtingen en ontbrekende informatie onderscheiden",
+      "Een keuze beargumenteren binnen vitaal burgerschap",
+      "Na debat opnieuw afwegen en reflecteren"
+    ],
+    "startNode": "situatie",
+    "hints": {
+      "context": "Hoe kun je een collega aanspreken als de werkdruk te hoog is?",
+      "sources": "Hoe meten we werkdruk en kwaliteit?",
+      "choice": "Weeg de twee belangen en gebruik ten minste één bron.",
+      "outcome": "Hoe meten we werkdruk en kwaliteit?",
+      "end": "Hoe kun je een collega aanspreken als de werkdruk te hoog is?"
+    },
+    "bronnen": [
+      {
+        "id": "bron-1",
+        "titel": "Situatie bij Werkplaats",
+        "type": "Fictief verslag",
+        "tekst": "De werkplaats wil twintig apparaten per dag nakijken. Voor de nieuwe werkvolgorde zijn twee extra minuten per apparaat voorzien voor veiligheidscontrole."
+      },
+      {
+        "id": "bron-2",
+        "titel": "Interviews op locatie",
+        "type": "Fictieve getuigenissen",
+        "tekst": "AArno: “Ik wil elke controle rustig en volledig uitvoeren.” mAArtin: “Ik wil opdrachten op tijd afkrijgen zonder risico’s over het hoofd te zien.” Dit zijn standpunten en ervaringen, geen bewezen effecten."
+      },
+      {
+        "id": "bron-3",
+        "titel": "Wat weten we nog niet?",
+        "type": "Fictieve onderzoeksnotitie",
+        "tekst": "Het is nog onbekend hoeveel fouten de controle voorkomt. Hoe meten we werkdruk en kwaliteit?"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "situatie",
+        "type": "context",
+        "spreker": "aarno",
+        "tekst": "De werkplaats wil twintig apparaten per dag nakijken. Voor de nieuwe werkvolgorde zijn twee extra minuten per apparaat voorzien voor veiligheidscontrole. AArno en mAArtin denken verschillend over de aanpak.",
+        "nextNode": "onderzoek"
+      },
+      {
+        "id": "onderzoek",
+        "type": "sources",
+        "spreker": "maartin",
+        "tekst": "Ik wil opdrachten op tijd afkrijgen zonder risico’s over het hoofd te zien. Het is nog onbekend hoeveel fouten de controle voorkomt. Bekijk de drie bronnen.",
+        "nextNode": "keuze"
+      },
+      {
+        "id": "keuze",
+        "type": "choice",
+        "spreker": "aarno",
+        "tekst": "Welk voorstel adviseer jij? Onderbouw je keuze met een bron en houd rekening met beide belangen.",
+        "keuzes": [
+          {
+            "id": "a",
+            "label": "Plan altijd controletijd in",
+            "nextNode": "gevolg-a",
+            "gevolgen": [
+              "Kans: Controle krijgt vaste ruimte.",
+              "Aandachtspunt: Minder tijd voor andere taken.",
+              "Nog te onderzoeken: Hoe meten we werkdruk en kwaliteit?"
+            ],
+            "feedback": "Leg uit hoe jouw voorstel rekening houdt met AArno én mAArtin. Hoe meten we werkdruk en kwaliteit?"
+          },
+          {
+            "id": "b",
+            "label": "Verlaag het aantal opdrachten",
+            "nextNode": "gevolg-b",
+            "gevolgen": [
+              "Kans: Meer rust voor dezelfde controles.",
+              "Aandachtspunt: klanten wachten mogelijk langer.",
+              "Nog te onderzoeken: Hoe meten we werkdruk en kwaliteit?"
+            ],
+            "feedback": "Leg uit hoe jouw voorstel rekening houdt met AArno én mAArtin. Hoe meten we werkdruk en kwaliteit?"
+          },
+          {
+            "id": "c",
+            "label": "Verdeel taken en controleer samen",
+            "nextNode": "gevolg-c",
+            "gevolgen": [
+              "Kans: Werkdruk kan dalen.",
+              "Aandachtspunt: goede taakverdeling is nodig.",
+              "Nog te onderzoeken: Hoe meten we werkdruk en kwaliteit?"
+            ],
+            "feedback": "Leg uit hoe jouw voorstel rekening houdt met AArno én mAArtin. Hoe meten we werkdruk en kwaliteit?"
+          },
+          {
+            "id": "eigen",
+            "label": "Stel een eigen oplossing voor",
+            "nextNode": "gevolg-eigen",
+            "gevolgen": [
+              "Kans: beschrijf welke verbetering je verwacht.",
+              "Aandachtspunt: wie kan nadeel ondervinden?",
+              "Nog te onderzoeken: Hoe meten we werkdruk en kwaliteit?"
+            ],
+            "feedback": "Onderbouw je eigen oplossing met een bron en bespreek welke voorwaarden nodig zijn."
+          }
+        ]
+      },
+      {
+        "id": "gevolg-a",
+        "type": "outcome",
+        "spreker": "maartin",
+        "nextNode": "reflectie"
+      },
+      {
+        "id": "gevolg-b",
+        "type": "outcome",
+        "spreker": "maartin",
+        "nextNode": "reflectie"
+      },
+      {
+        "id": "gevolg-c",
+        "type": "outcome",
+        "spreker": "maartin",
+        "nextNode": "reflectie"
+      },
+      {
+        "id": "gevolg-eigen",
+        "type": "outcome",
+        "spreker": "maartin",
+        "nextNode": "reflectie"
+      },
+      {
+        "id": "reflectie",
+        "type": "end",
+        "spreker": "klaas",
+        "tekst": "Denk terug aan beide standpunten. Er is ruimte voor verschillende onderbouwde keuzes.",
+        "reflectievragen": [
+          "Hoe kun je een collega aanspreken als de werkdruk te hoog is?",
+          "Hoe meten we werkdruk en kwaliteit? Leg uit hoe je dat zou onderzoeken."
+        ],
+        "bewijsstuk": "Een onderbouwd voorstel, klassikaal debat, vergelijking en reflectie."
+      }
+    ],
+    "docent": {
+      "stelling": "Kies voorstel A: Plan altijd controletijd in.",
+      "voor": "Controle krijgt vaste ruimte.",
+      "tegen": "Minder tijd voor andere taken.",
+      "rollen": "AArno, mAArtin, andere betrokkenen en een gespreksleider"
+    }
+  },
+  {
+    "id": "jongerenraad-01",
+    "versie": 1,
+    "locatieId": "bestuur",
+    "niveau": "Mbo 2 · verdieping mogelijk",
+    "titel": "Wie krijgt inspraak in de jongerenraad?",
+    "dimensie": "Politiek-juridisch",
+    "toekomstThema": "Macht en besluitvorming",
+    "duur": "15–20 min",
+    "leerdoelen": [
+      "De belangen van DiplomAAt en DemocrAAt herkennen",
+      "Feiten, verwachtingen en ontbrekende informatie onderscheiden",
+      "Een keuze beargumenteren binnen politiek-juridisch",
+      "Na debat opnieuw afwegen en reflecteren"
+    ],
+    "startNode": "situatie",
+    "hints": {
+      "context": "Hoe kan de raad verantwoording afleggen aan jongeren?",
+      "sources": "Wie wordt niet bereikt door deze aanmeldprocedure?",
+      "choice": "Weeg de twee belangen en gebruik ten minste één bron.",
+      "outcome": "Wie wordt niet bereikt door deze aanmeldprocedure?",
+      "end": "Hoe kan de raad verantwoording afleggen aan jongeren?"
+    },
+    "bronnen": [
+      {
+        "id": "bron-1",
+        "titel": "Situatie bij Gemeentehuis",
+        "type": "Fictief verslag",
+        "tekst": "De stad wil een adviesraad van zes jongeren maken. Er zijn meer aanmeldingen dan plaatsen; de raad adviseert, maar beslist niet zelf."
+      },
+      {
+        "id": "bron-2",
+        "titel": "Interviews op locatie",
+        "type": "Fictieve getuigenissen",
+        "tekst": "DiplomAAt: “Ik wil dat ook stille jongeren een kans krijgen.” DemocrAAt: “Ik wil dat de raad duidelijk kan terugkoppelen aan de achterban.” Dit zijn standpunten en ervaringen, geen bewezen effecten."
+      },
+      {
+        "id": "bron-3",
+        "titel": "Wat weten we nog niet?",
+        "type": "Fictieve onderzoeksnotitie",
+        "tekst": "Nog onbekend is welke jongeren zich niet durven aanmelden. Wie wordt niet bereikt door deze aanmeldprocedure?"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "situatie",
+        "type": "context",
+        "spreker": "diplomaat",
+        "tekst": "De stad wil een adviesraad van zes jongeren maken. Er zijn meer aanmeldingen dan plaatsen; de raad adviseert, maar beslist niet zelf. DiplomAAt en DemocrAAt denken verschillend over de aanpak.",
+        "nextNode": "onderzoek"
+      },
+      {
+        "id": "onderzoek",
+        "type": "sources",
+        "spreker": "democraat",
+        "tekst": "Ik wil dat de raad duidelijk kan terugkoppelen aan de achterban. Nog onbekend is welke jongeren zich niet durven aanmelden. Bekijk de drie bronnen.",
+        "nextNode": "keuze"
+      },
+      {
+        "id": "keuze",
+        "type": "choice",
+        "spreker": "diplomaat",
+        "tekst": "Welk voorstel adviseer jij? Onderbouw je keuze met een bron en houd rekening met beide belangen.",
+        "keuzes": [
+          {
+            "id": "a",
+            "label": "Loot zes plaatsen onder aanmelders",
+            "nextNode": "gevolg-a",
+            "gevolgen": [
+              "Kans: Iedere aanmelder heeft een kans.",
+              "Aandachtspunt: sommige groepen ontbreken mogelijk.",
+              "Nog te onderzoeken: Wie wordt niet bereikt door deze aanmeldprocedure?"
+            ],
+            "feedback": "Leg uit hoe jouw voorstel rekening houdt met DiplomAAt én DemocrAAt. Wie wordt niet bereikt door deze aanmeldprocedure?"
+          },
+          {
+            "id": "b",
+            "label": "Laat jongeren hun vertegenwoordigers kiezen",
+            "nextNode": "gevolg-b",
+            "gevolgen": [
+              "Kans: Jongeren oefenen met kiezen.",
+              "Aandachtspunt: bekende kandidaten kunnen voordeel hebben.",
+              "Nog te onderzoeken: Wie wordt niet bereikt door deze aanmeldprocedure?"
+            ],
+            "feedback": "Leg uit hoe jouw voorstel rekening houdt met DiplomAAt én DemocrAAt. Wie wordt niet bereikt door deze aanmeldprocedure?"
+          },
+          {
+            "id": "c",
+            "label": "Combineer loting en open inspraakavonden",
+            "nextNode": "gevolg-c",
+            "gevolgen": [
+              "Kans: Meer manieren om mee te doen.",
+              "Aandachtspunt: organisatie vraagt extra tijd.",
+              "Nog te onderzoeken: Wie wordt niet bereikt door deze aanmeldprocedure?"
+            ],
+            "feedback": "Leg uit hoe jouw voorstel rekening houdt met DiplomAAt én DemocrAAt. Wie wordt niet bereikt door deze aanmeldprocedure?"
+          },
+          {
+            "id": "eigen",
+            "label": "Stel een eigen oplossing voor",
+            "nextNode": "gevolg-eigen",
+            "gevolgen": [
+              "Kans: beschrijf welke verbetering je verwacht.",
+              "Aandachtspunt: wie kan nadeel ondervinden?",
+              "Nog te onderzoeken: Wie wordt niet bereikt door deze aanmeldprocedure?"
+            ],
+            "feedback": "Onderbouw je eigen oplossing met een bron en bespreek welke voorwaarden nodig zijn."
+          }
+        ]
+      },
+      {
+        "id": "gevolg-a",
+        "type": "outcome",
+        "spreker": "democraat",
+        "nextNode": "reflectie"
+      },
+      {
+        "id": "gevolg-b",
+        "type": "outcome",
+        "spreker": "democraat",
+        "nextNode": "reflectie"
+      },
+      {
+        "id": "gevolg-c",
+        "type": "outcome",
+        "spreker": "democraat",
+        "nextNode": "reflectie"
+      },
+      {
+        "id": "gevolg-eigen",
+        "type": "outcome",
+        "spreker": "democraat",
+        "nextNode": "reflectie"
+      },
+      {
+        "id": "reflectie",
+        "type": "end",
+        "spreker": "klaas",
+        "tekst": "Denk terug aan beide standpunten. Er is ruimte voor verschillende onderbouwde keuzes.",
+        "reflectievragen": [
+          "Hoe kan de raad verantwoording afleggen aan jongeren?",
+          "Wie wordt niet bereikt door deze aanmeldprocedure? Leg uit hoe je dat zou onderzoeken."
+        ],
+        "bewijsstuk": "Een onderbouwd voorstel, klassikaal debat, vergelijking en reflectie."
+      }
+    ],
+    "docent": {
+      "stelling": "Kies voorstel A: Loot zes plaatsen onder aanmelders.",
+      "voor": "Iedere aanmelder heeft een kans.",
+      "tegen": "Sommige groepen ontbreken mogelijk.",
+      "rollen": "DiplomAAt, DemocrAAt, andere betrokkenen en een gespreksleider"
+    }
+  },
+  {
+    "id": "sportteam-01",
+    "versie": 1,
+    "locatieId": "wonen",
+    "niveau": "Mbo 2 · verdieping mogelijk",
+    "titel": "Een plek in het sportteam",
+    "dimensie": "Sociaal-maatschappelijk",
+    "toekomstThema": "Individu en groep",
+    "duur": "15–20 min",
+    "leerdoelen": [
+      "De belangen van AAli en chAAng herkennen",
+      "Feiten, verwachtingen en ontbrekende informatie onderscheiden",
+      "Een keuze beargumenteren binnen sociaal-maatschappelijk",
+      "Na debat opnieuw afwegen en reflecteren"
+    ],
+    "startNode": "situatie",
+    "hints": {
+      "context": "Hoe maak je een teamafspraak die respectvol is?",
+      "sources": "Hoe ervaren beginners en ervaren spelers het toernooi?",
+      "choice": "Weeg de twee belangen en gebruik ten minste één bron.",
+      "outcome": "Hoe ervaren beginners en ervaren spelers het toernooi?",
+      "end": "Hoe maak je een teamafspraak die respectvol is?"
+    },
+    "bronnen": [
+      {
+        "id": "bron-1",
+        "titel": "Situatie bij Sportveld bij het buurthuis",
+        "type": "Fictief verslag",
+        "tekst": "Voor een buurtsporttoernooi hebben zestien jongeren zich gemeld voor acht veldplaatsen. De organisator kan wissels afspreken; het toernooi is recreatief."
+      },
+      {
+        "id": "bron-2",
+        "titel": "Interviews op locatie",
+        "type": "Fictieve getuigenissen",
+        "tekst": "AAli: “Ik wil trainen en een sterk team samenstellen.” chAAng: “Ik wil dat beginners ook echte speeltijd krijgen.” Dit zijn standpunten en ervaringen, geen bewezen effecten."
+      },
+      {
+        "id": "bron-3",
+        "titel": "Wat weten we nog niet?",
+        "type": "Fictieve onderzoeksnotitie",
+        "tekst": "De voorkeuren van alle deelnemers zijn nog niet gevraagd. Hoe ervaren beginners en ervaren spelers het toernooi?"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "situatie",
+        "type": "context",
+        "spreker": "aali",
+        "tekst": "Voor een buurtsporttoernooi hebben zestien jongeren zich gemeld voor acht veldplaatsen. De organisator kan wissels afspreken; het toernooi is recreatief. AAli en chAAng denken verschillend over de aanpak.",
+        "nextNode": "onderzoek"
+      },
+      {
+        "id": "onderzoek",
+        "type": "sources",
+        "spreker": "chaang",
+        "tekst": "Ik wil dat beginners ook echte speeltijd krijgen. De voorkeuren van alle deelnemers zijn nog niet gevraagd. Bekijk de drie bronnen.",
+        "nextNode": "keuze"
+      },
+      {
+        "id": "keuze",
+        "type": "choice",
+        "spreker": "aali",
+        "tekst": "Welk voorstel adviseer jij? Onderbouw je keuze met een bron en houd rekening met beide belangen.",
+        "keuzes": [
+          {
+            "id": "a",
+            "label": "Selecteer op ervaring",
+            "nextNode": "gevolg-a",
+            "gevolgen": [
+              "Kans: Een sterk team is mogelijk.",
+              "Aandachtspunt: beginners krijgen minder speeltijd.",
+              "Nog te onderzoeken: Hoe ervaren beginners en ervaren spelers het toernooi?"
+            ],
+            "feedback": "Leg uit hoe jouw voorstel rekening houdt met AAli én chAAng. Hoe ervaren beginners en ervaren spelers het toernooi?"
+          },
+          {
+            "id": "b",
+            "label": "Verdeel speeltijd gelijk",
+            "nextNode": "gevolg-b",
+            "gevolgen": [
+              "Kans: Iedereen speelt.",
+              "Aandachtspunt: ervaren spelers moeten soms wisselen.",
+              "Nog te onderzoeken: Hoe ervaren beginners en ervaren spelers het toernooi?"
+            ],
+            "feedback": "Leg uit hoe jouw voorstel rekening houdt met AAli én chAAng. Hoe ervaren beginners en ervaren spelers het toernooi?"
+          },
+          {
+            "id": "c",
+            "label": "Maak twee gemengde teams met roulatie",
+            "nextNode": "gevolg-c",
+            "gevolgen": [
+              "Kans: Verschillende niveaus leren samen.",
+              "Aandachtspunt: extra begeleiding nodig.",
+              "Nog te onderzoeken: Hoe ervaren beginners en ervaren spelers het toernooi?"
+            ],
+            "feedback": "Leg uit hoe jouw voorstel rekening houdt met AAli én chAAng. Hoe ervaren beginners en ervaren spelers het toernooi?"
+          },
+          {
+            "id": "eigen",
+            "label": "Stel een eigen oplossing voor",
+            "nextNode": "gevolg-eigen",
+            "gevolgen": [
+              "Kans: beschrijf welke verbetering je verwacht.",
+              "Aandachtspunt: wie kan nadeel ondervinden?",
+              "Nog te onderzoeken: Hoe ervaren beginners en ervaren spelers het toernooi?"
+            ],
+            "feedback": "Onderbouw je eigen oplossing met een bron en bespreek welke voorwaarden nodig zijn."
+          }
+        ]
+      },
+      {
+        "id": "gevolg-a",
+        "type": "outcome",
+        "spreker": "chaang",
+        "nextNode": "reflectie"
+      },
+      {
+        "id": "gevolg-b",
+        "type": "outcome",
+        "spreker": "chaang",
+        "nextNode": "reflectie"
+      },
+      {
+        "id": "gevolg-c",
+        "type": "outcome",
+        "spreker": "chaang",
+        "nextNode": "reflectie"
+      },
+      {
+        "id": "gevolg-eigen",
+        "type": "outcome",
+        "spreker": "chaang",
+        "nextNode": "reflectie"
+      },
+      {
+        "id": "reflectie",
+        "type": "end",
+        "spreker": "klaas",
+        "tekst": "Denk terug aan beide standpunten. Er is ruimte voor verschillende onderbouwde keuzes.",
+        "reflectievragen": [
+          "Hoe maak je een teamafspraak die respectvol is?",
+          "Hoe ervaren beginners en ervaren spelers het toernooi? Leg uit hoe je dat zou onderzoeken."
+        ],
+        "bewijsstuk": "Een onderbouwd voorstel, klassikaal debat, vergelijking en reflectie."
+      }
+    ],
+    "docent": {
+      "stelling": "Kies voorstel A: Selecteer op ervaring.",
+      "voor": "Een sterk team is mogelijk.",
+      "tegen": "Beginners krijgen minder speeltijd.",
+      "rollen": "AAli, chAAng, andere betrokkenen en een gespreksleider"
+    }
+  },
+  {
+    "id": "kooplater-01",
+    "versie": 1,
+    "locatieId": "werk",
+    "niveau": "Mbo 2 · verdieping mogelijk",
+    "titel": "Nu kopen, later betalen?",
+    "dimensie": "Economisch",
+    "toekomstThema": "Maatschappij en werk",
+    "duur": "15–20 min",
+    "leerdoelen": [
+      "De belangen van sAArah en ArmoedAA herkennen",
+      "Feiten, verwachtingen en ontbrekende informatie onderscheiden",
+      "Een keuze beargumenteren binnen economisch",
+      "Na debat opnieuw afwegen en reflecteren"
+    ],
+    "startNode": "situatie",
+    "hints": {
+      "context": "Welke informatie moet zichtbaar zijn voordat iemand bestelt?",
+      "sources": "Hoe controleren we of klanten de voorwaarden begrijpen?",
+      "choice": "Weeg de twee belangen en gebruik ten minste één bron.",
+      "outcome": "Hoe controleren we of klanten de voorwaarden begrijpen?",
+      "end": "Welke informatie moet zichtbaar zijn voordat iemand bestelt?"
+    },
+    "bronnen": [
+      {
+        "id": "bron-1",
+        "titel": "Situatie bij Winkelwijk",
+        "type": "Fictief verslag",
+        "tekst": "Een winkel wil achteraf betalen aanbieden bij online aankopen. Een fictieve koptelefoon kost € 90; bij de proef blijven prijs en betaaltermijn zichtbaar."
+      },
+      {
+        "id": "bron-2",
+        "titel": "Interviews op locatie",
+        "type": "Fictieve getuigenissen",
+        "tekst": "sAArah: “Ik wil kunnen bestellen en later betalen als dat goed uitkomt.” ArmoedAA: “Ik wil voorkomen dat klanten het overzicht over hun uitgaven verliezen.” Dit zijn standpunten en ervaringen, geen bewezen effecten."
+      },
+      {
+        "id": "bron-3",
+        "titel": "Wat weten we nog niet?",
+        "type": "Fictieve onderzoeksnotitie",
+        "tekst": "De winkel weet niet hoeveel klanten moeite hebben met meerdere betaalverzoeken. Hoe controleren we of klanten de voorwaarden begrijpen?"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "situatie",
+        "type": "context",
+        "spreker": "saarah",
+        "tekst": "Een winkel wil achteraf betalen aanbieden bij online aankopen. Een fictieve koptelefoon kost € 90; bij de proef blijven prijs en betaaltermijn zichtbaar. sAArah en ArmoedAA denken verschillend over de aanpak.",
+        "nextNode": "onderzoek"
+      },
+      {
+        "id": "onderzoek",
+        "type": "sources",
+        "spreker": "armoedaa",
+        "tekst": "Ik wil voorkomen dat klanten het overzicht over hun uitgaven verliezen. De winkel weet niet hoeveel klanten moeite hebben met meerdere betaalverzoeken. Bekijk de drie bronnen.",
+        "nextNode": "keuze"
+      },
+      {
+        "id": "keuze",
+        "type": "choice",
+        "spreker": "saarah",
+        "tekst": "Welk voorstel adviseer jij? Onderbouw je keuze met een bron en houd rekening met beide belangen.",
+        "keuzes": [
+          {
+            "id": "a",
+            "label": "Bied achteraf betalen standaard aan",
+            "nextNode": "gevolg-a",
+            "gevolgen": [
+              "Kans: Meer betaalkeuze.",
+              "Aandachtspunt: klanten kunnen verplichtingen over het hoofd zien.",
+              "Nog te onderzoeken: Hoe controleren we of klanten de voorwaarden begrijpen?"
+            ],
+            "feedback": "Leg uit hoe jouw voorstel rekening houdt met sAArah én ArmoedAA. Hoe controleren we of klanten de voorwaarden begrijpen?"
+          },
+          {
+            "id": "b",
+            "label": "Bied alleen direct betalen aan",
+            "nextNode": "gevolg-b",
+            "gevolgen": [
+              "Kans: Bedrag is meteen duidelijk.",
+              "Aandachtspunt: minder flexibiliteit voor klanten.",
+              "Nog te onderzoeken: Hoe controleren we of klanten de voorwaarden begrijpen?"
+            ],
+            "feedback": "Leg uit hoe jouw voorstel rekening houdt met sAArah én ArmoedAA. Hoe controleren we of klanten de voorwaarden begrijpen?"
+          },
+          {
+            "id": "c",
+            "label": "Bied achteraf betalen met duidelijke vrijwillige limieten",
+            "nextNode": "gevolg-c",
+            "gevolgen": [
+              "Kans: Meer keuze met overzicht.",
+              "Aandachtspunt: goede uitleg en controle nodig.",
+              "Nog te onderzoeken: Hoe controleren we of klanten de voorwaarden begrijpen?"
+            ],
+            "feedback": "Leg uit hoe jouw voorstel rekening houdt met sAArah én ArmoedAA. Hoe controleren we of klanten de voorwaarden begrijpen?"
+          },
+          {
+            "id": "eigen",
+            "label": "Stel een eigen oplossing voor",
+            "nextNode": "gevolg-eigen",
+            "gevolgen": [
+              "Kans: beschrijf welke verbetering je verwacht.",
+              "Aandachtspunt: wie kan nadeel ondervinden?",
+              "Nog te onderzoeken: Hoe controleren we of klanten de voorwaarden begrijpen?"
+            ],
+            "feedback": "Onderbouw je eigen oplossing met een bron en bespreek welke voorwaarden nodig zijn."
+          }
+        ]
+      },
+      {
+        "id": "gevolg-a",
+        "type": "outcome",
+        "spreker": "armoedaa",
+        "nextNode": "reflectie"
+      },
+      {
+        "id": "gevolg-b",
+        "type": "outcome",
+        "spreker": "armoedaa",
+        "nextNode": "reflectie"
+      },
+      {
+        "id": "gevolg-c",
+        "type": "outcome",
+        "spreker": "armoedaa",
+        "nextNode": "reflectie"
+      },
+      {
+        "id": "gevolg-eigen",
+        "type": "outcome",
+        "spreker": "armoedaa",
+        "nextNode": "reflectie"
+      },
+      {
+        "id": "reflectie",
+        "type": "end",
+        "spreker": "klaas",
+        "tekst": "Denk terug aan beide standpunten. Er is ruimte voor verschillende onderbouwde keuzes.",
+        "reflectievragen": [
+          "Welke informatie moet zichtbaar zijn voordat iemand bestelt?",
+          "Hoe controleren we of klanten de voorwaarden begrijpen? Leg uit hoe je dat zou onderzoeken."
+        ],
+        "bewijsstuk": "Een onderbouwd voorstel, klassikaal debat, vergelijking en reflectie."
+      }
+    ],
+    "docent": {
+      "stelling": "Kies voorstel A: Bied achteraf betalen standaard aan.",
+      "voor": "Meer betaalkeuze.",
+      "tegen": "Klanten kunnen verplichtingen over het hoofd zien.",
+      "rollen": "sAArah, ArmoedAA, andere betrokkenen en een gespreksleider"
+    }
+  },
+  {
+    "id": "mantelzorg-01",
+    "versie": 1,
+    "locatieId": "zorg",
+    "niveau": "Mbo 2 · verdieping mogelijk",
+    "titel": "Tijd voor jezelf én een ander",
+    "dimensie": "Vitaal burgerschap",
+    "toekomstThema": "Individu en groep",
+    "duur": "15–20 min",
+    "leerdoelen": [
+      "De belangen van MantelzorgAA en OomAA herkennen",
+      "Feiten, verwachtingen en ontbrekende informatie onderscheiden",
+      "Een keuze beargumenteren binnen vitaal burgerschap",
+      "Na debat opnieuw afwegen en reflecteren"
+    ],
+    "startNode": "situatie",
+    "hints": {
+      "context": "Hoe bespreek je grenzen zonder iemand in de steek te laten?",
+      "sources": "Hoeveel hulp is haalbaar zonder overbelasting?",
+      "choice": "Weeg de twee belangen en gebruik ten minste één bron.",
+      "outcome": "Hoeveel hulp is haalbaar zonder overbelasting?",
+      "end": "Hoe bespreek je grenzen zonder iemand in de steek te laten?"
+    },
+    "bronnen": [
+      {
+        "id": "bron-1",
+        "titel": "Situatie bij Gezondheidscentrum",
+        "type": "Fictief verslag",
+        "tekst": "Een buurtgroep wil een wekelijkse ondersteuningsdienst organiseren. Vijf vrijwilligers willen helpen; sommige vrijwilligers hebben ook werk of school."
+      },
+      {
+        "id": "bron-2",
+        "titel": "Interviews op locatie",
+        "type": "Fictieve getuigenissen",
+        "tekst": "MantelzorgAA: “Ik help graag, maar wil ook genoeg rust en tijd voor mijn afspraken.” OomAA: “Ik wil weten op wie ik kan rekenen als ik hulp nodig heb.” Dit zijn standpunten en ervaringen, geen bewezen effecten."
+      },
+      {
+        "id": "bron-3",
+        "titel": "Wat weten we nog niet?",
+        "type": "Fictieve onderzoeksnotitie",
+        "tekst": "Nog onbekend is hoeveel hulpvragen er elke week zijn. Hoeveel hulp is haalbaar zonder overbelasting?"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "situatie",
+        "type": "context",
+        "spreker": "mantelzorgaa",
+        "tekst": "Een buurtgroep wil een wekelijkse ondersteuningsdienst organiseren. Vijf vrijwilligers willen helpen; sommige vrijwilligers hebben ook werk of school. MantelzorgAA en OomAA denken verschillend over de aanpak.",
+        "nextNode": "onderzoek"
+      },
+      {
+        "id": "onderzoek",
+        "type": "sources",
+        "spreker": "oomaa",
+        "tekst": "Ik wil weten op wie ik kan rekenen als ik hulp nodig heb. Nog onbekend is hoeveel hulpvragen er elke week zijn. Bekijk de drie bronnen.",
+        "nextNode": "keuze"
+      },
+      {
+        "id": "keuze",
+        "type": "choice",
+        "spreker": "mantelzorgaa",
+        "tekst": "Welk voorstel adviseer jij? Onderbouw je keuze met een bron en houd rekening met beide belangen.",
+        "keuzes": [
+          {
+            "id": "a",
+            "label": "Maak vaste vrijwillige diensten",
+            "nextNode": "gevolg-a",
+            "gevolgen": [
+              "Kans: Meer voorspelbaarheid.",
+              "Aandachtspunt: minder ruimte voor onverwachte afspraken.",
+              "Nog te onderzoeken: Hoeveel hulp is haalbaar zonder overbelasting?"
+            ],
+            "feedback": "Leg uit hoe jouw voorstel rekening houdt met MantelzorgAA én OomAA. Hoeveel hulp is haalbaar zonder overbelasting?"
+          },
+          {
+            "id": "b",
+            "label": "Laat vrijwilligers zelf losse taken kiezen",
+            "nextNode": "gevolg-b",
+            "gevolgen": [
+              "Kans: Meer vrijheid.",
+              "Aandachtspunt: sommige taken blijven mogelijk open.",
+              "Nog te onderzoeken: Hoeveel hulp is haalbaar zonder overbelasting?"
+            ],
+            "feedback": "Leg uit hoe jouw voorstel rekening houdt met MantelzorgAA én OomAA. Hoeveel hulp is haalbaar zonder overbelasting?"
+          },
+          {
+            "id": "c",
+            "label": "Maak een rooster met achtervang",
+            "nextNode": "gevolg-c",
+            "gevolgen": [
+              "Kans: Hulp kan doorgaan bij uitval.",
+              "Aandachtspunt: afstemming is nodig.",
+              "Nog te onderzoeken: Hoeveel hulp is haalbaar zonder overbelasting?"
+            ],
+            "feedback": "Leg uit hoe jouw voorstel rekening houdt met MantelzorgAA én OomAA. Hoeveel hulp is haalbaar zonder overbelasting?"
+          },
+          {
+            "id": "eigen",
+            "label": "Stel een eigen oplossing voor",
+            "nextNode": "gevolg-eigen",
+            "gevolgen": [
+              "Kans: beschrijf welke verbetering je verwacht.",
+              "Aandachtspunt: wie kan nadeel ondervinden?",
+              "Nog te onderzoeken: Hoeveel hulp is haalbaar zonder overbelasting?"
+            ],
+            "feedback": "Onderbouw je eigen oplossing met een bron en bespreek welke voorwaarden nodig zijn."
+          }
+        ]
+      },
+      {
+        "id": "gevolg-a",
+        "type": "outcome",
+        "spreker": "oomaa",
+        "nextNode": "reflectie"
+      },
+      {
+        "id": "gevolg-b",
+        "type": "outcome",
+        "spreker": "oomaa",
+        "nextNode": "reflectie"
+      },
+      {
+        "id": "gevolg-c",
+        "type": "outcome",
+        "spreker": "oomaa",
+        "nextNode": "reflectie"
+      },
+      {
+        "id": "gevolg-eigen",
+        "type": "outcome",
+        "spreker": "oomaa",
+        "nextNode": "reflectie"
+      },
+      {
+        "id": "reflectie",
+        "type": "end",
+        "spreker": "klaas",
+        "tekst": "Denk terug aan beide standpunten. Er is ruimte voor verschillende onderbouwde keuzes.",
+        "reflectievragen": [
+          "Hoe bespreek je grenzen zonder iemand in de steek te laten?",
+          "Hoeveel hulp is haalbaar zonder overbelasting? Leg uit hoe je dat zou onderzoeken."
+        ],
+        "bewijsstuk": "Een onderbouwd voorstel, klassikaal debat, vergelijking en reflectie."
+      }
+    ],
+    "docent": {
+      "stelling": "Kies voorstel A: Maak vaste vrijwillige diensten.",
+      "voor": "Meer voorspelbaarheid.",
+      "tegen": "Minder ruimte voor onverwachte afspraken.",
+      "rollen": "MantelzorgAA, OomAA, andere betrokkenen en een gespreksleider"
+    }
+  },
+  {
+    "id": "demonstratie-01",
+    "versie": 1,
+    "locatieId": "bestuur",
+    "niveau": "Mbo 2 · verdieping mogelijk",
+    "titel": "Ruimte voor een demonstratie",
+    "dimensie": "Politiek-juridisch",
+    "toekomstThema": "Macht en besluitvorming",
+    "duur": "15–20 min",
+    "leerdoelen": [
+      "De belangen van ActivistAA en AgAAnt herkennen",
+      "Feiten, verwachtingen en ontbrekende informatie onderscheiden",
+      "Een keuze beargumenteren binnen politiek-juridisch",
+      "Na debat opnieuw afwegen en reflecteren"
+    ],
+    "startNode": "situatie",
+    "hints": {
+      "context": "Waarom telt ook het standpunt van mensen die het oneens zijn?",
+      "sources": "Welke informatie is nodig voor een passend plan?",
+      "choice": "Weeg de twee belangen en gebruik ten minste één bron.",
+      "outcome": "Welke informatie is nodig voor een passend plan?",
+      "end": "Waarom telt ook het standpunt van mensen die het oneens zijn?"
+    },
+    "bronnen": [
+      {
+        "id": "bron-1",
+        "titel": "Situatie bij Gemeenteplein",
+        "type": "Fictief verslag",
+        "tekst": "Een groep wil op het plein aandacht vragen voor schone lucht. Op dezelfde middag verwacht de stad bezoekers voor de markt."
+      },
+      {
+        "id": "bron-2",
+        "titel": "Interviews op locatie",
+        "type": "Fictieve getuigenissen",
+        "tekst": "ActivistAA: “Ik wil zichtbaar mijn mening laten horen op het plein.” AgAAnt: “Ik wil dat bezoekers, demonstranten en hulpdiensten veilig gebruik kunnen maken van de ruimte.” Dit zijn standpunten en ervaringen, geen bewezen effecten."
+      },
+      {
+        "id": "bron-3",
+        "titel": "Wat weten we nog niet?",
+        "type": "Fictieve onderzoeksnotitie",
+        "tekst": "Nog onbekend zijn het aantal deelnemers en de behoeften van bezoekers. Welke informatie is nodig voor een passend plan?"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "situatie",
+        "type": "context",
+        "spreker": "activistaa",
+        "tekst": "Een groep wil op het plein aandacht vragen voor schone lucht. Op dezelfde middag verwacht de stad bezoekers voor de markt. ActivistAA en AgAAnt denken verschillend over de aanpak.",
+        "nextNode": "onderzoek"
+      },
+      {
+        "id": "onderzoek",
+        "type": "sources",
+        "spreker": "agent",
+        "tekst": "Ik wil dat bezoekers, demonstranten en hulpdiensten veilig gebruik kunnen maken van de ruimte. Nog onbekend zijn het aantal deelnemers en de behoeften van bezoekers. Bekijk de drie bronnen.",
+        "nextNode": "keuze"
+      },
+      {
+        "id": "keuze",
+        "type": "choice",
+        "spreker": "activistaa",
+        "tekst": "Welk voorstel adviseer jij? Onderbouw je keuze met een bron en houd rekening met beide belangen.",
+        "keuzes": [
+          {
+            "id": "a",
+            "label": "Onderzoek gebruik van het plein met passende afspraken",
+            "nextNode": "gevolg-a",
+            "gevolgen": [
+              "Kans: De boodschap blijft zichtbaar.",
+              "Aandachtspunt: gezamenlijke planning nodig.",
+              "Nog te onderzoeken: Welke informatie is nodig voor een passend plan?"
+            ],
+            "feedback": "Leg uit hoe jouw voorstel rekening houdt met ActivistAA én AgAAnt. Welke informatie is nodig voor een passend plan?"
+          },
+          {
+            "id": "b",
+            "label": "Onderzoek een andere gelijkwaardige locatie",
+            "nextNode": "gevolg-b",
+            "gevolgen": [
+              "Kans: Meer ruimte op het plein.",
+              "Aandachtspunt: ander bereik voor de boodschap.",
+              "Nog te onderzoeken: Welke informatie is nodig voor een passend plan?"
+            ],
+            "feedback": "Leg uit hoe jouw voorstel rekening houdt met ActivistAA én AgAAnt. Welke informatie is nodig voor een passend plan?"
+          },
+          {
+            "id": "c",
+            "label": "Overleg met alle betrokkenen over tijd en ruimte",
+            "nextNode": "gevolg-c",
+            "gevolgen": [
+              "Kans: Meerdere belangen krijgen aandacht.",
+              "Aandachtspunt: kost voorbereiding.",
+              "Nog te onderzoeken: Welke informatie is nodig voor een passend plan?"
+            ],
+            "feedback": "Leg uit hoe jouw voorstel rekening houdt met ActivistAA én AgAAnt. Welke informatie is nodig voor een passend plan?"
+          },
+          {
+            "id": "eigen",
+            "label": "Stel een eigen oplossing voor",
+            "nextNode": "gevolg-eigen",
+            "gevolgen": [
+              "Kans: beschrijf welke verbetering je verwacht.",
+              "Aandachtspunt: wie kan nadeel ondervinden?",
+              "Nog te onderzoeken: Welke informatie is nodig voor een passend plan?"
+            ],
+            "feedback": "Onderbouw je eigen oplossing met een bron en bespreek welke voorwaarden nodig zijn."
+          }
+        ]
+      },
+      {
+        "id": "gevolg-a",
+        "type": "outcome",
+        "spreker": "agent",
+        "nextNode": "reflectie"
+      },
+      {
+        "id": "gevolg-b",
+        "type": "outcome",
+        "spreker": "agent",
+        "nextNode": "reflectie"
+      },
+      {
+        "id": "gevolg-c",
+        "type": "outcome",
+        "spreker": "agent",
+        "nextNode": "reflectie"
+      },
+      {
+        "id": "gevolg-eigen",
+        "type": "outcome",
+        "spreker": "agent",
+        "nextNode": "reflectie"
+      },
+      {
+        "id": "reflectie",
+        "type": "end",
+        "spreker": "klaas",
+        "tekst": "Denk terug aan beide standpunten. Er is ruimte voor verschillende onderbouwde keuzes.",
+        "reflectievragen": [
+          "Waarom telt ook het standpunt van mensen die het oneens zijn?",
+          "Welke informatie is nodig voor een passend plan? Leg uit hoe je dat zou onderzoeken."
+        ],
+        "bewijsstuk": "Een onderbouwd voorstel, klassikaal debat, vergelijking en reflectie."
+      }
+    ],
+    "docent": {
+      "stelling": "Kies voorstel A: Onderzoek gebruik van het plein met passende afspraken.",
+      "voor": "De boodschap blijft zichtbaar.",
+      "tegen": "Gezamenlijke planning nodig.",
+      "rollen": "ActivistAA, AgAAnt, andere betrokkenen en een gespreksleider"
+    }
+  },
+  {
+    "id": "begrijpelijk-01",
+    "versie": 1,
+    "locatieId": "media",
+    "niveau": "Mbo 2 · verdieping mogelijk",
+    "titel": "Nieuws dat iedereen begrijpt",
+    "dimensie": "Sociaal-maatschappelijk",
+    "toekomstThema": "Individu en groep",
+    "duur": "15–20 min",
+    "leerdoelen": [
+      "De belangen van DyslexiAA en sAAm herkennen",
+      "Feiten, verwachtingen en ontbrekende informatie onderscheiden",
+      "Een keuze beargumenteren binnen sociaal-maatschappelijk",
+      "Na debat opnieuw afwegen en reflecteren"
+    ],
+    "startNode": "situatie",
+    "hints": {
+      "context": "Welke informatie mag niet wegvallen bij het vereenvoudigen?",
+      "sources": "Hoe testen we de begrijpelijkheid bij verschillende lezers?",
+      "choice": "Weeg de twee belangen en gebruik ten minste één bron.",
+      "outcome": "Hoe testen we de begrijpelijkheid bij verschillende lezers?",
+      "end": "Welke informatie mag niet wegvallen bij het vereenvoudigen?"
+    },
+    "bronnen": [
+      {
+        "id": "bron-1",
+        "titel": "Situatie bij Nieuwsredactie",
+        "type": "Fictief verslag",
+        "tekst": "De krant wil een belangrijk buurtbericht publiceren. De oorspronkelijke tekst telt 540 woorden en bevat vaktaal."
+      },
+      {
+        "id": "bron-2",
+        "titel": "Interviews op locatie",
+        "type": "Fictieve getuigenissen",
+        "tekst": "DyslexiAA: “Ik wil korte duidelijke zinnen en een overzicht van de hoofdpunten.” sAAm: “Ik wil ook dat belangrijke details en verschillende talen niet vergeten worden.” Dit zijn standpunten en ervaringen, geen bewezen effecten."
+      },
+      {
+        "id": "bron-3",
+        "titel": "Wat weten we nog niet?",
+        "type": "Fictieve onderzoeksnotitie",
+        "tekst": "De redactie heeft nog niet getest wat lezers daadwerkelijk begrijpen. Hoe testen we de begrijpelijkheid bij verschillende lezers?"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "situatie",
+        "type": "context",
+        "spreker": "dyslexiaa",
+        "tekst": "De krant wil een belangrijk buurtbericht publiceren. De oorspronkelijke tekst telt 540 woorden en bevat vaktaal. DyslexiAA en sAAm denken verschillend over de aanpak.",
+        "nextNode": "onderzoek"
+      },
+      {
+        "id": "onderzoek",
+        "type": "sources",
+        "spreker": "saam",
+        "tekst": "Ik wil ook dat belangrijke details en verschillende talen niet vergeten worden. De redactie heeft nog niet getest wat lezers daadwerkelijk begrijpen. Bekijk de drie bronnen.",
+        "nextNode": "keuze"
+      },
+      {
+        "id": "keuze",
+        "type": "choice",
+        "spreker": "dyslexiaa",
+        "tekst": "Welk voorstel adviseer jij? Onderbouw je keuze met een bron en houd rekening met beide belangen.",
+        "keuzes": [
+          {
+            "id": "a",
+            "label": "Publiceer een kort helder bericht",
+            "nextNode": "gevolg-a",
+            "gevolgen": [
+              "Kans: Sneller te lezen.",
+              "Aandachtspunt: details kunnen ontbreken.",
+              "Nog te onderzoeken: Hoe testen we de begrijpelijkheid bij verschillende lezers?"
+            ],
+            "feedback": "Leg uit hoe jouw voorstel rekening houdt met DyslexiAA én sAAm. Hoe testen we de begrijpelijkheid bij verschillende lezers?"
+          },
+          {
+            "id": "b",
+            "label": "Publiceer alleen de volledige tekst",
+            "nextNode": "gevolg-b",
+            "gevolgen": [
+              "Kans: Alle informatie blijft zichtbaar.",
+              "Aandachtspunt: sommige lezers haken af.",
+              "Nog te onderzoeken: Hoe testen we de begrijpelijkheid bij verschillende lezers?"
+            ],
+            "feedback": "Leg uit hoe jouw voorstel rekening houdt met DyslexiAA én sAAm. Hoe testen we de begrijpelijkheid bij verschillende lezers?"
+          },
+          {
+            "id": "c",
+            "label": "Bied een samenvatting met de volledige tekst en audio",
+            "nextNode": "gevolg-c",
+            "gevolgen": [
+              "Kans: Meer manieren om te lezen.",
+              "Aandachtspunt: redactie moet extra controleren.",
+              "Nog te onderzoeken: Hoe testen we de begrijpelijkheid bij verschillende lezers?"
+            ],
+            "feedback": "Leg uit hoe jouw voorstel rekening houdt met DyslexiAA én sAAm. Hoe testen we de begrijpelijkheid bij verschillende lezers?"
+          },
+          {
+            "id": "eigen",
+            "label": "Stel een eigen oplossing voor",
+            "nextNode": "gevolg-eigen",
+            "gevolgen": [
+              "Kans: beschrijf welke verbetering je verwacht.",
+              "Aandachtspunt: wie kan nadeel ondervinden?",
+              "Nog te onderzoeken: Hoe testen we de begrijpelijkheid bij verschillende lezers?"
+            ],
+            "feedback": "Onderbouw je eigen oplossing met een bron en bespreek welke voorwaarden nodig zijn."
+          }
+        ]
+      },
+      {
+        "id": "gevolg-a",
+        "type": "outcome",
+        "spreker": "saam",
+        "nextNode": "reflectie"
+      },
+      {
+        "id": "gevolg-b",
+        "type": "outcome",
+        "spreker": "saam",
+        "nextNode": "reflectie"
+      },
+      {
+        "id": "gevolg-c",
+        "type": "outcome",
+        "spreker": "saam",
+        "nextNode": "reflectie"
+      },
+      {
+        "id": "gevolg-eigen",
+        "type": "outcome",
+        "spreker": "saam",
+        "nextNode": "reflectie"
+      },
+      {
+        "id": "reflectie",
+        "type": "end",
+        "spreker": "klaas",
+        "tekst": "Denk terug aan beide standpunten. Er is ruimte voor verschillende onderbouwde keuzes.",
+        "reflectievragen": [
+          "Welke informatie mag niet wegvallen bij het vereenvoudigen?",
+          "Hoe testen we de begrijpelijkheid bij verschillende lezers? Leg uit hoe je dat zou onderzoeken."
+        ],
+        "bewijsstuk": "Een onderbouwd voorstel, klassikaal debat, vergelijking en reflectie."
+      }
+    ],
+    "docent": {
+      "stelling": "Kies voorstel A: Publiceer een kort helder bericht.",
+      "voor": "Sneller te lezen.",
+      "tegen": "Details kunnen ontbreken.",
+      "rollen": "DyslexiAA, sAAm, andere betrokkenen en een gespreksleider"
+    }
+  },
+  {
+    "id": "servicedesk-01",
+    "versie": 1,
+    "locatieId": "werk",
+    "niveau": "Mbo 2 · verdieping mogelijk",
+    "titel": "Een chatbot bij de servicedesk",
+    "dimensie": "Economisch",
+    "toekomstThema": "Maatschappij en werk",
+    "duur": "15–20 min",
+    "leerdoelen": [
+      "De belangen van AAdrie en sAArtje herkennen",
+      "Feiten, verwachtingen en ontbrekende informatie onderscheiden",
+      "Een keuze beargumenteren binnen economisch",
+      "Na debat opnieuw afwegen en reflecteren"
+    ],
+    "startNode": "situatie",
+    "hints": {
+      "context": "Welke afspraak beschermt klanten en medewerkers?",
+      "sources": "Hoe meten we de kwaliteit én wachttijd?",
+      "choice": "Weeg de twee belangen en gebruik ten minste één bron.",
+      "outcome": "Hoe meten we de kwaliteit én wachttijd?",
+      "end": "Welke afspraak beschermt klanten en medewerkers?"
+    },
+    "bronnen": [
+      {
+        "id": "bron-1",
+        "titel": "Situatie bij Werkcentrum, servicedesk",
+        "type": "Fictief verslag",
+        "tekst": "Een fictieve servicedesk ontvangt honderd vragen per week. Veertig vragen lijken op eerdere eenvoudige vragen; complexe vragen vragen vaak maatwerk."
+      },
+      {
+        "id": "bron-2",
+        "titel": "Interviews op locatie",
+        "type": "Fictieve getuigenissen",
+        "tekst": "AAdrie: “Ik wil dat simpele vragen snel worden beantwoord, ook buiten kantooruren.” sAArtje: “Ik wil dat klanten makkelijk een medewerker kunnen spreken als het systeem niet helpt.” Dit zijn standpunten en ervaringen, geen bewezen effecten."
+      },
+      {
+        "id": "bron-3",
+        "titel": "Wat weten we nog niet?",
+        "type": "Fictieve onderzoeksnotitie",
+        "tekst": "De kwaliteit van automatische antwoorden is nog niet getest. Hoe meten we de kwaliteit én wachttijd?"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "situatie",
+        "type": "context",
+        "spreker": "aadrie",
+        "tekst": "Een fictieve servicedesk ontvangt honderd vragen per week. Veertig vragen lijken op eerdere eenvoudige vragen; complexe vragen vragen vaak maatwerk. AAdrie en sAArtje denken verschillend over de aanpak.",
+        "nextNode": "onderzoek"
+      },
+      {
+        "id": "onderzoek",
+        "type": "sources",
+        "spreker": "saartje",
+        "tekst": "Ik wil dat klanten makkelijk een medewerker kunnen spreken als het systeem niet helpt. De kwaliteit van automatische antwoorden is nog niet getest. Bekijk de drie bronnen.",
+        "nextNode": "keuze"
+      },
+      {
+        "id": "keuze",
+        "type": "choice",
+        "spreker": "aadrie",
+        "tekst": "Welk voorstel adviseer jij? Onderbouw je keuze met een bron en houd rekening met beide belangen.",
+        "keuzes": [
+          {
+            "id": "a",
+            "label": "Start een beperkte chatbotproef",
+            "nextNode": "gevolg-a",
+            "gevolgen": [
+              "Kans: Eenvoudige vragen kunnen sneller gaan.",
+              "Aandachtspunt: fouten moeten worden opgemerkt.",
+              "Nog te onderzoeken: Hoe meten we de kwaliteit én wachttijd?"
+            ],
+            "feedback": "Leg uit hoe jouw voorstel rekening houdt met AAdrie én sAArtje. Hoe meten we de kwaliteit én wachttijd?"
+          },
+          {
+            "id": "b",
+            "label": "Houd alle vragen bij medewerkers",
+            "nextNode": "gevolg-b",
+            "gevolgen": [
+              "Kans: Persoonlijk contact blijft.",
+              "Aandachtspunt: wachttijd en werkdruk kunnen hoger zijn.",
+              "Nog te onderzoeken: Hoe meten we de kwaliteit én wachttijd?"
+            ],
+            "feedback": "Leg uit hoe jouw voorstel rekening houdt met AAdrie én sAArtje. Hoe meten we de kwaliteit én wachttijd?"
+          },
+          {
+            "id": "c",
+            "label": "Combineer chatbot en directe menselijke overname",
+            "nextNode": "gevolg-c",
+            "gevolgen": [
+              "Kans: Meer bereikbaarheid.",
+              "Aandachtspunt: overdracht en opleiding kosten tijd.",
+              "Nog te onderzoeken: Hoe meten we de kwaliteit én wachttijd?"
+            ],
+            "feedback": "Leg uit hoe jouw voorstel rekening houdt met AAdrie én sAArtje. Hoe meten we de kwaliteit én wachttijd?"
+          },
+          {
+            "id": "eigen",
+            "label": "Stel een eigen oplossing voor",
+            "nextNode": "gevolg-eigen",
+            "gevolgen": [
+              "Kans: beschrijf welke verbetering je verwacht.",
+              "Aandachtspunt: wie kan nadeel ondervinden?",
+              "Nog te onderzoeken: Hoe meten we de kwaliteit én wachttijd?"
+            ],
+            "feedback": "Onderbouw je eigen oplossing met een bron en bespreek welke voorwaarden nodig zijn."
+          }
+        ]
+      },
+      {
+        "id": "gevolg-a",
+        "type": "outcome",
+        "spreker": "saartje",
+        "nextNode": "reflectie"
+      },
+      {
+        "id": "gevolg-b",
+        "type": "outcome",
+        "spreker": "saartje",
+        "nextNode": "reflectie"
+      },
+      {
+        "id": "gevolg-c",
+        "type": "outcome",
+        "spreker": "saartje",
+        "nextNode": "reflectie"
+      },
+      {
+        "id": "gevolg-eigen",
+        "type": "outcome",
+        "spreker": "saartje",
+        "nextNode": "reflectie"
+      },
+      {
+        "id": "reflectie",
+        "type": "end",
+        "spreker": "klaas",
+        "tekst": "Denk terug aan beide standpunten. Er is ruimte voor verschillende onderbouwde keuzes.",
+        "reflectievragen": [
+          "Welke afspraak beschermt klanten en medewerkers?",
+          "Hoe meten we de kwaliteit én wachttijd? Leg uit hoe je dat zou onderzoeken."
+        ],
+        "bewijsstuk": "Een onderbouwd voorstel, klassikaal debat, vergelijking en reflectie."
+      }
+    ],
+    "docent": {
+      "stelling": "Kies voorstel A: Start een beperkte chatbotproef.",
+      "voor": "Eenvoudige vragen kunnen sneller gaan.",
+      "tegen": "Fouten moeten worden opgemerkt.",
+      "rollen": "AAdrie, sAArtje, andere betrokkenen en een gespreksleider"
+    }
+  },
+  {
+    "id": "rust-01",
+    "versie": 1,
+    "locatieId": "zorg",
+    "niveau": "Mbo 2 · verdieping mogelijk",
+    "titel": "Rust of reuring in de ontmoetingsruimte?",
+    "dimensie": "Vitaal burgerschap",
+    "toekomstThema": "Individu en groep",
+    "duur": "15–20 min",
+    "leerdoelen": [
+      "De belangen van AutistAA en AAdhd herkennen",
+      "Feiten, verwachtingen en ontbrekende informatie onderscheiden",
+      "Een keuze beargumenteren binnen vitaal burgerschap",
+      "Na debat opnieuw afwegen en reflecteren"
+    ],
+    "startNode": "situatie",
+    "hints": {
+      "context": "Hoe help je iemand mee te doen zonder zelf iets over die persoon in te vullen?",
+      "sources": "Hoe vragen we alle bezoekers naar behoeften zonder etiketten?",
+      "choice": "Weeg de twee belangen en gebruik ten minste één bron.",
+      "outcome": "Hoe vragen we alle bezoekers naar behoeften zonder etiketten?",
+      "end": "Hoe help je iemand mee te doen zonder zelf iets over die persoon in te vullen?"
+    },
+    "bronnen": [
+      {
+        "id": "bron-1",
+        "titel": "Situatie bij Ontmoetingsruimte",
+        "type": "Fictief verslag",
+        "tekst": "De jongerenruimte is open voor lezen, praten en spelen. Er is één grote zaal en een kleine aparte ruimte beschikbaar."
+      },
+      {
+        "id": "bron-2",
+        "titel": "Interviews op locatie",
+        "type": "Fictieve getuigenissen",
+        "tekst": "AutistAA: “Ik wil een rustige plek kunnen kiezen als de zaal druk is.” AAdhd: “Ik wil graag samen iets actiefs doen en ruimte hebben om te bewegen.” Dit zijn standpunten en ervaringen, geen bewezen effecten."
+      },
+      {
+        "id": "bron-3",
+        "titel": "Wat weten we nog niet?",
+        "type": "Fictieve onderzoeksnotitie",
+        "tekst": "Nog onbekend is welke momenten en ruimtes deelnemers het liefst gebruiken. Hoe vragen we alle bezoekers naar behoeften zonder etiketten?"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "situatie",
+        "type": "context",
+        "spreker": "autistaa",
+        "tekst": "De jongerenruimte is open voor lezen, praten en spelen. Er is één grote zaal en een kleine aparte ruimte beschikbaar. AutistAA en AAdhd denken verschillend over de aanpak.",
+        "nextNode": "onderzoek"
+      },
+      {
+        "id": "onderzoek",
+        "type": "sources",
+        "spreker": "aadhd",
+        "tekst": "Ik wil graag samen iets actiefs doen en ruimte hebben om te bewegen. Nog onbekend is welke momenten en ruimtes deelnemers het liefst gebruiken. Bekijk de drie bronnen.",
+        "nextNode": "keuze"
+      },
+      {
+        "id": "keuze",
+        "type": "choice",
+        "spreker": "autistaa",
+        "tekst": "Welk voorstel adviseer jij? Onderbouw je keuze met een bron en houd rekening met beide belangen.",
+        "keuzes": [
+          {
+            "id": "a",
+            "label": "Maak vaste rustige tijden",
+            "nextNode": "gevolg-a",
+            "gevolgen": [
+              "Kans: Rust is voorspelbaar.",
+              "Aandachtspunt: spontane activiteiten zijn beperkter.",
+              "Nog te onderzoeken: Hoe vragen we alle bezoekers naar behoeften zonder etiketten?"
+            ],
+            "feedback": "Leg uit hoe jouw voorstel rekening houdt met AutistAA én AAdhd. Hoe vragen we alle bezoekers naar behoeften zonder etiketten?"
+          },
+          {
+            "id": "b",
+            "label": "Laat bezoekers samen afspraken maken per activiteit",
+            "nextNode": "gevolg-b",
+            "gevolgen": [
+              "Kans: Flexibel.",
+              "Aandachtspunt: onduidelijkheid kan ontstaan.",
+              "Nog te onderzoeken: Hoe vragen we alle bezoekers naar behoeften zonder etiketten?"
+            ],
+            "feedback": "Leg uit hoe jouw voorstel rekening houdt met AutistAA én AAdhd. Hoe vragen we alle bezoekers naar behoeften zonder etiketten?"
+          },
+          {
+            "id": "c",
+            "label": "Richt een rustige zone en actieve zone in",
+            "nextNode": "gevolg-c",
+            "gevolgen": [
+              "Kans: Meer keuze.",
+              "Aandachtspunt: ruimte en duidelijke regels nodig.",
+              "Nog te onderzoeken: Hoe vragen we alle bezoekers naar behoeften zonder etiketten?"
+            ],
+            "feedback": "Leg uit hoe jouw voorstel rekening houdt met AutistAA én AAdhd. Hoe vragen we alle bezoekers naar behoeften zonder etiketten?"
+          },
+          {
+            "id": "eigen",
+            "label": "Stel een eigen oplossing voor",
+            "nextNode": "gevolg-eigen",
+            "gevolgen": [
+              "Kans: beschrijf welke verbetering je verwacht.",
+              "Aandachtspunt: wie kan nadeel ondervinden?",
+              "Nog te onderzoeken: Hoe vragen we alle bezoekers naar behoeften zonder etiketten?"
+            ],
+            "feedback": "Onderbouw je eigen oplossing met een bron en bespreek welke voorwaarden nodig zijn."
+          }
+        ]
+      },
+      {
+        "id": "gevolg-a",
+        "type": "outcome",
+        "spreker": "aadhd",
+        "nextNode": "reflectie"
+      },
+      {
+        "id": "gevolg-b",
+        "type": "outcome",
+        "spreker": "aadhd",
+        "nextNode": "reflectie"
+      },
+      {
+        "id": "gevolg-c",
+        "type": "outcome",
+        "spreker": "aadhd",
+        "nextNode": "reflectie"
+      },
+      {
+        "id": "gevolg-eigen",
+        "type": "outcome",
+        "spreker": "aadhd",
+        "nextNode": "reflectie"
+      },
+      {
+        "id": "reflectie",
+        "type": "end",
+        "spreker": "klaas",
+        "tekst": "Denk terug aan beide standpunten. Er is ruimte voor verschillende onderbouwde keuzes.",
+        "reflectievragen": [
+          "Hoe help je iemand mee te doen zonder zelf iets over die persoon in te vullen?",
+          "Hoe vragen we alle bezoekers naar behoeften zonder etiketten? Leg uit hoe je dat zou onderzoeken."
+        ],
+        "bewijsstuk": "Een onderbouwd voorstel, klassikaal debat, vergelijking en reflectie."
+      }
+    ],
+    "docent": {
+      "stelling": "Kies voorstel A: Maak vaste rustige tijden.",
+      "voor": "Rust is voorspelbaar.",
+      "tegen": "Spontane activiteiten zijn beperkter.",
+      "rollen": "AutistAA, AAdhd, andere betrokkenen en een gespreksleider"
+    }
+  },
+  {
+    "id": "loket-01",
+    "versie": 1,
+    "locatieId": "bestuur",
+    "niveau": "Mbo 2 · verdieping mogelijk",
+    "titel": "Een gemeente die digitaal bereikbaar is",
+    "dimensie": "Politiek-juridisch",
+    "toekomstThema": "Macht en besluitvorming",
+    "duur": "15–20 min",
+    "leerdoelen": [
+      "De belangen van BraAIlle en OopAA herkennen",
+      "Feiten, verwachtingen en ontbrekende informatie onderscheiden",
+      "Een keuze beargumenteren binnen politiek-juridisch",
+      "Na debat opnieuw afwegen en reflecteren"
+    ],
+    "startNode": "situatie",
+    "hints": {
+      "context": "Hoe zorg je dat iedereen een gelijkwaardige kans op hulp heeft?",
+      "sources": "Wie kan niet zelfstandig via het proefloket handelen?",
+      "choice": "Weeg de twee belangen en gebruik ten minste één bron.",
+      "outcome": "Wie kan niet zelfstandig via het proefloket handelen?",
+      "end": "Hoe zorg je dat iedereen een gelijkwaardige kans op hulp heeft?"
+    },
+    "bronnen": [
+      {
+        "id": "bron-1",
+        "titel": "Situatie bij Gemeenteloket",
+        "type": "Fictief verslag",
+        "tekst": "De gemeente onderzoekt een digitaal informatie- en afsprakenloket. Er zijn twaalf huidige fysieke loketuren per week; het digitale loket is nog een proef."
+      },
+      {
+        "id": "bron-2",
+        "titel": "Interviews op locatie",
+        "type": "Fictieve getuigenissen",
+        "tekst": "BraAIlle: “Ik wil zelfstandig digitale formulieren kunnen gebruiken met passende hulpmiddelen.” OopAA: “Ik wil ook persoonlijk hulp kunnen vragen bij een ingewikkelde afspraak.” Dit zijn standpunten en ervaringen, geen bewezen effecten."
+      },
+      {
+        "id": "bron-3",
+        "titel": "Wat weten we nog niet?",
+        "type": "Fictieve onderzoeksnotitie",
+        "tekst": "Toegankelijkheid en gebruikerservaring zijn nog niet getest. Wie kan niet zelfstandig via het proefloket handelen?"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "situatie",
+        "type": "context",
+        "spreker": "braaille",
+        "tekst": "De gemeente onderzoekt een digitaal informatie- en afsprakenloket. Er zijn twaalf huidige fysieke loketuren per week; het digitale loket is nog een proef. BraAIlle en OopAA denken verschillend over de aanpak.",
+        "nextNode": "onderzoek"
+      },
+      {
+        "id": "onderzoek",
+        "type": "sources",
+        "spreker": "oopaa",
+        "tekst": "Ik wil ook persoonlijk hulp kunnen vragen bij een ingewikkelde afspraak. Toegankelijkheid en gebruikerservaring zijn nog niet getest. Bekijk de drie bronnen.",
+        "nextNode": "keuze"
+      },
+      {
+        "id": "keuze",
+        "type": "choice",
+        "spreker": "braaille",
+        "tekst": "Welk voorstel adviseer jij? Onderbouw je keuze met een bron en houd rekening met beide belangen.",
+        "keuzes": [
+          {
+            "id": "a",
+            "label": "Verplaats de meeste afspraken naar digitaal",
+            "nextNode": "gevolg-a",
+            "gevolgen": [
+              "Kans: Meer online gemak.",
+              "Aandachtspunt: mensen die hulp nodig hebben kunnen vastlopen.",
+              "Nog te onderzoeken: Wie kan niet zelfstandig via het proefloket handelen?"
+            ],
+            "feedback": "Leg uit hoe jouw voorstel rekening houdt met BraAIlle én OopAA. Wie kan niet zelfstandig via het proefloket handelen?"
+          },
+          {
+            "id": "b",
+            "label": "Behoud alle fysieke openingsuren",
+            "nextNode": "gevolg-b",
+            "gevolgen": [
+              "Kans: Persoonlijke hulp blijft.",
+              "Aandachtspunt: digitale mogelijkheden vragen extra capaciteit.",
+              "Nog te onderzoeken: Wie kan niet zelfstandig via het proefloket handelen?"
+            ],
+            "feedback": "Leg uit hoe jouw voorstel rekening houdt met BraAIlle én OopAA. Wie kan niet zelfstandig via het proefloket handelen?"
+          },
+          {
+            "id": "c",
+            "label": "Bied toegankelijk digitaal gebruik én hulp op afspraak",
+            "nextNode": "gevolg-c",
+            "gevolgen": [
+              "Kans: Meer keuzemogelijkheden.",
+              "Aandachtspunt: personeel en toegankelijke techniek nodig.",
+              "Nog te onderzoeken: Wie kan niet zelfstandig via het proefloket handelen?"
+            ],
+            "feedback": "Leg uit hoe jouw voorstel rekening houdt met BraAIlle én OopAA. Wie kan niet zelfstandig via het proefloket handelen?"
+          },
+          {
+            "id": "eigen",
+            "label": "Stel een eigen oplossing voor",
+            "nextNode": "gevolg-eigen",
+            "gevolgen": [
+              "Kans: beschrijf welke verbetering je verwacht.",
+              "Aandachtspunt: wie kan nadeel ondervinden?",
+              "Nog te onderzoeken: Wie kan niet zelfstandig via het proefloket handelen?"
+            ],
+            "feedback": "Onderbouw je eigen oplossing met een bron en bespreek welke voorwaarden nodig zijn."
+          }
+        ]
+      },
+      {
+        "id": "gevolg-a",
+        "type": "outcome",
+        "spreker": "oopaa",
+        "nextNode": "reflectie"
+      },
+      {
+        "id": "gevolg-b",
+        "type": "outcome",
+        "spreker": "oopaa",
+        "nextNode": "reflectie"
+      },
+      {
+        "id": "gevolg-c",
+        "type": "outcome",
+        "spreker": "oopaa",
+        "nextNode": "reflectie"
+      },
+      {
+        "id": "gevolg-eigen",
+        "type": "outcome",
+        "spreker": "oopaa",
+        "nextNode": "reflectie"
+      },
+      {
+        "id": "reflectie",
+        "type": "end",
+        "spreker": "klaas",
+        "tekst": "Denk terug aan beide standpunten. Er is ruimte voor verschillende onderbouwde keuzes.",
+        "reflectievragen": [
+          "Hoe zorg je dat iedereen een gelijkwaardige kans op hulp heeft?",
+          "Wie kan niet zelfstandig via het proefloket handelen? Leg uit hoe je dat zou onderzoeken."
+        ],
+        "bewijsstuk": "Een onderbouwd voorstel, klassikaal debat, vergelijking en reflectie."
+      }
+    ],
+    "docent": {
+      "stelling": "Kies voorstel A: Verplaats de meeste afspraken naar digitaal.",
+      "voor": "Meer online gemak.",
+      "tegen": "Mensen die hulp nodig hebben kunnen vastlopen.",
+      "rollen": "BraAIlle, OopAA, andere betrokkenen en een gespreksleider"
+    }
+  },
+  {
+    "id": "groepschat-01",
+    "versie": 1,
+    "locatieId": "media",
+    "niveau": "Mbo 2 · verdieping mogelijk",
+    "titel": "Een grens in de groepschat",
+    "dimensie": "Sociaal-maatschappelijk",
+    "toekomstThema": "Individu en groep",
+    "duur": "15–20 min",
+    "leerdoelen": [
+      "De belangen van SlachtoffAA en Regenboog herkennen",
+      "Feiten, verwachtingen en ontbrekende informatie onderscheiden",
+      "Een keuze beargumenteren binnen sociaal-maatschappelijk",
+      "Na debat opnieuw afwegen en reflecteren"
+    ],
+    "startNode": "situatie",
+    "hints": {
+      "context": "Welke reactie helpt zonder verdere vernedering?",
+      "sources": "Hoe kan iemand veilig melden zonder publieke herhaling van de grap?",
+      "choice": "Weeg de twee belangen en gebruik ten minste één bron.",
+      "outcome": "Hoe kan iemand veilig melden zonder publieke herhaling van de grap?",
+      "end": "Welke reactie helpt zonder verdere vernedering?"
+    },
+    "bronnen": [
+      {
+        "id": "bron-1",
+        "titel": "Situatie bij Buurthuis, mediaclub",
+        "type": "Fictief verslag",
+        "tekst": "In een fictieve groepschat is een kwetsende grap over een deelnemer gedeeld. De beheerder heeft het bericht verwijderd en beluistert de betrokkenen apart."
+      },
+      {
+        "id": "bron-2",
+        "titel": "Interviews op locatie",
+        "type": "Fictieve getuigenissen",
+        "tekst": "SlachtoffAA: “Ik wil serieus genomen worden en niet gedwongen worden om het direct uit te praten.” Regenboog: “Ik wil een duidelijke groepsafspraak en ruimte voor herstel als dat veilig en vrijwillig is.” Dit zijn standpunten en ervaringen, geen bewezen effecten."
+      },
+      {
+        "id": "bron-3",
+        "titel": "Wat weten we nog niet?",
+        "type": "Fictieve onderzoeksnotitie",
+        "tekst": "De beheerder weet nog niet welke deelnemers zich onveilig voelen. Hoe kan iemand veilig melden zonder publieke herhaling van de grap?"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "situatie",
+        "type": "context",
+        "spreker": "slachtoffaa",
+        "tekst": "In een fictieve groepschat is een kwetsende grap over een deelnemer gedeeld. De beheerder heeft het bericht verwijderd en beluistert de betrokkenen apart. SlachtoffAA en Regenboog denken verschillend over de aanpak.",
+        "nextNode": "onderzoek"
+      },
+      {
+        "id": "onderzoek",
+        "type": "sources",
+        "spreker": "regenboog",
+        "tekst": "Ik wil een duidelijke groepsafspraak en ruimte voor herstel als dat veilig en vrijwillig is. De beheerder weet nog niet welke deelnemers zich onveilig voelen. Bekijk de drie bronnen.",
+        "nextNode": "keuze"
+      },
+      {
+        "id": "keuze",
+        "type": "choice",
+        "spreker": "slachtoffaa",
+        "tekst": "Welk voorstel adviseer jij? Onderbouw je keuze met een bron en houd rekening met beide belangen.",
+        "keuzes": [
+          {
+            "id": "a",
+            "label": "Stel duidelijke regels en gevolgen vast",
+            "nextNode": "gevolg-a",
+            "gevolgen": [
+              "Kans: Grenzen worden duidelijk.",
+              "Aandachtspunt: toepassing moet zorgvuldig zijn.",
+              "Nog te onderzoeken: Hoe kan iemand veilig melden zonder publieke herhaling van de grap?"
+            ],
+            "feedback": "Leg uit hoe jouw voorstel rekening houdt met SlachtoffAA én Regenboog. Hoe kan iemand veilig melden zonder publieke herhaling van de grap?"
+          },
+          {
+            "id": "b",
+            "label": "Organiseer vrijwillig herstelgesprek met begeleiding",
+            "nextNode": "gevolg-b",
+            "gevolgen": [
+              "Kans: Herstel kan mogelijk zijn.",
+              "Aandachtspunt: niemand hoeft mee te doen.",
+              "Nog te onderzoeken: Hoe kan iemand veilig melden zonder publieke herhaling van de grap?"
+            ],
+            "feedback": "Leg uit hoe jouw voorstel rekening houdt met SlachtoffAA én Regenboog. Hoe kan iemand veilig melden zonder publieke herhaling van de grap?"
+          },
+          {
+            "id": "c",
+            "label": "Combineer regels, meldmogelijkheid en vrijwillig herstel",
+            "nextNode": "gevolg-c",
+            "gevolgen": [
+              "Kans: Meer routes naar veiligheid.",
+              "Aandachtspunt: begeleiding en opvolging nodig.",
+              "Nog te onderzoeken: Hoe kan iemand veilig melden zonder publieke herhaling van de grap?"
+            ],
+            "feedback": "Leg uit hoe jouw voorstel rekening houdt met SlachtoffAA én Regenboog. Hoe kan iemand veilig melden zonder publieke herhaling van de grap?"
+          },
+          {
+            "id": "eigen",
+            "label": "Stel een eigen oplossing voor",
+            "nextNode": "gevolg-eigen",
+            "gevolgen": [
+              "Kans: beschrijf welke verbetering je verwacht.",
+              "Aandachtspunt: wie kan nadeel ondervinden?",
+              "Nog te onderzoeken: Hoe kan iemand veilig melden zonder publieke herhaling van de grap?"
+            ],
+            "feedback": "Onderbouw je eigen oplossing met een bron en bespreek welke voorwaarden nodig zijn."
+          }
+        ]
+      },
+      {
+        "id": "gevolg-a",
+        "type": "outcome",
+        "spreker": "regenboog",
+        "nextNode": "reflectie"
+      },
+      {
+        "id": "gevolg-b",
+        "type": "outcome",
+        "spreker": "regenboog",
+        "nextNode": "reflectie"
+      },
+      {
+        "id": "gevolg-c",
+        "type": "outcome",
+        "spreker": "regenboog",
+        "nextNode": "reflectie"
+      },
+      {
+        "id": "gevolg-eigen",
+        "type": "outcome",
+        "spreker": "regenboog",
+        "nextNode": "reflectie"
+      },
+      {
+        "id": "reflectie",
+        "type": "end",
+        "spreker": "klaas",
+        "tekst": "Denk terug aan beide standpunten. Er is ruimte voor verschillende onderbouwde keuzes.",
+        "reflectievragen": [
+          "Welke reactie helpt zonder verdere vernedering?",
+          "Hoe kan iemand veilig melden zonder publieke herhaling van de grap? Leg uit hoe je dat zou onderzoeken."
+        ],
+        "bewijsstuk": "Een onderbouwd voorstel, klassikaal debat, vergelijking en reflectie."
+      }
+    ],
+    "docent": {
+      "stelling": "Kies voorstel A: Stel duidelijke regels en gevolgen vast.",
+      "voor": "Grenzen worden duidelijk.",
+      "tegen": "Toepassing moet zorgvuldig zijn.",
+      "rollen": "SlachtoffAA, Regenboog, andere betrokkenen en een gespreksleider"
+    }
+  },
+  {
+    "id": "reparatie-01",
+    "versie": 1,
+    "locatieId": "werk",
+    "niveau": "Mbo 2 · verdieping mogelijk",
+    "titel": "Repareren of vervangen?",
+    "dimensie": "Economisch",
+    "toekomstThema": "Maatschappij en werk",
+    "duur": "15–20 min",
+    "leerdoelen": [
+      "De belangen van DuurzAAm en hAArrie herkennen",
+      "Feiten, verwachtingen en ontbrekende informatie onderscheiden",
+      "Een keuze beargumenteren binnen economisch",
+      "Na debat opnieuw afwegen en reflecteren"
+    ],
+    "startNode": "situatie",
+    "hints": {
+      "context": "Wat betekent de keuze voor bedrijf én omgeving?",
+      "sources": "Wat zijn de kosten en effecten over de hele gebruiksduur?",
+      "choice": "Weeg de twee belangen en gebruik ten minste één bron.",
+      "outcome": "Wat zijn de kosten en effecten over de hele gebruiksduur?",
+      "end": "Wat betekent de keuze voor bedrijf én omgeving?"
+    },
+    "bronnen": [
+      {
+        "id": "bron-1",
+        "titel": "Situatie bij Reparatiecentrum",
+        "type": "Fictief verslag",
+        "tekst": "Een bedrijf heeft twintig oude monitoren waarvan vijf defect zijn. De voorlopige reparatie-offerte is € 80 per defecte monitor; vervanging kost € 160 per monitor."
+      },
+      {
+        "id": "bron-2",
+        "titel": "Interviews op locatie",
+        "type": "Fictieve getuigenissen",
+        "tekst": "DuurzAAm: “Ik wil bruikbare apparaten langer inzetten en afval beperken.” hAArrie: “Ik wil betrouwbare werkplekken en vooraf weten wat onderhoud kost.” Dit zijn standpunten en ervaringen, geen bewezen effecten."
+      },
+      {
+        "id": "bron-3",
+        "titel": "Wat weten we nog niet?",
+        "type": "Fictieve onderzoeksnotitie",
+        "tekst": "Energiegebruik, resterende levensduur en beschikbaarheid van onderdelen zijn onbekend. Wat zijn de kosten en effecten over de hele gebruiksduur?"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "situatie",
+        "type": "context",
+        "spreker": "duurzaam",
+        "tekst": "Een bedrijf heeft twintig oude monitoren waarvan vijf defect zijn. De voorlopige reparatie-offerte is € 80 per defecte monitor; vervanging kost € 160 per monitor. DuurzAAm en hAArrie denken verschillend over de aanpak.",
+        "nextNode": "onderzoek"
+      },
+      {
+        "id": "onderzoek",
+        "type": "sources",
+        "spreker": "haarrie",
+        "tekst": "Ik wil betrouwbare werkplekken en vooraf weten wat onderhoud kost. Energiegebruik, resterende levensduur en beschikbaarheid van onderdelen zijn onbekend. Bekijk de drie bronnen.",
+        "nextNode": "keuze"
+      },
+      {
+        "id": "keuze",
+        "type": "choice",
+        "spreker": "duurzaam",
+        "tekst": "Welk voorstel adviseer jij? Onderbouw je keuze met een bron en houd rekening met beide belangen.",
+        "keuzes": [
+          {
+            "id": "a",
+            "label": "Repareer na technische controle",
+            "nextNode": "gevolg-a",
+            "gevolgen": [
+              "Kans: Minder vervangingskosten mogelijk.",
+              "Aandachtspunt: levensduur is onzeker.",
+              "Nog te onderzoeken: Wat zijn de kosten en effecten over de hele gebruiksduur?"
+            ],
+            "feedback": "Leg uit hoe jouw voorstel rekening houdt met DuurzAAm én hAArrie. Wat zijn de kosten en effecten over de hele gebruiksduur?"
+          },
+          {
+            "id": "b",
+            "label": "Vervang defecte monitoren",
+            "nextNode": "gevolg-b",
+            "gevolgen": [
+              "Kans: Snelle standaardisering mogelijk.",
+              "Aandachtspunt: hogere aanschafkosten en afval.",
+              "Nog te onderzoeken: Wat zijn de kosten en effecten over de hele gebruiksduur?"
+            ],
+            "feedback": "Leg uit hoe jouw voorstel rekening houdt met DuurzAAm én hAArrie. Wat zijn de kosten en effecten over de hele gebruiksduur?"
+          },
+          {
+            "id": "c",
+            "label": "Test en repareer waar zinvol, vervang de rest",
+            "nextNode": "gevolg-c",
+            "gevolgen": [
+              "Kans: Keuze per apparaat.",
+              "Aandachtspunt: onderzoek kost tijd.",
+              "Nog te onderzoeken: Wat zijn de kosten en effecten over de hele gebruiksduur?"
+            ],
+            "feedback": "Leg uit hoe jouw voorstel rekening houdt met DuurzAAm én hAArrie. Wat zijn de kosten en effecten over de hele gebruiksduur?"
+          },
+          {
+            "id": "eigen",
+            "label": "Stel een eigen oplossing voor",
+            "nextNode": "gevolg-eigen",
+            "gevolgen": [
+              "Kans: beschrijf welke verbetering je verwacht.",
+              "Aandachtspunt: wie kan nadeel ondervinden?",
+              "Nog te onderzoeken: Wat zijn de kosten en effecten over de hele gebruiksduur?"
+            ],
+            "feedback": "Onderbouw je eigen oplossing met een bron en bespreek welke voorwaarden nodig zijn."
+          }
+        ]
+      },
+      {
+        "id": "gevolg-a",
+        "type": "outcome",
+        "spreker": "haarrie",
+        "nextNode": "reflectie"
+      },
+      {
+        "id": "gevolg-b",
+        "type": "outcome",
+        "spreker": "haarrie",
+        "nextNode": "reflectie"
+      },
+      {
+        "id": "gevolg-c",
+        "type": "outcome",
+        "spreker": "haarrie",
+        "nextNode": "reflectie"
+      },
+      {
+        "id": "gevolg-eigen",
+        "type": "outcome",
+        "spreker": "haarrie",
+        "nextNode": "reflectie"
+      },
+      {
+        "id": "reflectie",
+        "type": "end",
+        "spreker": "klaas",
+        "tekst": "Denk terug aan beide standpunten. Er is ruimte voor verschillende onderbouwde keuzes.",
+        "reflectievragen": [
+          "Wat betekent de keuze voor bedrijf én omgeving?",
+          "Wat zijn de kosten en effecten over de hele gebruiksduur? Leg uit hoe je dat zou onderzoeken."
+        ],
+        "bewijsstuk": "Een onderbouwd voorstel, klassikaal debat, vergelijking en reflectie."
+      }
+    ],
+    "docent": {
+      "stelling": "Kies voorstel A: Repareer na technische controle.",
+      "voor": "Minder vervangingskosten mogelijk.",
+      "tegen": "Levensduur is onzeker.",
+      "rollen": "DuurzAAm, hAArrie, andere betrokkenen en een gespreksleider"
+    }
+  },
+  {
+    "id": "sportdag-01",
+    "versie": 1,
+    "locatieId": "zorg",
+    "niveau": "Mbo 2 · verdieping mogelijk",
+    "titel": "Presteren of samen bewegen?",
+    "dimensie": "Vitaal burgerschap",
+    "toekomstThema": "Individu en groep",
+    "duur": "15–20 min",
+    "leerdoelen": [
+      "De belangen van HoogbegAAfd en HendicAAp herkennen",
+      "Feiten, verwachtingen en ontbrekende informatie onderscheiden",
+      "Een keuze beargumenteren binnen vitaal burgerschap",
+      "Na debat opnieuw afwegen en reflecteren"
+    ],
+    "startNode": "situatie",
+    "hints": {
+      "context": "Hoe respecteer je verschillende doelen van deelnemers?",
+      "sources": "Welke voorzieningen en keuzes maken deelname mogelijk?",
+      "choice": "Weeg de twee belangen en gebruik ten minste één bron.",
+      "outcome": "Welke voorzieningen en keuzes maken deelname mogelijk?",
+      "end": "Hoe respecteer je verschillende doelen van deelnemers?"
+    },
+    "bronnen": [
+      {
+        "id": "bron-1",
+        "titel": "Situatie bij Sportdag in de wijk",
+        "type": "Fictief verslag",
+        "tekst": "Het Gezondheidscentrum organiseert een sportdag met twintig deelnemers. De organisatie kan wedstrijden en aangepaste activiteiten aanbieden."
+      },
+      {
+        "id": "bron-2",
+        "titel": "Interviews op locatie",
+        "type": "Fictieve getuigenissen",
+        "tekst": "HoogbegAAfd: “Ik wil mezelf uitdagen met een meetbaar doel.” HendicAAp: “Ik wil activiteiten kunnen kiezen die bij mijn mogelijkheden passen en samen plezier maken.” Dit zijn standpunten en ervaringen, geen bewezen effecten."
+      },
+      {
+        "id": "bron-3",
+        "titel": "Wat weten we nog niet?",
+        "type": "Fictieve onderzoeksnotitie",
+        "tekst": "De interesses en benodigde voorzieningen zijn nog niet geïnventariseerd. Welke voorzieningen en keuzes maken deelname mogelijk?"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "situatie",
+        "type": "context",
+        "spreker": "hoogbegaafd",
+        "tekst": "Het Gezondheidscentrum organiseert een sportdag met twintig deelnemers. De organisatie kan wedstrijden en aangepaste activiteiten aanbieden. HoogbegAAfd en HendicAAp denken verschillend over de aanpak.",
+        "nextNode": "onderzoek"
+      },
+      {
+        "id": "onderzoek",
+        "type": "sources",
+        "spreker": "hendicaap",
+        "tekst": "Ik wil activiteiten kunnen kiezen die bij mijn mogelijkheden passen en samen plezier maken. De interesses en benodigde voorzieningen zijn nog niet geïnventariseerd. Bekijk de drie bronnen.",
+        "nextNode": "keuze"
+      },
+      {
+        "id": "keuze",
+        "type": "choice",
+        "spreker": "hoogbegaafd",
+        "tekst": "Welk voorstel adviseer jij? Onderbouw je keuze met een bron en houd rekening met beide belangen.",
+        "keuzes": [
+          {
+            "id": "a",
+            "label": "Organiseer een wedstrijd met toegankelijkheidsopties",
+            "nextNode": "gevolg-a",
+            "gevolgen": [
+              "Kans: Duidelijke doelen.",
+              "Aandachtspunt: niet iedereen houdt van competitie.",
+              "Nog te onderzoeken: Welke voorzieningen en keuzes maken deelname mogelijk?"
+            ],
+            "feedback": "Leg uit hoe jouw voorstel rekening houdt met HoogbegAAfd én HendicAAp. Welke voorzieningen en keuzes maken deelname mogelijk?"
+          },
+          {
+            "id": "b",
+            "label": "Laat iedereen vrij activiteiten kiezen",
+            "nextNode": "gevolg-b",
+            "gevolgen": [
+              "Kans: Meer keuze.",
+              "Aandachtspunt: gezamenlijke doelen kunnen ontbreken.",
+              "Nog te onderzoeken: Welke voorzieningen en keuzes maken deelname mogelijk?"
+            ],
+            "feedback": "Leg uit hoe jouw voorstel rekening houdt met HoogbegAAfd én HendicAAp. Welke voorzieningen en keuzes maken deelname mogelijk?"
+          },
+          {
+            "id": "c",
+            "label": "Combineer vrije activiteiten met vrijwillige wedstrijden",
+            "nextNode": "gevolg-c",
+            "gevolgen": [
+              "Kans: Verschillende doelen.",
+              "Aandachtspunt: organisatie vraagt meer afstemming.",
+              "Nog te onderzoeken: Welke voorzieningen en keuzes maken deelname mogelijk?"
+            ],
+            "feedback": "Leg uit hoe jouw voorstel rekening houdt met HoogbegAAfd én HendicAAp. Welke voorzieningen en keuzes maken deelname mogelijk?"
+          },
+          {
+            "id": "eigen",
+            "label": "Stel een eigen oplossing voor",
+            "nextNode": "gevolg-eigen",
+            "gevolgen": [
+              "Kans: beschrijf welke verbetering je verwacht.",
+              "Aandachtspunt: wie kan nadeel ondervinden?",
+              "Nog te onderzoeken: Welke voorzieningen en keuzes maken deelname mogelijk?"
+            ],
+            "feedback": "Onderbouw je eigen oplossing met een bron en bespreek welke voorwaarden nodig zijn."
+          }
+        ]
+      },
+      {
+        "id": "gevolg-a",
+        "type": "outcome",
+        "spreker": "hendicaap",
+        "nextNode": "reflectie"
+      },
+      {
+        "id": "gevolg-b",
+        "type": "outcome",
+        "spreker": "hendicaap",
+        "nextNode": "reflectie"
+      },
+      {
+        "id": "gevolg-c",
+        "type": "outcome",
+        "spreker": "hendicaap",
+        "nextNode": "reflectie"
+      },
+      {
+        "id": "gevolg-eigen",
+        "type": "outcome",
+        "spreker": "hendicaap",
+        "nextNode": "reflectie"
+      },
+      {
+        "id": "reflectie",
+        "type": "end",
+        "spreker": "klaas",
+        "tekst": "Denk terug aan beide standpunten. Er is ruimte voor verschillende onderbouwde keuzes.",
+        "reflectievragen": [
+          "Hoe respecteer je verschillende doelen van deelnemers?",
+          "Welke voorzieningen en keuzes maken deelname mogelijk? Leg uit hoe je dat zou onderzoeken."
+        ],
+        "bewijsstuk": "Een onderbouwd voorstel, klassikaal debat, vergelijking en reflectie."
+      }
+    ],
+    "docent": {
+      "stelling": "Kies voorstel A: Organiseer een wedstrijd met toegankelijkheidsopties.",
+      "voor": "Duidelijke doelen.",
+      "tegen": "Niet iedereen houdt van competitie.",
+      "rollen": "HoogbegAAfd, HendicAAp, andere betrokkenen en een gespreksleider"
+    }
+  },
+  {
+    "id": "besluit-01",
+    "versie": 1,
+    "locatieId": "bestuur",
+    "niveau": "Mbo 2 · verdieping mogelijk",
+    "titel": "Snel beslissen of samen beslissen?",
+    "dimensie": "Politiek-juridisch",
+    "toekomstThema": "Macht en besluitvorming",
+    "duur": "15–20 min",
+    "leerdoelen": [
+      "De belangen van AutocrAAt en DictAAtor herkennen",
+      "Feiten, verwachtingen en ontbrekende informatie onderscheiden",
+      "Een keuze beargumenteren binnen politiek-juridisch",
+      "Na debat opnieuw afwegen en reflecteren"
+    ],
+    "startNode": "situatie",
+    "hints": {
+      "context": "Waarom is het gevaarlijk als één bestuurder ongecontroleerde macht heeft?",
+      "sources": "Hoe zorgen we voor controle, rechten en tegenspraak?",
+      "choice": "Weeg de twee belangen en gebruik ten minste één bron.",
+      "outcome": "Hoe zorgen we voor controle, rechten en tegenspraak?",
+      "end": "Waarom is het gevaarlijk als één bestuurder ongecontroleerde macht heeft?"
+    },
+    "bronnen": [
+      {
+        "id": "bron-1",
+        "titel": "Situatie bij Raadzaal, debat over bestuursmodellen",
+        "type": "Fictief verslag",
+        "tekst": "De fictieve raad moet kiezen hoe een wijkbudget wordt verdeeld. De begroting reserveert € 10.000; er zijn drie voorstellen."
+      },
+      {
+        "id": "bron-2",
+        "titel": "Interviews op locatie",
+        "type": "Fictieve getuigenissen",
+        "tekst": "AutocrAAt: “In mijn debatrol pleit ik voor één snelle beslisser met duidelijke controle achteraf.” DictAAtor: “In mijn debatrol laat ik zien wat mis kan gaan als kritiek en macht niet worden gecontroleerd.” DemocrAAt: “Ik wil inspraak, vrije kritiek, controle en een openbaar besluit. Rechten mogen niet afhankelijk zijn van één bestuurder.” Dit zijn standpunten en ervaringen, geen bewezen effecten."
+      },
+      {
+        "id": "bron-3",
+        "titel": "Wat weten we nog niet?",
+        "type": "Fictieve onderzoeksnotitie",
+        "tekst": "De raad heeft behoeften van bewoners nog niet volledig verzameld. Hoe zorgen we voor controle, rechten en tegenspraak?"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "situatie",
+        "type": "context",
+        "spreker": "autocraat",
+        "tekst": "De fictieve raad moet kiezen hoe een wijkbudget wordt verdeeld. De begroting reserveert € 10.000; er zijn drie voorstellen. AutocrAAt en DictAAtor denken verschillend over de aanpak.",
+        "nextNode": "onderzoek"
+      },
+      {
+        "id": "onderzoek",
+        "type": "sources",
+        "spreker": "dictaator",
+        "tekst": "In mijn debatrol laat ik zien wat mis kan gaan als kritiek en macht niet worden gecontroleerd. De raad heeft behoeften van bewoners nog niet volledig verzameld. Bekijk de drie bronnen.",
+        "nextNode": "keuze"
+      },
+      {
+        "id": "keuze",
+        "type": "choice",
+        "spreker": "autocraat",
+        "tekst": "Welk voorstel adviseer jij? Onderbouw je keuze met een bron en houd rekening met beide belangen.",
+        "keuzes": [
+          {
+            "id": "a",
+            "label": "Organiseer inspraak en openbare afweging",
+            "nextNode": "gevolg-a",
+            "gevolgen": [
+              "Kans: Meerdere stemmen worden gehoord.",
+              "Aandachtspunt: besluit vraagt meer tijd.",
+              "Nog te onderzoeken: Hoe zorgen we voor controle, rechten en tegenspraak?"
+            ],
+            "feedback": "Leg uit hoe jouw voorstel rekening houdt met AutocrAAt én DictAAtor. Hoe zorgen we voor controle, rechten en tegenspraak?"
+          },
+          {
+            "id": "b",
+            "label": "Laat een gemandateerde commissie voorstellen voorbereiden",
+            "nextNode": "gevolg-b",
+            "gevolgen": [
+              "Kans: Snellere voorbereiding.",
+              "Aandachtspunt: controle en verantwoording blijven nodig.",
+              "Nog te onderzoeken: Hoe zorgen we voor controle, rechten en tegenspraak?"
+            ],
+            "feedback": "Leg uit hoe jouw voorstel rekening houdt met AutocrAAt én DictAAtor. Hoe zorgen we voor controle, rechten en tegenspraak?"
+          },
+          {
+            "id": "c",
+            "label": "Combineer korte raadpleging met een openbaar raadsbesluit",
+            "nextNode": "gevolg-c",
+            "gevolgen": [
+              "Kans: Inspraak én termijn.",
+              "Aandachtspunt: niet iedereen kan aanwezig zijn.",
+              "Nog te onderzoeken: Hoe zorgen we voor controle, rechten en tegenspraak?"
+            ],
+            "feedback": "Leg uit hoe jouw voorstel rekening houdt met AutocrAAt én DictAAtor. Hoe zorgen we voor controle, rechten en tegenspraak?"
+          },
+          {
+            "id": "eigen",
+            "label": "Stel een eigen oplossing voor",
+            "nextNode": "gevolg-eigen",
+            "gevolgen": [
+              "Kans: beschrijf welke verbetering je verwacht.",
+              "Aandachtspunt: wie kan nadeel ondervinden?",
+              "Nog te onderzoeken: Hoe zorgen we voor controle, rechten en tegenspraak?"
+            ],
+            "feedback": "Onderbouw je eigen oplossing met een bron en bespreek welke voorwaarden nodig zijn."
+          }
+        ]
+      },
+      {
+        "id": "gevolg-a",
+        "type": "outcome",
+        "spreker": "dictaator",
+        "nextNode": "reflectie"
+      },
+      {
+        "id": "gevolg-b",
+        "type": "outcome",
+        "spreker": "dictaator",
+        "nextNode": "reflectie"
+      },
+      {
+        "id": "gevolg-c",
+        "type": "outcome",
+        "spreker": "dictaator",
+        "nextNode": "reflectie"
+      },
+      {
+        "id": "gevolg-eigen",
+        "type": "outcome",
+        "spreker": "dictaator",
+        "nextNode": "reflectie"
+      },
+      {
+        "id": "reflectie",
+        "type": "end",
+        "spreker": "klaas",
+        "tekst": "Denk terug aan beide standpunten. Er is ruimte voor verschillende onderbouwde keuzes.",
+        "reflectievragen": [
+          "Waarom is het gevaarlijk als één bestuurder ongecontroleerde macht heeft?",
+          "Hoe zorgen we voor controle, rechten en tegenspraak? Leg uit hoe je dat zou onderzoeken."
+        ],
+        "bewijsstuk": "Een onderbouwd voorstel, klassikaal debat, vergelijking en reflectie."
+      }
+    ],
+    "docent": {
+      "stelling": "Kies voorstel A: Organiseer inspraak en openbare afweging.",
+      "voor": "Meerdere stemmen worden gehoord.",
+      "tegen": "Besluit vraagt meer tijd.",
+      "rollen": "AutocrAAt, DictAAtor, andere betrokkenen en een gespreksleider"
+    }
+  },
+  {
+    "id": "feest-01",
+    "versie": 1,
+    "locatieId": "wonen",
+    "niveau": "Mbo 2 · verdieping mogelijk",
+    "titel": "Samen vieren in het buurthuis",
+    "dimensie": "Sociaal-maatschappelijk",
+    "toekomstThema": "Individu en groep",
+    "duur": "15–20 min",
+    "leerdoelen": [
+      "De belangen van ReligiAA en PAAblo herkennen",
+      "Feiten, verwachtingen en ontbrekende informatie onderscheiden",
+      "Een keuze beargumenteren binnen sociaal-maatschappelijk",
+      "Na debat opnieuw afwegen en reflecteren"
+    ],
+    "startNode": "situatie",
+    "hints": {
+      "context": "Hoe kan iedereen deelnemen of afzien van deelname zonder druk?",
+      "sources": "Wie is nog niet vertegenwoordigd in de voorstellen?",
+      "choice": "Weeg de twee belangen en gebruik ten minste één bron.",
+      "outcome": "Wie is nog niet vertegenwoordigd in de voorstellen?",
+      "end": "Hoe kan iedereen deelnemen of afzien van deelname zonder druk?"
+    },
+    "bronnen": [
+      {
+        "id": "bron-1",
+        "titel": "Situatie bij Buurthuis",
+        "type": "Fictief verslag",
+        "tekst": "De buurtvereniging wil vier feestavonden in het jaar organiseren. Bewoners hebben zes verschillende ideeën aangedragen; het materiaalbudget is beperkt."
+      },
+      {
+        "id": "bron-2",
+        "titel": "Interviews op locatie",
+        "type": "Fictieve getuigenissen",
+        "tekst": "ReligiAA: “Ik wil ruimte voor de tradities die bewoners belangrijk vinden, zonder deelname te verplichten.” PAAblo: “Ik wil dat verschillende bewoners elkaar leren kennen en iedereen welkom is.” Dit zijn standpunten en ervaringen, geen bewezen effecten."
+      },
+      {
+        "id": "bron-3",
+        "titel": "Wat weten we nog niet?",
+        "type": "Fictieve onderzoeksnotitie",
+        "tekst": "Niet iedereen heeft al meegedacht over de activiteiten. Wie is nog niet vertegenwoordigd in de voorstellen?"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "situatie",
+        "type": "context",
+        "spreker": "religiaa",
+        "tekst": "De buurtvereniging wil vier feestavonden in het jaar organiseren. Bewoners hebben zes verschillende ideeën aangedragen; het materiaalbudget is beperkt. ReligiAA en PAAblo denken verschillend over de aanpak.",
+        "nextNode": "onderzoek"
+      },
+      {
+        "id": "onderzoek",
+        "type": "sources",
+        "spreker": "paablo",
+        "tekst": "Ik wil dat verschillende bewoners elkaar leren kennen en iedereen welkom is. Niet iedereen heeft al meegedacht over de activiteiten. Bekijk de drie bronnen.",
+        "nextNode": "keuze"
+      },
+      {
+        "id": "keuze",
+        "type": "choice",
+        "spreker": "religiaa",
+        "tekst": "Welk voorstel adviseer jij? Onderbouw je keuze met een bron en houd rekening met beide belangen.",
+        "keuzes": [
+          {
+            "id": "a",
+            "label": "Kies vier vieringen via bewonersstemming",
+            "nextNode": "gevolg-a",
+            "gevolgen": [
+              "Kans: Inspraak is duidelijk.",
+              "Aandachtspunt: kleine groepen kunnen worden gemist.",
+              "Nog te onderzoeken: Wie is nog niet vertegenwoordigd in de voorstellen?"
+            ],
+            "feedback": "Leg uit hoe jouw voorstel rekening houdt met ReligiAA én PAAblo. Wie is nog niet vertegenwoordigd in de voorstellen?"
+          },
+          {
+            "id": "b",
+            "label": "Organiseer vier gezamenlijke thema-avonden",
+            "nextNode": "gevolg-b",
+            "gevolgen": [
+              "Kans: Meer gezamenlijke ontmoeting.",
+              "Aandachtspunt: sommige wensen krijgen minder ruimte.",
+              "Nog te onderzoeken: Wie is nog niet vertegenwoordigd in de voorstellen?"
+            ],
+            "feedback": "Leg uit hoe jouw voorstel rekening houdt met ReligiAA én PAAblo. Wie is nog niet vertegenwoordigd in de voorstellen?"
+          },
+          {
+            "id": "c",
+            "label": "Reserveer ruimte voor eigen initiatieven én gezamenlijke avonden",
+            "nextNode": "gevolg-c",
+            "gevolgen": [
+              "Kans: Meer diversiteit.",
+              "Aandachtspunt: planning en gedeeld budget nodig.",
+              "Nog te onderzoeken: Wie is nog niet vertegenwoordigd in de voorstellen?"
+            ],
+            "feedback": "Leg uit hoe jouw voorstel rekening houdt met ReligiAA én PAAblo. Wie is nog niet vertegenwoordigd in de voorstellen?"
+          },
+          {
+            "id": "eigen",
+            "label": "Stel een eigen oplossing voor",
+            "nextNode": "gevolg-eigen",
+            "gevolgen": [
+              "Kans: beschrijf welke verbetering je verwacht.",
+              "Aandachtspunt: wie kan nadeel ondervinden?",
+              "Nog te onderzoeken: Wie is nog niet vertegenwoordigd in de voorstellen?"
+            ],
+            "feedback": "Onderbouw je eigen oplossing met een bron en bespreek welke voorwaarden nodig zijn."
+          }
+        ]
+      },
+      {
+        "id": "gevolg-a",
+        "type": "outcome",
+        "spreker": "paablo",
+        "nextNode": "reflectie"
+      },
+      {
+        "id": "gevolg-b",
+        "type": "outcome",
+        "spreker": "paablo",
+        "nextNode": "reflectie"
+      },
+      {
+        "id": "gevolg-c",
+        "type": "outcome",
+        "spreker": "paablo",
+        "nextNode": "reflectie"
+      },
+      {
+        "id": "gevolg-eigen",
+        "type": "outcome",
+        "spreker": "paablo",
+        "nextNode": "reflectie"
+      },
+      {
+        "id": "reflectie",
+        "type": "end",
+        "spreker": "klaas",
+        "tekst": "Denk terug aan beide standpunten. Er is ruimte voor verschillende onderbouwde keuzes.",
+        "reflectievragen": [
+          "Hoe kan iedereen deelnemen of afzien van deelname zonder druk?",
+          "Wie is nog niet vertegenwoordigd in de voorstellen? Leg uit hoe je dat zou onderzoeken."
+        ],
+        "bewijsstuk": "Een onderbouwd voorstel, klassikaal debat, vergelijking en reflectie."
+      }
+    ],
+    "docent": {
+      "stelling": "Kies voorstel A: Kies vier vieringen via bewonersstemming.",
+      "voor": "Inspraak is duidelijk.",
+      "tegen": "Kleine groepen kunnen worden gemist.",
+      "rollen": "ReligiAA, PAAblo, andere betrokkenen en een gespreksleider"
+    }
+  },
+  {
+    "id": "stage-01",
+    "versie": 1,
+    "locatieId": "werk",
+    "niveau": "Mbo 2 · verdieping mogelijk",
+    "titel": "Een eerlijke stagevergoeding",
+    "dimensie": "Economisch",
+    "toekomstThema": "Maatschappij en werk",
+    "duur": "15–20 min",
+    "leerdoelen": [
+      "De belangen van WerkloozAA en OndernemAAr herkennen",
+      "Feiten, verwachtingen en ontbrekende informatie onderscheiden",
+      "Een keuze beargumenteren binnen economisch",
+      "Na debat opnieuw afwegen en reflecteren"
+    ],
+    "startNode": "situatie",
+    "hints": {
+      "context": "Welke afspraak maak je vóór het begin van de stage?",
+      "sources": "Welke kosten en regels moeten vooraf worden gecontroleerd?",
+      "choice": "Weeg de twee belangen en gebruik ten minste één bron.",
+      "outcome": "Welke kosten en regels moeten vooraf worden gecontroleerd?",
+      "end": "Welke afspraak maak je vóór het begin van de stage?"
+    },
+    "bronnen": [
+      {
+        "id": "bron-1",
+        "titel": "Situatie bij Werkcentrum",
+        "type": "Fictief verslag",
+        "tekst": "Een bedrijf wil vier stageplaatsen aanbieden. In de fictieve begroting is € 400 per maand beschikbaar voor alle stageplaatsen samen."
+      },
+      {
+        "id": "bron-2",
+        "titel": "Interviews op locatie",
+        "type": "Fictieve getuigenissen",
+        "tekst": "WerkloozAA: “Ik wil dat stage lopen haalbaar is, ook voor studenten met weinig geld.” OndernemAAr: “Ik wil goede begeleiding kunnen bieden en de uitgaven kunnen plannen.” Dit zijn standpunten en ervaringen, geen bewezen effecten."
+      },
+      {
+        "id": "bron-3",
+        "titel": "Wat weten we nog niet?",
+        "type": "Fictieve onderzoeksnotitie",
+        "tekst": "Reiskosten en begeleidingskosten verschillen; ze zijn nog niet uitgezocht. Welke kosten en regels moeten vooraf worden gecontroleerd?"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "situatie",
+        "type": "context",
+        "spreker": "werkloozaa",
+        "tekst": "Een bedrijf wil vier stageplaatsen aanbieden. In de fictieve begroting is € 400 per maand beschikbaar voor alle stageplaatsen samen. WerkloozAA en OndernemAAr denken verschillend over de aanpak.",
+        "nextNode": "onderzoek"
+      },
+      {
+        "id": "onderzoek",
+        "type": "sources",
+        "spreker": "ondernemaar",
+        "tekst": "Ik wil goede begeleiding kunnen bieden en de uitgaven kunnen plannen. Reiskosten en begeleidingskosten verschillen; ze zijn nog niet uitgezocht. Bekijk de drie bronnen.",
+        "nextNode": "keuze"
+      },
+      {
+        "id": "keuze",
+        "type": "choice",
+        "spreker": "werkloozaa",
+        "tekst": "Welk voorstel adviseer jij? Onderbouw je keuze met een bron en houd rekening met beide belangen.",
+        "keuzes": [
+          {
+            "id": "a",
+            "label": "Verdeel het bedrag gelijk over vier stagiairs",
+            "nextNode": "gevolg-a",
+            "gevolgen": [
+              "Kans: Iedereen krijgt evenveel.",
+              "Aandachtspunt: persoonlijke kosten verschillen.",
+              "Nog te onderzoeken: Welke kosten en regels moeten vooraf worden gecontroleerd?"
+            ],
+            "feedback": "Leg uit hoe jouw voorstel rekening houdt met WerkloozAA én OndernemAAr. Welke kosten en regels moeten vooraf worden gecontroleerd?"
+          },
+          {
+            "id": "b",
+            "label": "Vergoed aantoonbare noodzakelijke reiskosten binnen het budget",
+            "nextNode": "gevolg-b",
+            "gevolgen": [
+              "Kans: Gerichte hulp.",
+              "Aandachtspunt: afspraken en privacy zijn belangrijk.",
+              "Nog te onderzoeken: Welke kosten en regels moeten vooraf worden gecontroleerd?"
+            ],
+            "feedback": "Leg uit hoe jouw voorstel rekening houdt met WerkloozAA én OndernemAAr. Welke kosten en regels moeten vooraf worden gecontroleerd?"
+          },
+          {
+            "id": "c",
+            "label": "Reserveer basisvergoeding en extra hulp uit het budget",
+            "nextNode": "gevolg-c",
+            "gevolgen": [
+              "Kans: Basissteun en maatwerk.",
+              "Aandachtspunt: heldere verdeling nodig.",
+              "Nog te onderzoeken: Welke kosten en regels moeten vooraf worden gecontroleerd?"
+            ],
+            "feedback": "Leg uit hoe jouw voorstel rekening houdt met WerkloozAA én OndernemAAr. Welke kosten en regels moeten vooraf worden gecontroleerd?"
+          },
+          {
+            "id": "eigen",
+            "label": "Stel een eigen oplossing voor",
+            "nextNode": "gevolg-eigen",
+            "gevolgen": [
+              "Kans: beschrijf welke verbetering je verwacht.",
+              "Aandachtspunt: wie kan nadeel ondervinden?",
+              "Nog te onderzoeken: Welke kosten en regels moeten vooraf worden gecontroleerd?"
+            ],
+            "feedback": "Onderbouw je eigen oplossing met een bron en bespreek welke voorwaarden nodig zijn."
+          }
+        ]
+      },
+      {
+        "id": "gevolg-a",
+        "type": "outcome",
+        "spreker": "ondernemaar",
+        "nextNode": "reflectie"
+      },
+      {
+        "id": "gevolg-b",
+        "type": "outcome",
+        "spreker": "ondernemaar",
+        "nextNode": "reflectie"
+      },
+      {
+        "id": "gevolg-c",
+        "type": "outcome",
+        "spreker": "ondernemaar",
+        "nextNode": "reflectie"
+      },
+      {
+        "id": "gevolg-eigen",
+        "type": "outcome",
+        "spreker": "ondernemaar",
+        "nextNode": "reflectie"
+      },
+      {
+        "id": "reflectie",
+        "type": "end",
+        "spreker": "klaas",
+        "tekst": "Denk terug aan beide standpunten. Er is ruimte voor verschillende onderbouwde keuzes.",
+        "reflectievragen": [
+          "Welke afspraak maak je vóór het begin van de stage?",
+          "Welke kosten en regels moeten vooraf worden gecontroleerd? Leg uit hoe je dat zou onderzoeken."
+        ],
+        "bewijsstuk": "Een onderbouwd voorstel, klassikaal debat, vergelijking en reflectie."
+      }
+    ],
+    "docent": {
+      "stelling": "Kies voorstel A: Verdeel het bedrag gelijk over vier stagiairs.",
+      "voor": "Iedereen krijgt evenveel.",
+      "tegen": "Persoonlijke kosten verschillen.",
+      "rollen": "WerkloozAA, OndernemAAr, andere betrokkenen en een gespreksleider"
+    }
+  },
+  {
+    "id": "kantine-01",
+    "versie": 1,
+    "locatieId": "zorg",
+    "niveau": "Mbo 2 · verdieping mogelijk",
+    "titel": "Een kantine voor verschillende wensen",
+    "dimensie": "Vitaal burgerschap",
+    "toekomstThema": "Individu en groep",
+    "duur": "15–20 min",
+    "leerdoelen": [
+      "De belangen van HumAAn en sAArah herkennen",
+      "Feiten, verwachtingen en ontbrekende informatie onderscheiden",
+      "Een keuze beargumenteren binnen vitaal burgerschap",
+      "Na debat opnieuw afwegen en reflecteren"
+    ],
+    "startNode": "situatie",
+    "hints": {
+      "context": "Hoe bespreek je aanbod zonder oordeel over iemands lichaam of eetkeuze?",
+      "sources": "Hoe brengen we wensen en ingrediënten duidelijk in beeld?",
+      "choice": "Weeg de twee belangen en gebruik ten minste één bron.",
+      "outcome": "Hoe brengen we wensen en ingrediënten duidelijk in beeld?",
+      "end": "Hoe bespreek je aanbod zonder oordeel over iemands lichaam of eetkeuze?"
+    },
+    "bronnen": [
+      {
+        "id": "bron-1",
+        "titel": "Situatie bij Gezondheidscentrum, kantine",
+        "type": "Fictief verslag",
+        "tekst": "De kantine wil een nieuw aanbod samenstellen voor bezoekers. Er passen zes lunchopties in het assortiment en er is een beperkt budget."
+      },
+      {
+        "id": "bron-2",
+        "titel": "Interviews op locatie",
+        "type": "Fictieve getuigenissen",
+        "tekst": "HumAAn: “Ik wil betaalbare en duidelijke keuzes voor verschillende bezoekers.” sAArah: “Ik wil zelf kunnen kiezen en weten welke ingrediënten in een product zitten.” Dit zijn standpunten en ervaringen, geen bewezen effecten."
+      },
+      {
+        "id": "bron-3",
+        "titel": "Wat weten we nog niet?",
+        "type": "Fictieve onderzoeksnotitie",
+        "tekst": "Wensen, allergeneninformatie en toegankelijkheid moeten nog worden geïnventariseerd. Hoe brengen we wensen en ingrediënten duidelijk in beeld?"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "situatie",
+        "type": "context",
+        "spreker": "humaan",
+        "tekst": "De kantine wil een nieuw aanbod samenstellen voor bezoekers. Er passen zes lunchopties in het assortiment en er is een beperkt budget. HumAAn en sAArah denken verschillend over de aanpak.",
+        "nextNode": "onderzoek"
+      },
+      {
+        "id": "onderzoek",
+        "type": "sources",
+        "spreker": "saarah",
+        "tekst": "Ik wil zelf kunnen kiezen en weten welke ingrediënten in een product zitten. Wensen, allergeneninformatie en toegankelijkheid moeten nog worden geïnventariseerd. Bekijk de drie bronnen.",
+        "nextNode": "keuze"
+      },
+      {
+        "id": "keuze",
+        "type": "choice",
+        "spreker": "humaan",
+        "tekst": "Welk voorstel adviseer jij? Onderbouw je keuze met een bron en houd rekening met beide belangen.",
+        "keuzes": [
+          {
+            "id": "a",
+            "label": "Kies enkele betaalbare gevarieerde opties",
+            "nextNode": "gevolg-a",
+            "gevolgen": [
+              "Kans: Overzicht en betaalbaarheid.",
+              "Aandachtspunt: niet iedere wens past.",
+              "Nog te onderzoeken: Hoe brengen we wensen en ingrediënten duidelijk in beeld?"
+            ],
+            "feedback": "Leg uit hoe jouw voorstel rekening houdt met HumAAn én sAArah. Hoe brengen we wensen en ingrediënten duidelijk in beeld?"
+          },
+          {
+            "id": "b",
+            "label": "Laat bezoekers wekelijks kiezen uit wisselende opties",
+            "nextNode": "gevolg-b",
+            "gevolgen": [
+              "Kans: Meer variatie.",
+              "Aandachtspunt: voorraad en informatie vragen aandacht.",
+              "Nog te onderzoeken: Hoe brengen we wensen en ingrediënten duidelijk in beeld?"
+            ],
+            "feedback": "Leg uit hoe jouw voorstel rekening houdt met HumAAn én sAArah. Hoe brengen we wensen en ingrediënten duidelijk in beeld?"
+          },
+          {
+            "id": "c",
+            "label": "Maak een basisaanbod met wisselende aanvullende opties",
+            "nextNode": "gevolg-c",
+            "gevolgen": [
+              "Kans: Voorspelbaarheid en keuze.",
+              "Aandachtspunt: beheer kost tijd.",
+              "Nog te onderzoeken: Hoe brengen we wensen en ingrediënten duidelijk in beeld?"
+            ],
+            "feedback": "Leg uit hoe jouw voorstel rekening houdt met HumAAn én sAArah. Hoe brengen we wensen en ingrediënten duidelijk in beeld?"
+          },
+          {
+            "id": "eigen",
+            "label": "Stel een eigen oplossing voor",
+            "nextNode": "gevolg-eigen",
+            "gevolgen": [
+              "Kans: beschrijf welke verbetering je verwacht.",
+              "Aandachtspunt: wie kan nadeel ondervinden?",
+              "Nog te onderzoeken: Hoe brengen we wensen en ingrediënten duidelijk in beeld?"
+            ],
+            "feedback": "Onderbouw je eigen oplossing met een bron en bespreek welke voorwaarden nodig zijn."
+          }
+        ]
+      },
+      {
+        "id": "gevolg-a",
+        "type": "outcome",
+        "spreker": "saarah",
+        "nextNode": "reflectie"
+      },
+      {
+        "id": "gevolg-b",
+        "type": "outcome",
+        "spreker": "saarah",
+        "nextNode": "reflectie"
+      },
+      {
+        "id": "gevolg-c",
+        "type": "outcome",
+        "spreker": "saarah",
+        "nextNode": "reflectie"
+      },
+      {
+        "id": "gevolg-eigen",
+        "type": "outcome",
+        "spreker": "saarah",
+        "nextNode": "reflectie"
+      },
+      {
+        "id": "reflectie",
+        "type": "end",
+        "spreker": "klaas",
+        "tekst": "Denk terug aan beide standpunten. Er is ruimte voor verschillende onderbouwde keuzes.",
+        "reflectievragen": [
+          "Hoe bespreek je aanbod zonder oordeel over iemands lichaam of eetkeuze?",
+          "Hoe brengen we wensen en ingrediënten duidelijk in beeld? Leg uit hoe je dat zou onderzoeken."
+        ],
+        "bewijsstuk": "Een onderbouwd voorstel, klassikaal debat, vergelijking en reflectie."
+      }
+    ],
+    "docent": {
+      "stelling": "Kies voorstel A: Kies enkele betaalbare gevarieerde opties.",
+      "voor": "Overzicht en betaalbaarheid.",
+      "tegen": "Niet iedere wens past.",
+      "rollen": "HumAAn, sAArah, andere betrokkenen en een gespreksleider"
+    }
+  },
+  {
+    "id": "herstel-01",
+    "versie": 1,
+    "locatieId": "veiligheid",
+    "niveau": "Mbo 2 · verdieping mogelijk",
+    "titel": "Een tweede kans na schade",
+    "dimensie": "Politiek-juridisch",
+    "toekomstThema": "Macht en besluitvorming",
+    "duur": "15–20 min",
+    "leerdoelen": [
+      "De belangen van MagistrAAt en ReclasserAAr herkennen",
+      "Feiten, verwachtingen en ontbrekende informatie onderscheiden",
+      "Een keuze beargumenteren binnen politiek-juridisch",
+      "Na debat opnieuw afwegen en reflecteren"
+    ],
+    "startNode": "situatie",
+    "hints": {
+      "context": "Welke rechten en grenzen moeten bij elk proces bewaakt worden?",
+      "sources": "Wat wil de benadeelde en wat is haalbaar?",
+      "choice": "Weeg de twee belangen en gebruik ten minste één bron.",
+      "outcome": "Wat wil de benadeelde en wat is haalbaar?",
+      "end": "Welke rechten en grenzen moeten bij elk proces bewaakt worden?"
+    },
+    "bronnen": [
+      {
+        "id": "bron-1",
+        "titel": "Situatie bij Gemeenschapsruimte bij het politiebureau",
+        "type": "Fictief verslag",
+        "tekst": "In de fictieve zaak is tijdens een woordenwisseling een buurthuisraam beschadigd. De schade is vastgesteld; betrokkenen bespreken vrijwillig hoe herstel mogelijk is."
+      },
+      {
+        "id": "bron-2",
+        "titel": "Interviews op locatie",
+        "type": "Fictieve getuigenissen",
+        "tekst": "MagistrAAt: “Ik wil een zorgvuldig en controleerbaar proces dat alle rechten respecteert.” ReclasserAAr: “Ik wil herhaling voorkomen en helpen afspraken na te komen, zonder druk op de benadeelde.” AdvocAAt: “Iedereen moet duidelijke informatie over afspraken, rechten en grenzen krijgen.” CriminAAl: “Ik speel de fictieve rol van de inwoner die schade veroorzaakte. Ik wil verantwoordelijkheid nemen en een haalbare afspraak maken.” SlachtoffAA: “Ik wil zelf bepalen of ik aan een gesprek deelneem. Herstel mag geen druk betekenen.” Dit zijn standpunten en ervaringen, geen bewezen effecten."
+      },
+      {
+        "id": "bron-3",
+        "titel": "Wat weten we nog niet?",
+        "type": "Fictieve onderzoeksnotitie",
+        "tekst": "De wensen van de benadeelde en de haalbaarheid van afspraken moeten nog worden vastgesteld. Wat wil de benadeelde en wat is haalbaar?"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "situatie",
+        "type": "context",
+        "spreker": "magistraat",
+        "tekst": "In de fictieve zaak is tijdens een woordenwisseling een buurthuisraam beschadigd. De schade is vastgesteld; betrokkenen bespreken vrijwillig hoe herstel mogelijk is. MagistrAAt en ReclasserAAr denken verschillend over de aanpak.",
+        "nextNode": "onderzoek"
+      },
+      {
+        "id": "onderzoek",
+        "type": "sources",
+        "spreker": "reclasseraar",
+        "tekst": "Ik wil herhaling voorkomen en helpen afspraken na te komen, zonder druk op de benadeelde. De wensen van de benadeelde en de haalbaarheid van afspraken moeten nog worden vastgesteld. Bekijk de drie bronnen.",
+        "nextNode": "keuze"
+      },
+      {
+        "id": "keuze",
+        "type": "choice",
+        "spreker": "magistraat",
+        "tekst": "Welk voorstel adviseer jij? Onderbouw je keuze met een bron en houd rekening met beide belangen.",
+        "keuzes": [
+          {
+            "id": "a",
+            "label": "Onderzoek vergoeding en duidelijke afspraken",
+            "nextNode": "gevolg-a",
+            "gevolgen": [
+              "Kans: Schadeherstel staat centraal.",
+              "Aandachtspunt: afspraken moeten haalbaar zijn.",
+              "Nog te onderzoeken: Wat wil de benadeelde en wat is haalbaar?"
+            ],
+            "feedback": "Leg uit hoe jouw voorstel rekening houdt met MagistrAAt én ReclasserAAr. Wat wil de benadeelde en wat is haalbaar?"
+          },
+          {
+            "id": "b",
+            "label": "Bied vrijwillig begeleid herstelgesprek aan",
+            "nextNode": "gevolg-b",
+            "gevolgen": [
+              "Kans: Er is ruimte voor erkenning.",
+              "Aandachtspunt: deelname is nooit verplicht.",
+              "Nog te onderzoeken: Wat wil de benadeelde en wat is haalbaar?"
+            ],
+            "feedback": "Leg uit hoe jouw voorstel rekening houdt met MagistrAAt én ReclasserAAr. Wat wil de benadeelde en wat is haalbaar?"
+          },
+          {
+            "id": "c",
+            "label": "Combineer passende herstelafspraken met begeleiding",
+            "nextNode": "gevolg-c",
+            "gevolgen": [
+              "Kans: Afspraken kunnen worden gevolgd.",
+              "Aandachtspunt: begeleiding kost tijd.",
+              "Nog te onderzoeken: Wat wil de benadeelde en wat is haalbaar?"
+            ],
+            "feedback": "Leg uit hoe jouw voorstel rekening houdt met MagistrAAt én ReclasserAAr. Wat wil de benadeelde en wat is haalbaar?"
+          },
+          {
+            "id": "eigen",
+            "label": "Stel een eigen oplossing voor",
+            "nextNode": "gevolg-eigen",
+            "gevolgen": [
+              "Kans: beschrijf welke verbetering je verwacht.",
+              "Aandachtspunt: wie kan nadeel ondervinden?",
+              "Nog te onderzoeken: Wat wil de benadeelde en wat is haalbaar?"
+            ],
+            "feedback": "Onderbouw je eigen oplossing met een bron en bespreek welke voorwaarden nodig zijn."
+          }
+        ]
+      },
+      {
+        "id": "gevolg-a",
+        "type": "outcome",
+        "spreker": "reclasseraar",
+        "nextNode": "reflectie"
+      },
+      {
+        "id": "gevolg-b",
+        "type": "outcome",
+        "spreker": "reclasseraar",
+        "nextNode": "reflectie"
+      },
+      {
+        "id": "gevolg-c",
+        "type": "outcome",
+        "spreker": "reclasseraar",
+        "nextNode": "reflectie"
+      },
+      {
+        "id": "gevolg-eigen",
+        "type": "outcome",
+        "spreker": "reclasseraar",
+        "nextNode": "reflectie"
+      },
+      {
+        "id": "reflectie",
+        "type": "end",
+        "spreker": "klaas",
+        "tekst": "Denk terug aan beide standpunten. Er is ruimte voor verschillende onderbouwde keuzes.",
+        "reflectievragen": [
+          "Welke rechten en grenzen moeten bij elk proces bewaakt worden?",
+          "Wat wil de benadeelde en wat is haalbaar? Leg uit hoe je dat zou onderzoeken."
+        ],
+        "bewijsstuk": "Een onderbouwd voorstel, klassikaal debat, vergelijking en reflectie."
+      }
+    ],
+    "docent": {
+      "stelling": "Kies voorstel A: Onderzoek vergoeding en duidelijke afspraken.",
+      "voor": "Schadeherstel staat centraal.",
+      "tegen": "Afspraken moeten haalbaar zijn.",
+      "rollen": "MagistrAAt, ReclasserAAr, andere betrokkenen en een gespreksleider"
+    }
+  },
+  {
+    "id": "gebarentaal-01",
+    "versie": 1,
+    "locatieId": "wonen",
+    "niveau": "Mbo 2 · verdieping mogelijk",
+    "titel": "Iedereen kan de activiteit volgen",
+    "dimensie": "Sociaal-maatschappelijk",
+    "toekomstThema": "Individu en groep",
+    "duur": "15–20 min",
+    "leerdoelen": [
+      "De belangen van GebAAr en non-binAAr herkennen",
+      "Feiten, verwachtingen en ontbrekende informatie onderscheiden",
+      "Een keuze beargumenteren binnen sociaal-maatschappelijk",
+      "Na debat opnieuw afwegen en reflecteren"
+    ],
+    "startNode": "situatie",
+    "hints": {
+      "context": "Hoe controleer je of iedereen mee kan doen?",
+      "sources": "Hoe vraag je naar behoeften zonder persoonlijke informatie openbaar te maken?",
+      "choice": "Weeg de twee belangen en gebruik ten minste één bron.",
+      "outcome": "Hoe vraag je naar behoeften zonder persoonlijke informatie openbaar te maken?",
+      "end": "Hoe controleer je of iedereen mee kan doen?"
+    },
+    "bronnen": [
+      {
+        "id": "bron-1",
+        "titel": "Situatie bij Buurthuis, activiteitenzaal",
+        "type": "Fictief verslag",
+        "tekst": "De vereniging organiseert een workshop voor dertig deelnemers. De organisatie heeft een scherm en kan vooraf materialen delen."
+      },
+      {
+        "id": "bron-2",
+        "titel": "Interviews op locatie",
+        "type": "Fictieve getuigenissen",
+        "tekst": "GebAAr: “Ik wil informatie kunnen volgen op een manier die voor mij werkt.” non-binAAr: “Ik wil dat deelnemers hun behoeften vooraf kunnen aangeven zonder zich te hoeven verantwoorden.” Dit zijn standpunten en ervaringen, geen bewezen effecten."
+      },
+      {
+        "id": "bron-3",
+        "titel": "Wat weten we nog niet?",
+        "type": "Fictieve onderzoeksnotitie",
+        "tekst": "Er is nog niet gevraagd welke communicatiemiddelen deelnemers nodig hebben. Hoe vraag je naar behoeften zonder persoonlijke informatie openbaar te maken?"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "situatie",
+        "type": "context",
+        "spreker": "gebaar",
+        "tekst": "De vereniging organiseert een workshop voor dertig deelnemers. De organisatie heeft een scherm en kan vooraf materialen delen. GebAAr en non-binAAr denken verschillend over de aanpak.",
+        "nextNode": "onderzoek"
+      },
+      {
+        "id": "onderzoek",
+        "type": "sources",
+        "spreker": "non-binaar",
+        "tekst": "Ik wil dat deelnemers hun behoeften vooraf kunnen aangeven zonder zich te hoeven verantwoorden. Er is nog niet gevraagd welke communicatiemiddelen deelnemers nodig hebben. Bekijk de drie bronnen.",
+        "nextNode": "keuze"
+      },
+      {
+        "id": "keuze",
+        "type": "choice",
+        "spreker": "gebaar",
+        "tekst": "Welk voorstel adviseer jij? Onderbouw je keuze met een bron en houd rekening met beide belangen.",
+        "keuzes": [
+          {
+            "id": "a",
+            "label": "Gebruik visuele instructies en geschreven informatie",
+            "nextNode": "gevolg-a",
+            "gevolgen": [
+              "Kans: Meer informatievormen.",
+              "Aandachtspunt: niet iedere behoefte wordt gedekt.",
+              "Nog te onderzoeken: Hoe vraag je naar behoeften zonder persoonlijke informatie openbaar te maken?"
+            ],
+            "feedback": "Leg uit hoe jouw voorstel rekening houdt met GebAAr én non-binAAr. Hoe vraag je naar behoeften zonder persoonlijke informatie openbaar te maken?"
+          },
+          {
+            "id": "b",
+            "label": "Vraag deelnemers vooraf welke ondersteuning ze wensen",
+            "nextNode": "gevolg-b",
+            "gevolgen": [
+              "Kans: Gericht maatwerk.",
+              "Aandachtspunt: voldoende voorbereiding nodig.",
+              "Nog te onderzoeken: Hoe vraag je naar behoeften zonder persoonlijke informatie openbaar te maken?"
+            ],
+            "feedback": "Leg uit hoe jouw voorstel rekening houdt met GebAAr én non-binAAr. Hoe vraag je naar behoeften zonder persoonlijke informatie openbaar te maken?"
+          },
+          {
+            "id": "c",
+            "label": "Combineer toegankelijke standaardinformatie met ondersteuning op verzoek",
+            "nextNode": "gevolg-c",
+            "gevolgen": [
+              "Kans: Meer manieren om mee te doen.",
+              "Aandachtspunt: tijd en middelen nodig.",
+              "Nog te onderzoeken: Hoe vraag je naar behoeften zonder persoonlijke informatie openbaar te maken?"
+            ],
+            "feedback": "Leg uit hoe jouw voorstel rekening houdt met GebAAr én non-binAAr. Hoe vraag je naar behoeften zonder persoonlijke informatie openbaar te maken?"
+          },
+          {
+            "id": "eigen",
+            "label": "Stel een eigen oplossing voor",
+            "nextNode": "gevolg-eigen",
+            "gevolgen": [
+              "Kans: beschrijf welke verbetering je verwacht.",
+              "Aandachtspunt: wie kan nadeel ondervinden?",
+              "Nog te onderzoeken: Hoe vraag je naar behoeften zonder persoonlijke informatie openbaar te maken?"
+            ],
+            "feedback": "Onderbouw je eigen oplossing met een bron en bespreek welke voorwaarden nodig zijn."
+          }
+        ]
+      },
+      {
+        "id": "gevolg-a",
+        "type": "outcome",
+        "spreker": "non-binaar",
+        "nextNode": "reflectie"
+      },
+      {
+        "id": "gevolg-b",
+        "type": "outcome",
+        "spreker": "non-binaar",
+        "nextNode": "reflectie"
+      },
+      {
+        "id": "gevolg-c",
+        "type": "outcome",
+        "spreker": "non-binaar",
+        "nextNode": "reflectie"
+      },
+      {
+        "id": "gevolg-eigen",
+        "type": "outcome",
+        "spreker": "non-binaar",
+        "nextNode": "reflectie"
+      },
+      {
+        "id": "reflectie",
+        "type": "end",
+        "spreker": "klaas",
+        "tekst": "Denk terug aan beide standpunten. Er is ruimte voor verschillende onderbouwde keuzes.",
+        "reflectievragen": [
+          "Hoe controleer je of iedereen mee kan doen?",
+          "Hoe vraag je naar behoeften zonder persoonlijke informatie openbaar te maken? Leg uit hoe je dat zou onderzoeken."
+        ],
+        "bewijsstuk": "Een onderbouwd voorstel, klassikaal debat, vergelijking en reflectie."
+      }
+    ],
+    "docent": {
+      "stelling": "Kies voorstel A: Gebruik visuele instructies en geschreven informatie.",
+      "voor": "Meer informatievormen.",
+      "tegen": "Niet iedere behoefte wordt gedekt.",
+      "rollen": "GebAAr, non-binAAr, andere betrokkenen en een gespreksleider"
+    }
+  },
+  {
+    "id": "vacature-01",
+    "versie": 1,
+    "locatieId": "werk",
+    "niveau": "Mbo 2 · verdieping mogelijk",
+    "titel": "Een eerlijke kans op werk",
+    "dimensie": "Economisch",
+    "toekomstThema": "Maatschappij en werk",
+    "duur": "15–20 min",
+    "leerdoelen": [
+      "De belangen van MigrAAnt en WerkloozAA herkennen",
+      "Feiten, verwachtingen en ontbrekende informatie onderscheiden",
+      "Een keuze beargumenteren binnen economisch",
+      "Na debat opnieuw afwegen en reflecteren"
+    ],
+    "startNode": "situatie",
+    "hints": {
+      "context": "Welke criteria zijn echt nodig voor deze functie?",
+      "sources": "Hoe voorkomen we dat irrelevante kenmerken invloed hebben?",
+      "choice": "Weeg de twee belangen en gebruik ten minste één bron.",
+      "outcome": "Hoe voorkomen we dat irrelevante kenmerken invloed hebben?",
+      "end": "Welke criteria zijn echt nodig voor deze functie?"
+    },
+    "bronnen": [
+      {
+        "id": "bron-1",
+        "titel": "Situatie bij Werkcentrum, vacaturebalie",
+        "type": "Fictief verslag",
+        "tekst": "Een ICT-bedrijf heeft één vacature met twaalf kandidaten. De vacature noemt drie relevante vaardigheden; de selectieprocedure is nog niet vastgesteld."
+      },
+      {
+        "id": "bron-2",
+        "titel": "Interviews op locatie",
+        "type": "Fictieve getuigenissen",
+        "tekst": "MigrAAnt: “Ik wil dat kandidaten beoordeeld worden op vaardigheden die bij het werk passen.” WerkloozAA: “Ik wil een duidelijke procedure met dezelfde kansen voor iedereen.” Dit zijn standpunten en ervaringen, geen bewezen effecten."
+      },
+      {
+        "id": "bron-3",
+        "titel": "Wat weten we nog niet?",
+        "type": "Fictieve onderzoeksnotitie",
+        "tekst": "Nog onbekend is of de selectie kandidaten gelijkwaardig beoordeelt. Hoe voorkomen we dat irrelevante kenmerken invloed hebben?"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "situatie",
+        "type": "context",
+        "spreker": "migraant",
+        "tekst": "Een ICT-bedrijf heeft één vacature met twaalf kandidaten. De vacature noemt drie relevante vaardigheden; de selectieprocedure is nog niet vastgesteld. MigrAAnt en WerkloozAA denken verschillend over de aanpak.",
+        "nextNode": "onderzoek"
+      },
+      {
+        "id": "onderzoek",
+        "type": "sources",
+        "spreker": "werkloozaa",
+        "tekst": "Ik wil een duidelijke procedure met dezelfde kansen voor iedereen. Nog onbekend is of de selectie kandidaten gelijkwaardig beoordeelt. Bekijk de drie bronnen.",
+        "nextNode": "keuze"
+      },
+      {
+        "id": "keuze",
+        "type": "choice",
+        "spreker": "migraant",
+        "tekst": "Welk voorstel adviseer jij? Onderbouw je keuze met een bron en houd rekening met beide belangen.",
+        "keuzes": [
+          {
+            "id": "a",
+            "label": "Gebruik een uniforme praktische opdracht",
+            "nextNode": "gevolg-a",
+            "gevolgen": [
+              "Kans: Vaardigheden zijn vergelijkbaar.",
+              "Aandachtspunt: toegankelijkheid en tijd vragen aandacht.",
+              "Nog te onderzoeken: Hoe voorkomen we dat irrelevante kenmerken invloed hebben?"
+            ],
+            "feedback": "Leg uit hoe jouw voorstel rekening houdt met MigrAAnt én WerkloozAA. Hoe voorkomen we dat irrelevante kenmerken invloed hebben?"
+          },
+          {
+            "id": "b",
+            "label": "Gebruik gestructureerde gesprekken met dezelfde vragen",
+            "nextNode": "gevolg-b",
+            "gevolgen": [
+              "Kans: Ruimte voor uitleg.",
+              "Aandachtspunt: duidelijke beoordelingscriteria nodig.",
+              "Nog te onderzoeken: Hoe voorkomen we dat irrelevante kenmerken invloed hebben?"
+            ],
+            "feedback": "Leg uit hoe jouw voorstel rekening houdt met MigrAAnt én WerkloozAA. Hoe voorkomen we dat irrelevante kenmerken invloed hebben?"
+          },
+          {
+            "id": "c",
+            "label": "Combineer een opdracht met een kort gestructureerd gesprek",
+            "nextNode": "gevolg-c",
+            "gevolgen": [
+              "Kans: Meer informatie.",
+              "Aandachtspunt: kost kandidaten en bedrijf meer tijd.",
+              "Nog te onderzoeken: Hoe voorkomen we dat irrelevante kenmerken invloed hebben?"
+            ],
+            "feedback": "Leg uit hoe jouw voorstel rekening houdt met MigrAAnt én WerkloozAA. Hoe voorkomen we dat irrelevante kenmerken invloed hebben?"
+          },
+          {
+            "id": "eigen",
+            "label": "Stel een eigen oplossing voor",
+            "nextNode": "gevolg-eigen",
+            "gevolgen": [
+              "Kans: beschrijf welke verbetering je verwacht.",
+              "Aandachtspunt: wie kan nadeel ondervinden?",
+              "Nog te onderzoeken: Hoe voorkomen we dat irrelevante kenmerken invloed hebben?"
+            ],
+            "feedback": "Onderbouw je eigen oplossing met een bron en bespreek welke voorwaarden nodig zijn."
+          }
+        ]
+      },
+      {
+        "id": "gevolg-a",
+        "type": "outcome",
+        "spreker": "werkloozaa",
+        "nextNode": "reflectie"
+      },
+      {
+        "id": "gevolg-b",
+        "type": "outcome",
+        "spreker": "werkloozaa",
+        "nextNode": "reflectie"
+      },
+      {
+        "id": "gevolg-c",
+        "type": "outcome",
+        "spreker": "werkloozaa",
+        "nextNode": "reflectie"
+      },
+      {
+        "id": "gevolg-eigen",
+        "type": "outcome",
+        "spreker": "werkloozaa",
+        "nextNode": "reflectie"
+      },
+      {
+        "id": "reflectie",
+        "type": "end",
+        "spreker": "klaas",
+        "tekst": "Denk terug aan beide standpunten. Er is ruimte voor verschillende onderbouwde keuzes.",
+        "reflectievragen": [
+          "Welke criteria zijn echt nodig voor deze functie?",
+          "Hoe voorkomen we dat irrelevante kenmerken invloed hebben? Leg uit hoe je dat zou onderzoeken."
+        ],
+        "bewijsstuk": "Een onderbouwd voorstel, klassikaal debat, vergelijking en reflectie."
+      }
+    ],
+    "docent": {
+      "stelling": "Kies voorstel A: Gebruik een uniforme praktische opdracht.",
+      "voor": "Vaardigheden zijn vergelijkbaar.",
+      "tegen": "Toegankelijkheid en tijd vragen aandacht.",
+      "rollen": "MigrAAnt, WerkloozAA, andere betrokkenen en een gespreksleider"
+    }
+  },
+  {
+    "id": "rookruimte-01",
+    "versie": 1,
+    "locatieId": "zorg",
+    "niveau": "Mbo 2 · verdieping mogelijk",
+    "titel": "Een prettige ingang voor iedereen",
+    "dimensie": "Vitaal burgerschap",
+    "toekomstThema": "Individu en groep",
+    "duur": "15–20 min",
+    "leerdoelen": [
+      "De belangen van hAArrie en OopAA herkennen",
+      "Feiten, verwachtingen en ontbrekende informatie onderscheiden",
+      "Een keuze beargumenteren binnen vitaal burgerschap",
+      "Na debat opnieuw afwegen en reflecteren"
+    ],
+    "startNode": "situatie",
+    "hints": {
+      "context": "Hoe spreek je iemand respectvol aan op gedeelde ruimte?",
+      "sources": "Welke afspraken zijn uitvoerbaar en passen bij de geldende regels?",
+      "choice": "Weeg de twee belangen en gebruik ten minste één bron.",
+      "outcome": "Welke afspraken zijn uitvoerbaar en passen bij de geldende regels?",
+      "end": "Hoe spreek je iemand respectvol aan op gedeelde ruimte?"
+    },
+    "bronnen": [
+      {
+        "id": "bron-1",
+        "titel": "Situatie bij Ingang van het gezondheidscentrum",
+        "type": "Fictief verslag",
+        "tekst": "Bezoekers ervaren soms rook bij de ingang van het centrum. De organisatie onderzoekt de toegangsroute en mogelijke afspraken."
+      },
+      {
+        "id": "bron-2",
+        "titel": "Interviews op locatie",
+        "type": "Fictieve getuigenissen",
+        "tekst": "hAArrie: “Ik wil een duidelijke afspraak en een plek waar anderen geen overlast ervaren.” OopAA: “Ik wil dat ik zonder rook bij mijn afspraak kan komen.” Dit zijn standpunten en ervaringen, geen bewezen effecten."
+      },
+      {
+        "id": "bron-3",
+        "titel": "Wat weten we nog niet?",
+        "type": "Fictieve onderzoeksnotitie",
+        "tekst": "De organisatie heeft bezoekers nog niet geraadpleegd en moet geldende regels controleren. Welke afspraken zijn uitvoerbaar en passen bij de geldende regels?"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "situatie",
+        "type": "context",
+        "spreker": "haarrie",
+        "tekst": "Bezoekers ervaren soms rook bij de ingang van het centrum. De organisatie onderzoekt de toegangsroute en mogelijke afspraken. hAArrie en OopAA denken verschillend over de aanpak.",
+        "nextNode": "onderzoek"
+      },
+      {
+        "id": "onderzoek",
+        "type": "sources",
+        "spreker": "oopaa",
+        "tekst": "Ik wil dat ik zonder rook bij mijn afspraak kan komen. De organisatie heeft bezoekers nog niet geraadpleegd en moet geldende regels controleren. Bekijk de drie bronnen.",
+        "nextNode": "keuze"
+      },
+      {
+        "id": "keuze",
+        "type": "choice",
+        "spreker": "haarrie",
+        "tekst": "Welk voorstel adviseer jij? Onderbouw je keuze met een bron en houd rekening met beide belangen.",
+        "keuzes": [
+          {
+            "id": "a",
+            "label": "Maak de gehele entree rookvrij met duidelijke informatie",
+            "nextNode": "gevolg-a",
+            "gevolgen": [
+              "Kans: De toegang kan prettiger worden.",
+              "Aandachtspunt: afspraken moeten worden gehandhaafd.",
+              "Nog te onderzoeken: Welke afspraken zijn uitvoerbaar en passen bij de geldende regels?"
+            ],
+            "feedback": "Leg uit hoe jouw voorstel rekening houdt met hAArrie én OopAA. Welke afspraken zijn uitvoerbaar en passen bij de geldende regels?"
+          },
+          {
+            "id": "b",
+            "label": "Onderzoek een afgelegen toegestane plek buiten de looproute",
+            "nextNode": "gevolg-b",
+            "gevolgen": [
+              "Kans: Minder hinder bij entree mogelijk.",
+              "Aandachtspunt: locatie en regels toetsen.",
+              "Nog te onderzoeken: Welke afspraken zijn uitvoerbaar en passen bij de geldende regels?"
+            ],
+            "feedback": "Leg uit hoe jouw voorstel rekening houdt met hAArrie én OopAA. Welke afspraken zijn uitvoerbaar en passen bij de geldende regels?"
+          },
+          {
+            "id": "c",
+            "label": "Combineer rookvrije toegang met overleg en vrijwillige ondersteuning",
+            "nextNode": "gevolg-c",
+            "gevolgen": [
+              "Kans: Meer aandacht voor verschillende behoeften.",
+              "Aandachtspunt: organisatie kost tijd.",
+              "Nog te onderzoeken: Welke afspraken zijn uitvoerbaar en passen bij de geldende regels?"
+            ],
+            "feedback": "Leg uit hoe jouw voorstel rekening houdt met hAArrie én OopAA. Welke afspraken zijn uitvoerbaar en passen bij de geldende regels?"
+          },
+          {
+            "id": "eigen",
+            "label": "Stel een eigen oplossing voor",
+            "nextNode": "gevolg-eigen",
+            "gevolgen": [
+              "Kans: beschrijf welke verbetering je verwacht.",
+              "Aandachtspunt: wie kan nadeel ondervinden?",
+              "Nog te onderzoeken: Welke afspraken zijn uitvoerbaar en passen bij de geldende regels?"
+            ],
+            "feedback": "Onderbouw je eigen oplossing met een bron en bespreek welke voorwaarden nodig zijn."
+          }
+        ]
+      },
+      {
+        "id": "gevolg-a",
+        "type": "outcome",
+        "spreker": "oopaa",
+        "nextNode": "reflectie"
+      },
+      {
+        "id": "gevolg-b",
+        "type": "outcome",
+        "spreker": "oopaa",
+        "nextNode": "reflectie"
+      },
+      {
+        "id": "gevolg-c",
+        "type": "outcome",
+        "spreker": "oopaa",
+        "nextNode": "reflectie"
+      },
+      {
+        "id": "gevolg-eigen",
+        "type": "outcome",
+        "spreker": "oopaa",
+        "nextNode": "reflectie"
+      },
+      {
+        "id": "reflectie",
+        "type": "end",
+        "spreker": "klaas",
+        "tekst": "Denk terug aan beide standpunten. Er is ruimte voor verschillende onderbouwde keuzes.",
+        "reflectievragen": [
+          "Hoe spreek je iemand respectvol aan op gedeelde ruimte?",
+          "Welke afspraken zijn uitvoerbaar en passen bij de geldende regels? Leg uit hoe je dat zou onderzoeken."
+        ],
+        "bewijsstuk": "Een onderbouwd voorstel, klassikaal debat, vergelijking en reflectie."
+      }
+    ],
+    "docent": {
+      "stelling": "Kies voorstel A: Maak de gehele entree rookvrij met duidelijke informatie.",
+      "voor": "De toegang kan prettiger worden.",
+      "tegen": "Afspraken moeten worden gehandhaafd.",
+      "rollen": "hAArrie, OopAA, andere betrokkenen en een gespreksleider"
+    }
+  },
+  {
+    "id": "broncheck-01",
+    "versie": 1,
+    "locatieId": "media",
+    "niveau": "Mbo 2 · verdieping mogelijk",
+    "titel": "Wie bepaalt wat waar is?",
+    "dimensie": "Politiek-juridisch",
+    "toekomstThema": "Macht en besluitvorming",
+    "duur": "15–20 min",
+    "leerdoelen": [
+      "De belangen van PropagAAnda en sAAm herkennen",
+      "Feiten, verwachtingen en ontbrekende informatie onderscheiden",
+      "Een keuze beargumenteren binnen politiek-juridisch",
+      "Na debat opnieuw afwegen en reflecteren"
+    ],
+    "startNode": "situatie",
+    "hints": {
+      "context": "Hoe herken en controleer je overtuigende boodschappen?",
+      "sources": "Welke bewijzen zijn nodig voor een uitspraak over geld?",
+      "choice": "Weeg de twee belangen en gebruik ten minste één bron.",
+      "outcome": "Welke bewijzen zijn nodig voor een uitspraak over geld?",
+      "end": "Hoe herken en controleer je overtuigende boodschappen?"
+    },
+    "bronnen": [
+      {
+        "id": "bron-1",
+        "titel": "Situatie bij Nieuwsredactie",
+        "type": "Fictief verslag",
+        "tekst": "Een fictieve campagne beweert dat een nieuw stadsplan iedereen geld oplevert. De campagne geeft geen berekening; de gemeente heeft alleen een voorlopig voorstel gepubliceerd."
+      },
+      {
+        "id": "bron-2",
+        "titel": "Interviews op locatie",
+        "type": "Fictieve getuigenissen",
+        "tekst": "PropagAAnda: “In mijn debatrol probeer ik aandacht te krijgen met een overtuigende boodschap, ook als details ontbreken.” sAAm: “Ik wil dat inwoners het verschil kunnen zien tussen reclame, meningen en controleerbare feiten.” Dit zijn standpunten en ervaringen, geen bewezen effecten."
+      },
+      {
+        "id": "bron-3",
+        "titel": "Wat weten we nog niet?",
+        "type": "Fictieve onderzoeksnotitie",
+        "tekst": "De effecten zijn nog niet berekend en bronnen zijn niet onafhankelijk gecontroleerd. Welke bewijzen zijn nodig voor een uitspraak over geld?"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "situatie",
+        "type": "context",
+        "spreker": "propagaanda",
+        "tekst": "Een fictieve campagne beweert dat een nieuw stadsplan iedereen geld oplevert. De campagne geeft geen berekening; de gemeente heeft alleen een voorlopig voorstel gepubliceerd. PropagAAnda en sAAm denken verschillend over de aanpak.",
+        "nextNode": "onderzoek"
+      },
+      {
+        "id": "onderzoek",
+        "type": "sources",
+        "spreker": "saam",
+        "tekst": "Ik wil dat inwoners het verschil kunnen zien tussen reclame, meningen en controleerbare feiten. De effecten zijn nog niet berekend en bronnen zijn niet onafhankelijk gecontroleerd. Bekijk de drie bronnen.",
+        "nextNode": "keuze"
+      },
+      {
+        "id": "keuze",
+        "type": "choice",
+        "spreker": "propagaanda",
+        "tekst": "Welk voorstel adviseer jij? Onderbouw je keuze met een bron en houd rekening met beide belangen.",
+        "keuzes": [
+          {
+            "id": "a",
+            "label": "Publiceer alleen gecontroleerde feiten en benoem onzekerheid",
+            "nextNode": "gevolg-a",
+            "gevolgen": [
+              "Kans: Meer betrouwbaarheid.",
+              "Aandachtspunt: informatie kan later komen.",
+              "Nog te onderzoeken: Welke bewijzen zijn nodig voor een uitspraak over geld?"
+            ],
+            "feedback": "Leg uit hoe jouw voorstel rekening houdt met PropagAAnda én sAAm. Welke bewijzen zijn nodig voor een uitspraak over geld?"
+          },
+          {
+            "id": "b",
+            "label": "Publiceer de campagne met duidelijke context en bronvermelding",
+            "nextNode": "gevolg-b",
+            "gevolgen": [
+              "Kans: Inwoners zien de boodschap.",
+              "Aandachtspunt: herhaling kan misleiden.",
+              "Nog te onderzoeken: Welke bewijzen zijn nodig voor een uitspraak over geld?"
+            ],
+            "feedback": "Leg uit hoe jouw voorstel rekening houdt met PropagAAnda én sAAm. Welke bewijzen zijn nodig voor een uitspraak over geld?"
+          },
+          {
+            "id": "c",
+            "label": "Vraag onafhankelijke uitleg en publiceer daarna een vergelijking",
+            "nextNode": "gevolg-c",
+            "gevolgen": [
+              "Kans: Meer context.",
+              "Aandachtspunt: verificatie kost tijd.",
+              "Nog te onderzoeken: Welke bewijzen zijn nodig voor een uitspraak over geld?"
+            ],
+            "feedback": "Leg uit hoe jouw voorstel rekening houdt met PropagAAnda én sAAm. Welke bewijzen zijn nodig voor een uitspraak over geld?"
+          },
+          {
+            "id": "eigen",
+            "label": "Stel een eigen oplossing voor",
+            "nextNode": "gevolg-eigen",
+            "gevolgen": [
+              "Kans: beschrijf welke verbetering je verwacht.",
+              "Aandachtspunt: wie kan nadeel ondervinden?",
+              "Nog te onderzoeken: Welke bewijzen zijn nodig voor een uitspraak over geld?"
+            ],
+            "feedback": "Onderbouw je eigen oplossing met een bron en bespreek welke voorwaarden nodig zijn."
+          }
+        ]
+      },
+      {
+        "id": "gevolg-a",
+        "type": "outcome",
+        "spreker": "saam",
+        "nextNode": "reflectie"
+      },
+      {
+        "id": "gevolg-b",
+        "type": "outcome",
+        "spreker": "saam",
+        "nextNode": "reflectie"
+      },
+      {
+        "id": "gevolg-c",
+        "type": "outcome",
+        "spreker": "saam",
+        "nextNode": "reflectie"
+      },
+      {
+        "id": "gevolg-eigen",
+        "type": "outcome",
+        "spreker": "saam",
+        "nextNode": "reflectie"
+      },
+      {
+        "id": "reflectie",
+        "type": "end",
+        "spreker": "klaas",
+        "tekst": "Denk terug aan beide standpunten. Er is ruimte voor verschillende onderbouwde keuzes.",
+        "reflectievragen": [
+          "Hoe herken en controleer je overtuigende boodschappen?",
+          "Welke bewijzen zijn nodig voor een uitspraak over geld? Leg uit hoe je dat zou onderzoeken."
+        ],
+        "bewijsstuk": "Een onderbouwd voorstel, klassikaal debat, vergelijking en reflectie."
+      }
+    ],
+    "docent": {
+      "stelling": "Kies voorstel A: Publiceer alleen gecontroleerde feiten en benoem onzekerheid.",
+      "voor": "Meer betrouwbaarheid.",
+      "tegen": "Informatie kan later komen.",
+      "rollen": "PropagAAnda, sAAm, andere betrokkenen en een gespreksleider"
+    }
+  },
+  {
+    "id": "welkom-01",
+    "versie": 1,
+    "locatieId": "wonen",
+    "niveau": "Mbo 2 · verdieping mogelijk",
+    "titel": "Een buurt waar je jezelf kunt zijn",
+    "dimensie": "Sociaal-maatschappelijk",
+    "toekomstThema": "Individu en groep",
+    "duur": "15–20 min",
+    "leerdoelen": [
+      "De belangen van non-binAAr en HumAAn herkennen",
+      "Feiten, verwachtingen en ontbrekende informatie onderscheiden",
+      "Een keuze beargumenteren binnen sociaal-maatschappelijk",
+      "Na debat opnieuw afwegen en reflecteren"
+    ],
+    "startNode": "situatie",
+    "hints": {
+      "context": "Wat doe je als iemand anders aangesproken wil worden?",
+      "sources": "Hoe maken we aansluiten makkelijk zonder persoonlijke uitleg te eisen?",
+      "choice": "Weeg de twee belangen en gebruik ten minste één bron.",
+      "outcome": "Hoe maken we aansluiten makkelijk zonder persoonlijke uitleg te eisen?",
+      "end": "Wat doe je als iemand anders aangesproken wil worden?"
+    },
+    "bronnen": [
+      {
+        "id": "bron-1",
+        "titel": "Situatie bij Buurthuis",
+        "type": "Fictief verslag",
+        "tekst": "Nieuwe en bestaande bewoners organiseren een gezamenlijke kennismakingsavond. Er zijn drie activiteitenruimtes en deelname is vrijwillig."
+      },
+      {
+        "id": "bron-2",
+        "titel": "Interviews op locatie",
+        "type": "Fictieve getuigenissen",
+        "tekst": "non-binAAr: “Ik wil dat mensen zelf kunnen aangeven hoe ze aangesproken willen worden.” HumAAn: “Ik wil dat bewoners elkaar op een open en respectvolle manier ontmoeten.” Dit zijn standpunten en ervaringen, geen bewezen effecten."
+      },
+      {
+        "id": "bron-3",
+        "titel": "Wat weten we nog niet?",
+        "type": "Fictieve onderzoeksnotitie",
+        "tekst": "Nog onbekend is welke drempels bewoners ervaren. Hoe maken we aansluiten makkelijk zonder persoonlijke uitleg te eisen?"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "situatie",
+        "type": "context",
+        "spreker": "non-binaar",
+        "tekst": "Nieuwe en bestaande bewoners organiseren een gezamenlijke kennismakingsavond. Er zijn drie activiteitenruimtes en deelname is vrijwillig. non-binAAr en HumAAn denken verschillend over de aanpak.",
+        "nextNode": "onderzoek"
+      },
+      {
+        "id": "onderzoek",
+        "type": "sources",
+        "spreker": "humaan",
+        "tekst": "Ik wil dat bewoners elkaar op een open en respectvolle manier ontmoeten. Nog onbekend is welke drempels bewoners ervaren. Bekijk de drie bronnen.",
+        "nextNode": "keuze"
+      },
+      {
+        "id": "keuze",
+        "type": "choice",
+        "spreker": "non-binaar",
+        "tekst": "Welk voorstel adviseer jij? Onderbouw je keuze met een bron en houd rekening met beide belangen.",
+        "keuzes": [
+          {
+            "id": "a",
+            "label": "Maak een begeleide kennismakingsronde",
+            "nextNode": "gevolg-a",
+            "gevolgen": [
+              "Kans: Mensen krijgen een uitnodiging.",
+              "Aandachtspunt: sommigen delen liever niets persoonlijks.",
+              "Nog te onderzoeken: Hoe maken we aansluiten makkelijk zonder persoonlijke uitleg te eisen?"
+            ],
+            "feedback": "Leg uit hoe jouw voorstel rekening houdt met non-binAAr én HumAAn. Hoe maken we aansluiten makkelijk zonder persoonlijke uitleg te eisen?"
+          },
+          {
+            "id": "b",
+            "label": "Laat iedereen vrij aansluiten bij activiteiten",
+            "nextNode": "gevolg-b",
+            "gevolgen": [
+              "Kans: Keuzevrijheid.",
+              "Aandachtspunt: nieuwe bewoners kunnen moeite hebben contact te leggen.",
+              "Nog te onderzoeken: Hoe maken we aansluiten makkelijk zonder persoonlijke uitleg te eisen?"
+            ],
+            "feedback": "Leg uit hoe jouw voorstel rekening houdt met non-binAAr én HumAAn. Hoe maken we aansluiten makkelijk zonder persoonlijke uitleg te eisen?"
+          },
+          {
+            "id": "c",
+            "label": "Combineer vrijwillige kennismaking met vrije activiteiten",
+            "nextNode": "gevolg-c",
+            "gevolgen": [
+              "Kans: Meer manieren om aan te sluiten.",
+              "Aandachtspunt: begeleiding en ruimte nodig.",
+              "Nog te onderzoeken: Hoe maken we aansluiten makkelijk zonder persoonlijke uitleg te eisen?"
+            ],
+            "feedback": "Leg uit hoe jouw voorstel rekening houdt met non-binAAr én HumAAn. Hoe maken we aansluiten makkelijk zonder persoonlijke uitleg te eisen?"
+          },
+          {
+            "id": "eigen",
+            "label": "Stel een eigen oplossing voor",
+            "nextNode": "gevolg-eigen",
+            "gevolgen": [
+              "Kans: beschrijf welke verbetering je verwacht.",
+              "Aandachtspunt: wie kan nadeel ondervinden?",
+              "Nog te onderzoeken: Hoe maken we aansluiten makkelijk zonder persoonlijke uitleg te eisen?"
+            ],
+            "feedback": "Onderbouw je eigen oplossing met een bron en bespreek welke voorwaarden nodig zijn."
+          }
+        ]
+      },
+      {
+        "id": "gevolg-a",
+        "type": "outcome",
+        "spreker": "humaan",
+        "nextNode": "reflectie"
+      },
+      {
+        "id": "gevolg-b",
+        "type": "outcome",
+        "spreker": "humaan",
+        "nextNode": "reflectie"
+      },
+      {
+        "id": "gevolg-c",
+        "type": "outcome",
+        "spreker": "humaan",
+        "nextNode": "reflectie"
+      },
+      {
+        "id": "gevolg-eigen",
+        "type": "outcome",
+        "spreker": "humaan",
+        "nextNode": "reflectie"
+      },
+      {
+        "id": "reflectie",
+        "type": "end",
+        "spreker": "klaas",
+        "tekst": "Denk terug aan beide standpunten. Er is ruimte voor verschillende onderbouwde keuzes.",
+        "reflectievragen": [
+          "Wat doe je als iemand anders aangesproken wil worden?",
+          "Hoe maken we aansluiten makkelijk zonder persoonlijke uitleg te eisen? Leg uit hoe je dat zou onderzoeken."
+        ],
+        "bewijsstuk": "Een onderbouwd voorstel, klassikaal debat, vergelijking en reflectie."
+      }
+    ],
+    "docent": {
+      "stelling": "Kies voorstel A: Maak een begeleide kennismakingsronde.",
+      "voor": "Mensen krijgen een uitnodiging.",
+      "tegen": "Sommigen delen liever niets persoonlijks.",
+      "rollen": "non-binAAr, HumAAn, andere betrokkenen en een gespreksleider"
+    }
+  },
+  {
+    "id": "inkoop-01",
+    "versie": 1,
+    "locatieId": "werk",
+    "niveau": "Mbo 2 · verdieping mogelijk",
+    "titel": "Lokaal inkopen of de laagste prijs?",
+    "dimensie": "Economisch",
+    "toekomstThema": "Maatschappij en werk",
+    "duur": "15–20 min",
+    "leerdoelen": [
+      "De belangen van PAAblo en OndernemAAr herkennen",
+      "Feiten, verwachtingen en ontbrekende informatie onderscheiden",
+      "Een keuze beargumenteren binnen economisch",
+      "Na debat opnieuw afwegen en reflecteren"
+    ],
+    "startNode": "situatie",
+    "hints": {
+      "context": "Hoe leg je de keuze uit aan mensen die een ander belang hebben?",
+      "sources": "Welke gegevens maken de offertes echt vergelijkbaar?",
+      "choice": "Weeg de twee belangen en gebruik ten minste één bron.",
+      "outcome": "Welke gegevens maken de offertes echt vergelijkbaar?",
+      "end": "Hoe leg je de keuze uit aan mensen die een ander belang hebben?"
+    },
+    "bronnen": [
+      {
+        "id": "bron-1",
+        "titel": "Situatie bij Winkelwijk, inkoopbalie",
+        "type": "Fictief verslag",
+        "tekst": "Een kleine organisatie wil vijftig werkshirts bestellen. Een lokale offerte kost € 20 per shirt; een andere offerte € 14."
+      },
+      {
+        "id": "bron-2",
+        "titel": "Interviews op locatie",
+        "type": "Fictieve getuigenissen",
+        "tekst": "PAAblo: “Ik wil dat we ook kwaliteit en gevolgen voor de omgeving meenemen.” OndernemAAr: “Ik wil dat de organisatie binnen budget blijft en voldoende shirts kan kopen.” Dit zijn standpunten en ervaringen, geen bewezen effecten."
+      },
+      {
+        "id": "bron-3",
+        "titel": "Wat weten we nog niet?",
+        "type": "Fictieve onderzoeksnotitie",
+        "tekst": "Levensduur, arbeidsomstandigheden, transport en kwaliteit zijn nog onbekend. Welke gegevens maken de offertes echt vergelijkbaar?"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "situatie",
+        "type": "context",
+        "spreker": "paablo",
+        "tekst": "Een kleine organisatie wil vijftig werkshirts bestellen. Een lokale offerte kost € 20 per shirt; een andere offerte € 14. PAAblo en OndernemAAr denken verschillend over de aanpak.",
+        "nextNode": "onderzoek"
+      },
+      {
+        "id": "onderzoek",
+        "type": "sources",
+        "spreker": "ondernemaar",
+        "tekst": "Ik wil dat de organisatie binnen budget blijft en voldoende shirts kan kopen. Levensduur, arbeidsomstandigheden, transport en kwaliteit zijn nog onbekend. Bekijk de drie bronnen.",
+        "nextNode": "keuze"
+      },
+      {
+        "id": "keuze",
+        "type": "choice",
+        "spreker": "paablo",
+        "tekst": "Welk voorstel adviseer jij? Onderbouw je keuze met een bron en houd rekening met beide belangen.",
+        "keuzes": [
+          {
+            "id": "a",
+            "label": "Kies de goedkoopste offerte na kwaliteitscontrole",
+            "nextNode": "gevolg-a",
+            "gevolgen": [
+              "Kans: Minder aanschafkosten.",
+              "Aandachtspunt: andere effecten moeten worden beoordeeld.",
+              "Nog te onderzoeken: Welke gegevens maken de offertes echt vergelijkbaar?"
+            ],
+            "feedback": "Leg uit hoe jouw voorstel rekening houdt met PAAblo én OndernemAAr. Welke gegevens maken de offertes echt vergelijkbaar?"
+          },
+          {
+            "id": "b",
+            "label": "Kies lokaal na controle van voorwaarden",
+            "nextNode": "gevolg-b",
+            "gevolgen": [
+              "Kans: Mogelijk kortere lijnen.",
+              "Aandachtspunt: meer budget nodig.",
+              "Nog te onderzoeken: Welke gegevens maken de offertes echt vergelijkbaar?"
+            ],
+            "feedback": "Leg uit hoe jouw voorstel rekening houdt met PAAblo én OndernemAAr. Welke gegevens maken de offertes echt vergelijkbaar?"
+          },
+          {
+            "id": "c",
+            "label": "Vergelijk beide op totale kosten, kwaliteit en voorwaarden",
+            "nextNode": "gevolg-c",
+            "gevolgen": [
+              "Kans: Breder beeld.",
+              "Aandachtspunt: onderzoek kost tijd.",
+              "Nog te onderzoeken: Welke gegevens maken de offertes echt vergelijkbaar?"
+            ],
+            "feedback": "Leg uit hoe jouw voorstel rekening houdt met PAAblo én OndernemAAr. Welke gegevens maken de offertes echt vergelijkbaar?"
+          },
+          {
+            "id": "eigen",
+            "label": "Stel een eigen oplossing voor",
+            "nextNode": "gevolg-eigen",
+            "gevolgen": [
+              "Kans: beschrijf welke verbetering je verwacht.",
+              "Aandachtspunt: wie kan nadeel ondervinden?",
+              "Nog te onderzoeken: Welke gegevens maken de offertes echt vergelijkbaar?"
+            ],
+            "feedback": "Onderbouw je eigen oplossing met een bron en bespreek welke voorwaarden nodig zijn."
+          }
+        ]
+      },
+      {
+        "id": "gevolg-a",
+        "type": "outcome",
+        "spreker": "ondernemaar",
+        "nextNode": "reflectie"
+      },
+      {
+        "id": "gevolg-b",
+        "type": "outcome",
+        "spreker": "ondernemaar",
+        "nextNode": "reflectie"
+      },
+      {
+        "id": "gevolg-c",
+        "type": "outcome",
+        "spreker": "ondernemaar",
+        "nextNode": "reflectie"
+      },
+      {
+        "id": "gevolg-eigen",
+        "type": "outcome",
+        "spreker": "ondernemaar",
+        "nextNode": "reflectie"
+      },
+      {
+        "id": "reflectie",
+        "type": "end",
+        "spreker": "klaas",
+        "tekst": "Denk terug aan beide standpunten. Er is ruimte voor verschillende onderbouwde keuzes.",
+        "reflectievragen": [
+          "Hoe leg je de keuze uit aan mensen die een ander belang hebben?",
+          "Welke gegevens maken de offertes echt vergelijkbaar? Leg uit hoe je dat zou onderzoeken."
+        ],
+        "bewijsstuk": "Een onderbouwd voorstel, klassikaal debat, vergelijking en reflectie."
+      }
+    ],
+    "docent": {
+      "stelling": "Kies voorstel A: Kies de goedkoopste offerte na kwaliteitscontrole.",
+      "voor": "Minder aanschafkosten.",
+      "tegen": "Andere effecten moeten worden beoordeeld.",
+      "rollen": "PAAblo, OndernemAAr, andere betrokkenen en een gespreksleider"
+    }
+  },
+  {
+    "id": "festival-01",
+    "versie": 1,
+    "locatieId": "zorg",
+    "niveau": "Mbo 2 · verdieping mogelijk",
+    "titel": "Een festival met ruimte om op adem te komen",
+    "dimensie": "Vitaal burgerschap",
+    "toekomstThema": "Individu en groep",
+    "duur": "15–20 min",
+    "leerdoelen": [
+      "De belangen van GebAAr en sAArah herkennen",
+      "Feiten, verwachtingen en ontbrekende informatie onderscheiden",
+      "Een keuze beargumenteren binnen vitaal burgerschap",
+      "Na debat opnieuw afwegen en reflecteren"
+    ],
+    "startNode": "situatie",
+    "hints": {
+      "context": "Welke afspraken maken het festival prettig voor verschillende bezoekers?",
+      "sources": "Hoe inventariseren we behoeften en controleren we routes?",
+      "choice": "Weeg de twee belangen en gebruik ten minste één bron.",
+      "outcome": "Hoe inventariseren we behoeften en controleren we routes?",
+      "end": "Welke afspraken maken het festival prettig voor verschillende bezoekers?"
+    },
+    "bronnen": [
+      {
+        "id": "bron-1",
+        "titel": "Situatie bij Stadsfestival",
+        "type": "Fictief verslag",
+        "tekst": "De stad organiseert een festival met muziek, workshops en ontmoetingen. Er is één kleine ruimte beschikbaar als rustige plek; vrijwilligers kunnen informatie geven."
+      },
+      {
+        "id": "bron-2",
+        "titel": "Interviews op locatie",
+        "type": "Fictieve getuigenissen",
+        "tekst": "GebAAr: “Ik wil duidelijke informatie en een plek waar ik even rustig kan zijn.” sAArah: “Ik wil dat bezoekers vrij kunnen genieten en activiteiten makkelijk kunnen vinden.” Dit zijn standpunten en ervaringen, geen bewezen effecten."
+      },
+      {
+        "id": "bron-3",
+        "titel": "Wat weten we nog niet?",
+        "type": "Fictieve onderzoeksnotitie",
+        "tekst": "De behoeften en routes van bezoekers zijn nog niet getest. Hoe inventariseren we behoeften en controleren we routes?"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "situatie",
+        "type": "context",
+        "spreker": "gebaar",
+        "tekst": "De stad organiseert een festival met muziek, workshops en ontmoetingen. Er is één kleine ruimte beschikbaar als rustige plek; vrijwilligers kunnen informatie geven. GebAAr en sAArah denken verschillend over de aanpak.",
+        "nextNode": "onderzoek"
+      },
+      {
+        "id": "onderzoek",
+        "type": "sources",
+        "spreker": "saarah",
+        "tekst": "Ik wil dat bezoekers vrij kunnen genieten en activiteiten makkelijk kunnen vinden. De behoeften en routes van bezoekers zijn nog niet getest. Bekijk de drie bronnen.",
+        "nextNode": "keuze"
+      },
+      {
+        "id": "keuze",
+        "type": "choice",
+        "spreker": "gebaar",
+        "tekst": "Welk voorstel adviseer jij? Onderbouw je keuze met een bron en houd rekening met beide belangen.",
+        "keuzes": [
+          {
+            "id": "a",
+            "label": "Reserveer de ruimte als rustige plek",
+            "nextNode": "gevolg-a",
+            "gevolgen": [
+              "Kans: Meer rustmogelijkheden.",
+              "Aandachtspunt: minder ruimte voor activiteiten.",
+              "Nog te onderzoeken: Hoe inventariseren we behoeften en controleren we routes?"
+            ],
+            "feedback": "Leg uit hoe jouw voorstel rekening houdt met GebAAr én sAArah. Hoe inventariseren we behoeften en controleren we routes?"
+          },
+          {
+            "id": "b",
+            "label": "Bied rustige momenten in bestaande ruimtes",
+            "nextNode": "gevolg-b",
+            "gevolgen": [
+              "Kans: Meer activiteitenruimte.",
+              "Aandachtspunt: rust is niet altijd beschikbaar.",
+              "Nog te onderzoeken: Hoe inventariseren we behoeften en controleren we routes?"
+            ],
+            "feedback": "Leg uit hoe jouw voorstel rekening houdt met GebAAr én sAArah. Hoe inventariseren we behoeften en controleren we routes?"
+          },
+          {
+            "id": "c",
+            "label": "Maak een rustige plek en toegankelijke informatiepunten",
+            "nextNode": "gevolg-c",
+            "gevolgen": [
+              "Kans: Meer steun en keuze.",
+              "Aandachtspunt: extra vrijwilligers en planning nodig.",
+              "Nog te onderzoeken: Hoe inventariseren we behoeften en controleren we routes?"
+            ],
+            "feedback": "Leg uit hoe jouw voorstel rekening houdt met GebAAr én sAArah. Hoe inventariseren we behoeften en controleren we routes?"
+          },
+          {
+            "id": "eigen",
+            "label": "Stel een eigen oplossing voor",
+            "nextNode": "gevolg-eigen",
+            "gevolgen": [
+              "Kans: beschrijf welke verbetering je verwacht.",
+              "Aandachtspunt: wie kan nadeel ondervinden?",
+              "Nog te onderzoeken: Hoe inventariseren we behoeften en controleren we routes?"
+            ],
+            "feedback": "Onderbouw je eigen oplossing met een bron en bespreek welke voorwaarden nodig zijn."
+          }
+        ]
+      },
+      {
+        "id": "gevolg-a",
+        "type": "outcome",
+        "spreker": "saarah",
+        "nextNode": "reflectie"
+      },
+      {
+        "id": "gevolg-b",
+        "type": "outcome",
+        "spreker": "saarah",
+        "nextNode": "reflectie"
+      },
+      {
+        "id": "gevolg-c",
+        "type": "outcome",
+        "spreker": "saarah",
+        "nextNode": "reflectie"
+      },
+      {
+        "id": "gevolg-eigen",
+        "type": "outcome",
+        "spreker": "saarah",
+        "nextNode": "reflectie"
+      },
+      {
+        "id": "reflectie",
+        "type": "end",
+        "spreker": "klaas",
+        "tekst": "Denk terug aan beide standpunten. Er is ruimte voor verschillende onderbouwde keuzes.",
+        "reflectievragen": [
+          "Welke afspraken maken het festival prettig voor verschillende bezoekers?",
+          "Hoe inventariseren we behoeften en controleren we routes? Leg uit hoe je dat zou onderzoeken."
+        ],
+        "bewijsstuk": "Een onderbouwd voorstel, klassikaal debat, vergelijking en reflectie."
+      }
+    ],
+    "docent": {
+      "stelling": "Kies voorstel A: Reserveer de ruimte als rustige plek.",
+      "voor": "Meer rustmogelijkheden.",
+      "tegen": "Minder ruimte voor activiteiten.",
+      "rollen": "GebAAr, sAArah, andere betrokkenen en een gespreksleider"
+    }
   }
 ]

@@ -22,12 +22,14 @@ event('keydown','',{code:'ShiftLeft'});event('keyup','',{code:'ShiftLeft'});asse
 event('keydown','',{code:'ShiftRight'});event('keyup','',{code:'ShiftRight'});assert.equal(open,4);
 const app=await fs.readFile(new URL('../js/app.js',import.meta.url),'utf8');
 assert(!app.includes('href="docent.html'));
-assert(app.includes('Versie 0.6.2'));
+assert(app.includes('Versie 0.7.0'));
 for(const name of ['index','journaal','krant','stad','scenario','portfolio','docent']){
  const html=await fs.readFile(new URL('../'+name+'.html',import.meta.url),'utf8');
- assert(html.includes('js/app.js?v=0.6.2'));
+ assert(html.includes('js/app.js?v=0.7.0'));
  assert(!html.includes('href="docent.html'));
 }
 assert(app.includes("if(page==='intro')installTeacherShortcut"));
-for(const name of ['buurthuis-01','plein-01','bericht-01','rooster-01','telefoon-01','camera-01'])await fs.access(new URL('../powerpoints/'+name+'.pptx',import.meta.url));
-console.log('PASS docenttoegang: alleen losse Shift op welkom, geen zichtbare docentlinks; zes PowerPoints aanwezig.');
+const scenarios=JSON.parse(await fs.readFile(new URL('../data/scenarios.json',import.meta.url),'utf8'));
+assert.equal(scenarios.length,32);
+for(const {id} of scenarios)await fs.access(new URL('../powerpoints/'+id+'.pptx',import.meta.url));
+console.log('PASS docenttoegang: alleen losse Shift op welkom, geen zichtbare docentlinks; 32 PowerPoints aanwezig.');

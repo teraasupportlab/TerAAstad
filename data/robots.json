@@ -1,11 +1,558 @@
 [
-  {"id":"klaas","naam":"klAAs","afbeelding":"assets/robots/klAAs.png","beroep":"Stadsgids","bio":"Helpt inwoners vragen te stellen en verschillende meningen te onderzoeken.","interesses":["Stadskaarten","Gesprekken"],"relaties":[]},
-  {"id":"hendicaap","naam":"HendicAAp","afbeelding":"assets/robots/HendicAAp.png","beroep":"Automonteur","bio":"Sleutelt graag aan voertuigen, bezoekt buurtactiviteiten en gebruikt een beenprothese.","interesses":["Techniek","Buurtactiviteiten"],"relaties":["karel"]},
-  {"id":"karel","naam":"kAArel","afbeelding":"assets/robots/kAArel.png","beroep":"Woonadviseur","bio":"Helpt inwoners en beheert in dit verhaal samen met vrijwilligers het buurthuis.","interesses":["Samen wonen","Klussen"],"relaties":["hendicaap"]},
-  {"id":"democraat","naam":"DemocrAAt","afbeelding":"assets/robots/DemocrAAt.png","beroep":"Raadslid","bio":"Luistert naar voorstellen van inwoners en bespreekt plannen met andere raadsleden.","interesses":["Inspraak","Stadsplannen"],"relaties":[]},
-  {"id":"agent","naam":"AgAAnt","afbeelding":"assets/robots/AgAAnt.png","beroep":"Politieagent","bio":"Werkt aan veiligheid en bespreekt meldingen zorgvuldig.","interesses":["Samenwerking","Veiligheid"],"relaties":[]},
-  {"id":"ondernemaar","naam":"OndernemAAr","afbeelding":"assets/robots/OndernemAAr.png","beroep":"Ondernemer","bio":"Runt een bedrijf en maakt afwegingen over tijd, geld en medewerkers.","interesses":["Ondernemen","Nieuwe ideeën"],"relaties":[]},
-  {"id":"saam","naam":"sAAm","afbeelding":"assets/robots/sAAm.png","beroep":"Taalcoach","bio":"Helpt inwoners Nederlands oefenen en informatie begrijpen.","interesses":["Taal","Leren"],"relaties":[]},
-  {"id":"journalistaa","naam":"JournalistAA","afbeelding":"assets/robots/JournalistAA.png","beroep":"Journalist","bio":"Onderzoekt berichten, stelt vragen en controleert bronnen.","interesses":["Nieuws","Onderzoek"],"relaties":[]},
-  {"id":"aadje","naam":"AAdje","afbeelding":"assets/robots/AAdje.png","beroep":"ICT-medewerker","bio":"Helpt inwoners met digitale vragen.","interesses":["ICT","Slimme oplossingen"],"relaties":[]}
+  {
+    "id": "klaas",
+    "naam": "klAAs",
+    "afbeelding": "assets/robots/klAAs.png",
+    "beroep": "Stadsgids",
+    "bio": "Helpt inwoners vragen te stellen en verschillende meningen te onderzoeken.",
+    "interesses": [
+      "Stadskaarten",
+      "Gesprekken"
+    ],
+    "relaties": []
+  },
+  {
+    "id": "hendicaap",
+    "naam": "HendicAAp",
+    "afbeelding": "assets/robots/HendicAAp.png",
+    "beroep": "Automonteur",
+    "bio": "Sleutelt graag aan voertuigen, bezoekt buurtactiviteiten en gebruikt een beenprothese.",
+    "interesses": [
+      "Techniek",
+      "Buurtactiviteiten"
+    ],
+    "relaties": [
+      "karel"
+    ]
+  },
+  {
+    "id": "karel",
+    "naam": "kAArel",
+    "afbeelding": "assets/robots/kAArel.png",
+    "beroep": "Woonadviseur",
+    "bio": "Helpt inwoners en beheert in dit verhaal samen met vrijwilligers het buurthuis.",
+    "interesses": [
+      "Samen wonen",
+      "Klussen"
+    ],
+    "relaties": [
+      "hendicaap"
+    ]
+  },
+  {
+    "id": "democraat",
+    "naam": "DemocrAAt",
+    "afbeelding": "assets/robots/DemocrAAt.png",
+    "beroep": "Raadslid",
+    "bio": "Luistert naar voorstellen van inwoners en bespreekt plannen met andere raadsleden.",
+    "interesses": [
+      "Inspraak",
+      "Stadsplannen"
+    ],
+    "relaties": []
+  },
+  {
+    "id": "agent",
+    "naam": "AgAAnt",
+    "afbeelding": "assets/robots/AgAAnt.png",
+    "beroep": "Politieagent",
+    "bio": "Werkt aan veiligheid en bespreekt meldingen zorgvuldig.",
+    "interesses": [
+      "Samenwerking",
+      "Veiligheid"
+    ],
+    "relaties": []
+  },
+  {
+    "id": "ondernemaar",
+    "naam": "OndernemAAr",
+    "afbeelding": "assets/robots/OndernemAAr.png",
+    "beroep": "Ondernemer",
+    "bio": "Runt een bedrijf en maakt afwegingen over tijd, geld en medewerkers.",
+    "interesses": [
+      "Ondernemen",
+      "Nieuwe ideeën"
+    ],
+    "relaties": []
+  },
+  {
+    "id": "saam",
+    "naam": "sAAm",
+    "afbeelding": "assets/robots/sAAm.png",
+    "beroep": "Taalcoach",
+    "bio": "Helpt inwoners Nederlands oefenen en informatie begrijpen.",
+    "interesses": [
+      "Taal",
+      "Leren"
+    ],
+    "relaties": []
+  },
+  {
+    "id": "journalistaa",
+    "naam": "JournalistAA",
+    "afbeelding": "assets/robots/JournalistAA.png",
+    "beroep": "Journalist",
+    "bio": "Onderzoekt berichten, stelt vragen en controleert bronnen.",
+    "interesses": [
+      "Nieuws",
+      "Onderzoek"
+    ],
+    "relaties": []
+  },
+  {
+    "id": "aadje",
+    "naam": "AAdje",
+    "afbeelding": "assets/robots/AAdje.png",
+    "beroep": "ICT-medewerker",
+    "bio": "Helpt inwoners met digitale vragen.",
+    "interesses": [
+      "ICT",
+      "Slimme oplossingen"
+    ],
+    "relaties": []
+  },
+  {
+    "id": "aadhd",
+    "naam": "AAdhd",
+    "afbeelding": "assets/robots/AAdhd.png",
+    "beroep": "Activiteitenorganisator",
+    "bio": "AAdhd doet mee aan gesprekken en activiteiten in TerAAstad. In iedere les heeft dit personage een eigen fictief perspectief.",
+    "interesses": [
+      "Samenleven",
+      "De stad"
+    ],
+    "relaties": []
+  },
+  {
+    "id": "aadrie",
+    "naam": "AAdrie",
+    "afbeelding": "assets/robots/AAdrie.png",
+    "beroep": "Servicedeskmedewerker",
+    "bio": "AAdrie doet mee aan gesprekken en activiteiten in TerAAstad. In iedere les heeft dit personage een eigen fictief perspectief.",
+    "interesses": [
+      "Samenleven",
+      "De stad"
+    ],
+    "relaties": []
+  },
+  {
+    "id": "aali",
+    "naam": "AAli",
+    "afbeelding": "assets/robots/AAli.png",
+    "beroep": "Sportcoach",
+    "bio": "AAli doet mee aan gesprekken en activiteiten in TerAAstad. In iedere les heeft dit personage een eigen fictief perspectief.",
+    "interesses": [
+      "Samenleven",
+      "De stad"
+    ],
+    "relaties": []
+  },
+  {
+    "id": "aarno",
+    "naam": "AArno",
+    "afbeelding": "assets/robots/AArno.png",
+    "beroep": "Veiligheidsbegeleider",
+    "bio": "AArno doet mee aan gesprekken en activiteiten in TerAAstad. In iedere les heeft dit personage een eigen fictief perspectief.",
+    "interesses": [
+      "Samenleven",
+      "De stad"
+    ],
+    "relaties": []
+  },
+  {
+    "id": "activistaa",
+    "naam": "ActivistAA",
+    "afbeelding": "assets/robots/ActivistAA.png",
+    "beroep": "Betrokken inwoner",
+    "bio": "ActivistAA doet mee aan gesprekken en activiteiten in TerAAstad. In iedere les heeft dit personage een eigen fictief perspectief.",
+    "interesses": [
+      "Samenleven",
+      "De stad"
+    ],
+    "relaties": []
+  },
+  {
+    "id": "advocaat",
+    "naam": "AdvocAAt",
+    "afbeelding": "assets/robots/AdvocAAt.png",
+    "beroep": "Juridisch adviseur",
+    "bio": "AdvocAAt doet mee aan gesprekken en activiteiten in TerAAstad. In iedere les heeft dit personage een eigen fictief perspectief.",
+    "interesses": [
+      "Samenleven",
+      "De stad"
+    ],
+    "relaties": []
+  },
+  {
+    "id": "armoedaa",
+    "naam": "ArmoedAA",
+    "afbeelding": "assets/robots/ArmoedAA.png",
+    "beroep": "Budgetcoach",
+    "bio": "ArmoedAA doet mee aan gesprekken en activiteiten in TerAAstad. In iedere les heeft dit personage een eigen fictief perspectief.",
+    "interesses": [
+      "Samenleven",
+      "De stad"
+    ],
+    "relaties": []
+  },
+  {
+    "id": "autistaa",
+    "naam": "AutistAA",
+    "afbeelding": "assets/robots/AutistAA.png",
+    "beroep": "Medeorganisator",
+    "bio": "AutistAA doet mee aan gesprekken en activiteiten in TerAAstad. In iedere les heeft dit personage een eigen fictief perspectief.",
+    "interesses": [
+      "Samenleven",
+      "De stad"
+    ],
+    "relaties": []
+  },
+  {
+    "id": "autocraat",
+    "naam": "AutocrAAt",
+    "afbeelding": "assets/robots/AutocrAAt.png",
+    "beroep": "Speler in bestuursdebat",
+    "bio": "AutocrAAt doet mee aan gesprekken en activiteiten in TerAAstad. In iedere les heeft dit personage een eigen fictief perspectief.",
+    "interesses": [
+      "Samenleven",
+      "De stad"
+    ],
+    "relaties": []
+  },
+  {
+    "id": "braaille",
+    "naam": "BraAIlle",
+    "afbeelding": "assets/robots/BraAIlle.png",
+    "beroep": "Tester digitale toegankelijkheid",
+    "bio": "BraAIlle doet mee aan gesprekken en activiteiten in TerAAstad. In iedere les heeft dit personage een eigen fictief perspectief.",
+    "interesses": [
+      "Samenleven",
+      "De stad"
+    ],
+    "relaties": []
+  },
+  {
+    "id": "criminaal",
+    "naam": "CriminAAl",
+    "afbeelding": "assets/robots/CriminAAl.png",
+    "beroep": "Fictieve rol: betrokken inwoner",
+    "bio": "CriminAAl doet mee aan gesprekken en activiteiten in TerAAstad. In iedere les heeft dit personage een eigen fictief perspectief.",
+    "interesses": [
+      "Samenleven",
+      "De stad"
+    ],
+    "relaties": []
+  },
+  {
+    "id": "dictaator",
+    "naam": "DictAAtor",
+    "afbeelding": "assets/robots/DictAAtor.png",
+    "beroep": "Speler in bestuursdebat",
+    "bio": "DictAAtor doet mee aan gesprekken en activiteiten in TerAAstad. In iedere les heeft dit personage een eigen fictief perspectief.",
+    "interesses": [
+      "Samenleven",
+      "De stad"
+    ],
+    "relaties": []
+  },
+  {
+    "id": "diplomaat",
+    "naam": "DiplomAAt",
+    "afbeelding": "assets/robots/DiplomAAt.png",
+    "beroep": "Gespreksleider",
+    "bio": "DiplomAAt doet mee aan gesprekken en activiteiten in TerAAstad. In iedere les heeft dit personage een eigen fictief perspectief.",
+    "interesses": [
+      "Samenleven",
+      "De stad"
+    ],
+    "relaties": []
+  },
+  {
+    "id": "duurzaam",
+    "naam": "DuurzAAm",
+    "afbeelding": "assets/robots/DuurzAAm.png",
+    "beroep": "Adviseur hergebruik",
+    "bio": "DuurzAAm doet mee aan gesprekken en activiteiten in TerAAstad. In iedere les heeft dit personage een eigen fictief perspectief.",
+    "interesses": [
+      "Samenleven",
+      "De stad"
+    ],
+    "relaties": []
+  },
+  {
+    "id": "dyslexiaa",
+    "naam": "DyslexiAA",
+    "afbeelding": "assets/robots/DyslexiAA.png",
+    "beroep": "Proeflezer",
+    "bio": "DyslexiAA doet mee aan gesprekken en activiteiten in TerAAstad. In iedere les heeft dit personage een eigen fictief perspectief.",
+    "interesses": [
+      "Samenleven",
+      "De stad"
+    ],
+    "relaties": []
+  },
+  {
+    "id": "gebaar",
+    "naam": "GebAAr",
+    "afbeelding": "assets/robots/GebAAr.png",
+    "beroep": "Adviseur communicatie",
+    "bio": "GebAAr doet mee aan gesprekken en activiteiten in TerAAstad. In iedere les heeft dit personage een eigen fictief perspectief.",
+    "interesses": [
+      "Samenleven",
+      "De stad"
+    ],
+    "relaties": []
+  },
+  {
+    "id": "hoogbegaafd",
+    "naam": "HoogbegAAfd",
+    "afbeelding": "assets/robots/HoogbegAAfd.png",
+    "beroep": "Sportdeelnemer",
+    "bio": "HoogbegAAfd doet mee aan gesprekken en activiteiten in TerAAstad. In iedere les heeft dit personage een eigen fictief perspectief.",
+    "interesses": [
+      "Samenleven",
+      "De stad"
+    ],
+    "relaties": []
+  },
+  {
+    "id": "humaan",
+    "naam": "HumAAn",
+    "afbeelding": "assets/robots/HumAAn.png",
+    "beroep": "Buurtvrijwilliger",
+    "bio": "HumAAn doet mee aan gesprekken en activiteiten in TerAAstad. In iedere les heeft dit personage een eigen fictief perspectief.",
+    "interesses": [
+      "Samenleven",
+      "De stad"
+    ],
+    "relaties": []
+  },
+  {
+    "id": "magistraat",
+    "naam": "MagistrAAt",
+    "afbeelding": "assets/robots/MagistrAAt.png",
+    "beroep": "Gespreksbegeleider",
+    "bio": "MagistrAAt doet mee aan gesprekken en activiteiten in TerAAstad. In iedere les heeft dit personage een eigen fictief perspectief.",
+    "interesses": [
+      "Samenleven",
+      "De stad"
+    ],
+    "relaties": []
+  },
+  {
+    "id": "mantelzorgaa",
+    "naam": "MantelzorgAA",
+    "afbeelding": "assets/robots/MantelzorgAA.png",
+    "beroep": "Buurtvrijwilliger",
+    "bio": "MantelzorgAA doet mee aan gesprekken en activiteiten in TerAAstad. In iedere les heeft dit personage een eigen fictief perspectief.",
+    "interesses": [
+      "Samenleven",
+      "De stad"
+    ],
+    "relaties": []
+  },
+  {
+    "id": "migraant",
+    "naam": "MigrAAnt",
+    "afbeelding": "assets/robots/MigrAAnt.png",
+    "beroep": "Werkzoekende",
+    "bio": "MigrAAnt doet mee aan gesprekken en activiteiten in TerAAstad. In iedere les heeft dit personage een eigen fictief perspectief.",
+    "interesses": [
+      "Samenleven",
+      "De stad"
+    ],
+    "relaties": []
+  },
+  {
+    "id": "oomaa",
+    "naam": "OomAA",
+    "afbeelding": "assets/robots/OomAA.png",
+    "beroep": "Buurtbewoner",
+    "bio": "OomAA doet mee aan gesprekken en activiteiten in TerAAstad. In iedere les heeft dit personage een eigen fictief perspectief.",
+    "interesses": [
+      "Samenleven",
+      "De stad"
+    ],
+    "relaties": []
+  },
+  {
+    "id": "oopaa",
+    "naam": "OopAA",
+    "afbeelding": "assets/robots/OopAA.png",
+    "beroep": "Inwoner",
+    "bio": "OopAA doet mee aan gesprekken en activiteiten in TerAAstad. In iedere les heeft dit personage een eigen fictief perspectief.",
+    "interesses": [
+      "Samenleven",
+      "De stad"
+    ],
+    "relaties": []
+  },
+  {
+    "id": "paablo",
+    "naam": "PAAblo",
+    "afbeelding": "assets/robots/PAAblo.png",
+    "beroep": "Cultuurorganisator",
+    "bio": "PAAblo doet mee aan gesprekken en activiteiten in TerAAstad. In iedere les heeft dit personage een eigen fictief perspectief.",
+    "interesses": [
+      "Samenleven",
+      "De stad"
+    ],
+    "relaties": []
+  },
+  {
+    "id": "propagaanda",
+    "naam": "PropagAAnda",
+    "afbeelding": "assets/robots/PropagAAnda.png",
+    "beroep": "Fictieve campagnemaker",
+    "bio": "PropagAAnda doet mee aan gesprekken en activiteiten in TerAAstad. In iedere les heeft dit personage een eigen fictief perspectief.",
+    "interesses": [
+      "Samenleven",
+      "De stad"
+    ],
+    "relaties": []
+  },
+  {
+    "id": "reclasseraar",
+    "naam": "ReclasserAAr",
+    "afbeelding": "assets/robots/ReclasserAAr.png",
+    "beroep": "Herstelbegeleider",
+    "bio": "ReclasserAAr doet mee aan gesprekken en activiteiten in TerAAstad. In iedere les heeft dit personage een eigen fictief perspectief.",
+    "interesses": [
+      "Samenleven",
+      "De stad"
+    ],
+    "relaties": []
+  },
+  {
+    "id": "regenboog",
+    "naam": "Regenboog",
+    "afbeelding": "assets/robots/Regenboog.png",
+    "beroep": "Mediaclublid",
+    "bio": "Regenboog doet mee aan gesprekken en activiteiten in TerAAstad. In iedere les heeft dit personage een eigen fictief perspectief.",
+    "interesses": [
+      "Samenleven",
+      "De stad"
+    ],
+    "relaties": []
+  },
+  {
+    "id": "religiaa",
+    "naam": "ReligiAA",
+    "afbeelding": "assets/robots/ReligiAA.png",
+    "beroep": "Buurtorganisator",
+    "bio": "ReligiAA doet mee aan gesprekken en activiteiten in TerAAstad. In iedere les heeft dit personage een eigen fictief perspectief.",
+    "interesses": [
+      "Samenleven",
+      "De stad"
+    ],
+    "relaties": []
+  },
+  {
+    "id": "slachtoffaa",
+    "naam": "SlachtoffAA",
+    "afbeelding": "assets/robots/SlachtoffAA.png",
+    "beroep": "Betrokken deelnemer",
+    "bio": "SlachtoffAA doet mee aan gesprekken en activiteiten in TerAAstad. In iedere les heeft dit personage een eigen fictief perspectief.",
+    "interesses": [
+      "Samenleven",
+      "De stad"
+    ],
+    "relaties": []
+  },
+  {
+    "id": "werkloozaa",
+    "naam": "WerkloozAA",
+    "afbeelding": "assets/robots/WerkloozAA.png",
+    "beroep": "Werkzoekende",
+    "bio": "WerkloozAA doet mee aan gesprekken en activiteiten in TerAAstad. In iedere les heeft dit personage een eigen fictief perspectief.",
+    "interesses": [
+      "Samenleven",
+      "De stad"
+    ],
+    "relaties": []
+  },
+  {
+    "id": "chaang",
+    "naam": "chAAng",
+    "afbeelding": "assets/robots/chAAng.png",
+    "beroep": "Sportdeelnemer",
+    "bio": "chAAng doet mee aan gesprekken en activiteiten in TerAAstad. In iedere les heeft dit personage een eigen fictief perspectief.",
+    "interesses": [
+      "Samenleven",
+      "De stad"
+    ],
+    "relaties": []
+  },
+  {
+    "id": "haarald",
+    "naam": "hAArald",
+    "afbeelding": "assets/robots/hAArald.png",
+    "beroep": "Reparatietechnicus",
+    "bio": "hAArald doet mee aan gesprekken en activiteiten in TerAAstad. In iedere les heeft dit personage een eigen fictief perspectief.",
+    "interesses": [
+      "Samenleven",
+      "De stad"
+    ],
+    "relaties": []
+  },
+  {
+    "id": "haarrie",
+    "naam": "hAArrie",
+    "afbeelding": "assets/robots/hAArrie.png",
+    "beroep": "Werkplaatsbeheerder",
+    "bio": "hAArrie doet mee aan gesprekken en activiteiten in TerAAstad. In iedere les heeft dit personage een eigen fictief perspectief.",
+    "interesses": [
+      "Samenleven",
+      "De stad"
+    ],
+    "relaties": []
+  },
+  {
+    "id": "maartin",
+    "naam": "mAArtin",
+    "afbeelding": "assets/robots/mAArtin.png",
+    "beroep": "Werkplaatsmedewerker",
+    "bio": "mAArtin doet mee aan gesprekken en activiteiten in TerAAstad. In iedere les heeft dit personage een eigen fictief perspectief.",
+    "interesses": [
+      "Samenleven",
+      "De stad"
+    ],
+    "relaties": []
+  },
+  {
+    "id": "non-binaar",
+    "naam": "non-binAAr",
+    "afbeelding": "assets/robots/non-binAAr.png",
+    "beroep": "Activiteitenorganisator",
+    "bio": "non-binAAr doet mee aan gesprekken en activiteiten in TerAAstad. In iedere les heeft dit personage een eigen fictief perspectief.",
+    "interesses": [
+      "Samenleven",
+      "De stad"
+    ],
+    "relaties": []
+  },
+  {
+    "id": "saarah",
+    "naam": "sAArah",
+    "afbeelding": "assets/robots/sAArah.png",
+    "beroep": "Inwoner",
+    "bio": "sAArah doet mee aan gesprekken en activiteiten in TerAAstad. In iedere les heeft dit personage een eigen fictief perspectief.",
+    "interesses": [
+      "Samenleven",
+      "De stad"
+    ],
+    "relaties": []
+  },
+  {
+    "id": "saartje",
+    "naam": "sAArtje",
+    "afbeelding": "assets/robots/sAArtje.png",
+    "beroep": "Servicedeskmedewerker",
+    "bio": "sAArtje doet mee aan gesprekken en activiteiten in TerAAstad. In iedere les heeft dit personage een eigen fictief perspectief.",
+    "interesses": [
+      "Samenleven",
+      "De stad"
+    ],
+    "relaties": []
+  }
 ]
