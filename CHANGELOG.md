@@ -1,5 +1,10 @@
 # Wijzigingslog
 
+## 0.6.1 — Strikte volgorde en testreset
+- De oude uitzondering voor al gestarte dossiers vervalt; antwoorden blijven bewaard tot hun vrijgave en beurt.
+- Docentpagina krijgt een bevestigde testreset voor leerlingvoortgang, docentvrijgaven en tellingen.
+- Aanwezigheidscontrole van alle zes dilemma’s bij het laden. Herstelbestanden voor onvolledige 0.5.0-installatie.
+
 ## 0.6.0 — Nieuws vrijgeven — 27 december 2026
 - Eén nieuwseditie per dilemma; centrale leerlingvolgorde en nieuwsarchief.
 - Eerste editie direct beschikbaar; volgende editie alleen na volledige afronding, aangeboden PDF-download én docentvrijgave.

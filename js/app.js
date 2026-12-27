@@ -1,10 +1,10 @@
-import * as Storage from './storage.js?v=0.6.0';
-import { renderJournaal, renderKrant, articleFor } from './news.js?v=0.6.0';
-import {freshProgress,getChoice,statusLabel,complete,portfolioText,startSecond,comparisons,finishComparison,parseVoteCode,isDone} from './scenario.js?v=0.6.0';
-import {renderTeacher} from './teacher.js?v=0.6.0';
-import {installTeacherShortcut} from './teacher-access.js?v=0.6.0';
-import {createPortfolioPdf} from './pdf.js?v=0.6.0';
-import {releaseStatus,canOpen,applyReleaseCode,unreadIds,markRead,pendingAnnouncement,markAnnounced,publishedNews,noteDownload,releaseCount,cleared} from './release.js?v=0.6.0';
+import * as Storage from './storage.js?v=0.6.1';
+import { renderJournaal, renderKrant, articleFor } from './news.js?v=0.6.1';
+import {freshProgress,getChoice,statusLabel,complete,portfolioText,startSecond,comparisons,finishComparison,parseVoteCode,isDone} from './scenario.js?v=0.6.1';
+import {renderTeacher} from './teacher.js?v=0.6.1';
+import {installTeacherShortcut} from './teacher-access.js?v=0.6.1';
+import {createPortfolioPdf} from './pdf.js?v=0.6.1';
+import {releaseStatus,canOpen,applyReleaseCode,unreadIds,markRead,pendingAnnouncement,markAnnounced,publishedNews,noteDownload,releaseCount,cleared,sequence} from './release.js?v=0.6.1';
 const $=s=>document.querySelector(s);
 const main=$('#main'),dialog=$('#dialog'),page=document.body.dataset.page;
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -83,7 +83,7 @@ function help(){modal('Hulp van klAAs',img(robot('klaas'))+'<p>Je bent een inwon
 function renderIntro(){
   const visited=Object.keys(state.visited).length,v=releaseView();
   const active=v.activeId&&articleFor(news,v.activeId);
-  main.innerHTML='<div class="intro"><section class="hero-portrait">'+img(robot('klaas'))+'<div class="portrait-label"><b>klAAs</b><small>Jouw stadsgids</small></div></section><section class="intro-copy"><span class="eyebrow">Een stad vol keuzes</span><h1>Welkom in<br>TerAAstad!</h1><p class="lead">Ik ben klAAs. In onze stad gebeurt van alles. JournalistAA brengt het nieuws; in De TerAAkrant lees je de achtergronden. Welke keuzes zou jij als inwoner maken?</p><div class="steps"><div class="step-tile"><span class="step-num">1</span><b>Volg het nieuws</b><small>Kijk of lees.</small></div><div class="step-tile"><span class="step-num">2</span><b>Vóór de les</b><small>Onderzoek en kies.</small></div><div class="step-tile"><span class="step-num">3</span><b>Na de les</b><small>Vergelijk en bewaar.</small></div></div><div class="actions"><a class="button primary" href="journaal.html">'+(visited?'Verder als inwoner':'Start als inwoner')+' →</a><button class="button outline" id="intro-news">'+(v.waiting?'Vrijgavecode invoeren':'Nieuwsmeldingen')+'</button><button class="button outline" id="intro-help">Hoe werkt het?</button></div><p class="intro-release">'+(active?'<b>Huidig nieuws:</b> '+esc(active.titel):esc(releaseMessage()))+'</p><p class="notice">Versie 0.6.0 · Een fictieve samenleving. Geen echte persoonsgegevens nodig.</p></section></div>';
+  main.innerHTML='<div class="intro"><section class="hero-portrait">'+img(robot('klaas'))+'<div class="portrait-label"><b>klAAs</b><small>Jouw stadsgids</small></div></section><section class="intro-copy"><span class="eyebrow">Een stad vol keuzes</span><h1>Welkom in<br>TerAAstad!</h1><p class="lead">Ik ben klAAs. In onze stad gebeurt van alles. JournalistAA brengt het nieuws; in De TerAAkrant lees je de achtergronden. Welke keuzes zou jij als inwoner maken?</p><div class="steps"><div class="step-tile"><span class="step-num">1</span><b>Volg het nieuws</b><small>Kijk of lees.</small></div><div class="step-tile"><span class="step-num">2</span><b>Vóór de les</b><small>Onderzoek en kies.</small></div><div class="step-tile"><span class="step-num">3</span><b>Na de les</b><small>Vergelijk en bewaar.</small></div></div><div class="actions"><a class="button primary" href="journaal.html">'+(visited?'Verder als inwoner':'Start als inwoner')+' →</a><button class="button outline" id="intro-news">'+(v.waiting?'Vrijgavecode invoeren':'Nieuwsmeldingen')+'</button><button class="button outline" id="intro-help">Hoe werkt het?</button></div><p class="intro-release">'+(active?'<b>Huidig nieuws:</b> '+esc(active.titel):esc(releaseMessage()))+'</p><p class="notice">Versie 0.6.1 · Een fictieve samenleving. Geen echte persoonsgegevens nodig.</p></section></div>';
   $('#intro-help').onclick=help;$('#intro-news').onclick=()=>openNotifications();
 }
 function locationStatus(l){
@@ -211,7 +211,10 @@ function renderPortfolio(){
 }
 async function boot(){
   try{
-    [robots,locaties,scenarios,news]=await Promise.all(['robots','locaties','scenarios','nieuws'].map(async name=>{const r=await fetch('data/'+name+'.json?v=0.6.0');if(!r.ok)throw Error('Bestand ontbreekt: '+name);return r.json()}));
+    [robots,locaties,scenarios,news]=await Promise.all(['robots','locaties','scenarios','nieuws'].map(async name=>{const r=await fetch('data/'+name+'.json?v=0.6.1');if(!r.ok)throw Error('Bestand ontbreekt: '+name);return r.json()}));
+    const missing=sequence.filter(([id])=>!scenarios.some(s=>s.id===id&&s.dimensie)||!news.items.some(n=>n.id===id)||!locaties.some(l=>l.scenarioIds.includes(id))).map(([id])=>id);
+    if(missing.length)throw Error('Niet alle dilemma’s zijn bijgewerkt: '+missing.join(', ')+'. Upload de volledige data-map uit de herstelupdate.');
+    Storage.syncTestReset();
     state=Storage.read(locaties,scenarios);
     const params=new URLSearchParams(location.search),code=params.get('vrijgave'),feedback=params.get('code-ok');
     let feedbackMessage='';
@@ -226,10 +229,11 @@ async function boot(){
     const announced=showAnnouncement();
     if(feedbackMessage){if(!announced||!feedbackMessage.startsWith('Vrijgave ontvangen t/m'))openNotifications(feedbackMessage);else show(feedbackMessage)}
     else if(feedback){history.replaceState(null,'',location.pathname+location.hash);if(!announced)openNotifications(codeAcceptedMessage());else show(codeAcceptedMessage())}
-  }catch(error){console.error(error);main.innerHTML='<div class="panel"><h1>TerAAstad kon niet laden</h1><p>Open deze bestanden via GitHub Pages of een lokale webserver, niet rechtstreeks via file://.</p><p class="small muted">'+esc(error.message)+'</p></div>'}
+  }catch(error){console.error(error);main.innerHTML='<div class="panel"><h1>TerAAstad kon niet laden</h1><p>Controleer of alle updatebestanden in de juiste mappen staan. Open via GitHub Pages of een lokale webserver.</p><p class="small muted">'+esc(error.message)+'</p></div>'}
 }
 if(page==='intro')installTeacherShortcut(window,()=>location.assign('docent.html'),()=>dialog.open);
 window.addEventListener('storage',e=>{
+  if(Storage.isTestResetEvent(e)){location.reload();return}
   if(!state||page==='docent'||!Storage.releaseFromStorageEvent(e,state))return;
   updateBell();
   // A new release may arrive via another tab; keep the student's current form

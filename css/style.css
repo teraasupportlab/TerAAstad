@@ -251,3 +251,6 @@ body[data-page="krant"] main{padding:10px 19px;display:flex;min-height:0}
 @media(max-width:900px){.news-toast{top:76px;right:12px}.news-alert{min-height:38px}.release-desk{height:auto;grid-template-columns:1fr;gap:12px}.release-desk .release-list{overflow:visible}.teacher-controls{max-width:100%;width:100%;flex-wrap:wrap}.teacher-controls select{width:auto}.release-share{gap:12px}.release-share .actions .button,.release-field .button{min-height:42px;font-size:13px}.release-field input{height:42px;font-size:12px}.release-list strong{font-size:13px}.paper-cover-grid.single-edition{grid-template-columns:1fr}.single-edition .paper-side{overflow:visible}.portfolio-record .actions .button{font-size:13px}.locked-panel{min-height:240px;padding:20px}}
 @media(max-height:500px) and (min-width:901px){.news-toast{top:68px}}
 @media print{.news-toast,#news-alert{display:none!important}}
+
+/* Testreset is bewust gescheiden van Nieuwe klas. */
+.test-reset{color:#8f2f34!important;border-color:#d6a5a6!important}.test-reset:hover{background:#f7e3e3!important}

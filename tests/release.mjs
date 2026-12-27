@@ -1,6 +1,6 @@
 import fs from 'node:fs/promises';
 import assert from 'node:assert/strict';
-import {blank,sanitize,save,read,releaseFromStorageEvent} from '../js/storage.js';
+import {blank,sanitize,save,read,releaseFromStorageEvent,syncTestReset,resetTestData,isTestResetEvent,TEST_RESET_KEY,TEACHER_DRAFT_KEY} from '../js/storage.js';
 import {freshProgress,complete,startSecond,finishComparison,isDone} from '../js/scenario.js';
 import {sequence,releaseCount,releaseStatus,canOpen,formatReleaseCode,parseReleaseCode,applyReleaseCode,noteDownload,unreadIds,markRead,pendingAnnouncement,markAnnounced,publishedNews,readTeacherRelease,saveTeacherRelease} from '../js/release.js';
 const get=n=>fs.readFile(new URL('../data/'+n+'.json',import.meta.url),'utf8').then(JSON.parse);
@@ -63,11 +63,11 @@ assert(!applyReleaseCode(state,formatReleaseCode(1)).changed);
 const bad=blank();bad.release={through:999,seen:['unknown',ids[0],ids[0]],announced:['unknown'],exported:{[ids[1]]:'2026-12-27T09:00:00Z'},legacyAccess:[ids[2]],legacyDone:[ids[2]]};
 const sanitized=sanitize(bad,locaties,scenarios);assert.equal(sanitized.release.through,6);assert.deepEqual(sanitized.release.seen,[ids[0]]);assert.deepEqual(sanitized.release.exported,{});assert.deepEqual(sanitized.release.legacyAccess,[]);assert.deepEqual(sanitized.release.legacyDone,[]);
 assert.deepEqual(releaseStatus(sanitized).availableIds,[ids[0]]);
-// Upgrade v0.5.0: completed work is retained; an already started later case can still be continued.
+// Upgrade v0.5.0: completed work is retained and a later case stays locked until its turn.
 const old=blank();delete old.release;old.scenarios[ids[0]]=done(scenarios[0]);old.scenarios[ids[3]]=freshProgress(scenarios[3]);
 const migrated=sanitize(old,locaties,scenarios);
 assert(isDone(migrated.scenarios[ids[0]]));assert.equal(migrated.release.exported[ids[0]],undefined);assert.deepEqual(migrated.release.legacyDone,[ids[0]]);
-assert.deepEqual(releaseStatus(migrated).availableIds,[ids[0],ids[3]]);assert(releaseStatus(migrated).waiting);assert(canOpen(migrated,ids[3]));assert(!canOpen(migrated,ids[4]));
+assert.deepEqual(releaseStatus(migrated).availableIds,[ids[0]]);assert(releaseStatus(migrated).waiting);assert(!canOpen(migrated,ids[3]));assert(migrated.scenarios[ids[3]]);assert(!canOpen(migrated,ids[4]));
 assert(applyReleaseCode(migrated,formatReleaseCode(2)).changed);assert.equal(releaseStatus(migrated).activeId,ids[1]);
 const store=new Map();const storage={getItem:k=>store.get(k)??null,setItem:(k,v)=>store.set(k,v),removeItem:k=>store.delete(k)};
 globalThis.localStorage=storage;
@@ -83,3 +83,28 @@ assert(releaseFromStorageEvent(event,stale));assert.equal(stale.release.through,
 const older=blank();assert(save(older));assert.equal(read(locaties,scenarios).release.through,4);
 assert(save(blank(),{replace:true}));assert.equal(read(locaties,scenarios).release.through,1);
 console.log('PASS vrijgavecode in tweede tabblad, monotone opslag en bewuste back-upvervanging.');
+
+// The former v0.6.0 migration exception must never expose an early dossier.
+const old06=blank();old06.scenarios[ids[2]]=freshProgress(scenarios[2]);
+old06.scenarios[ids[2]].argument='Bewaarde testantwoorden';
+old06.release.legacyAccess=[ids[2]];old06.release.seen=[ids[2]];old06.release.announced=[ids[2]];
+const fixed=sanitize(old06,locaties,scenarios);
+assert.equal(fixed.scenarios[ids[2]].argument,'Bewaarde testantwoorden');
+assert.deepEqual(fixed.release.legacyAccess,[]);assert(!canOpen(fixed,ids[2]));assert(!fixed.release.seen.includes(ids[2]));
+assert(applyReleaseCode(fixed,formatReleaseCode(3)).changed);assert(!canOpen(fixed,ids[2]));
+for(let i=0;i<2;i++){fixed.scenarios[ids[i]]=done(scenarios[i]);assert(noteDownload(fixed,ids[i]));}
+assert(canOpen(fixed,ids[2]));assert.equal(pendingAnnouncement(fixed),ids[2]);assert.equal(fixed.scenarios[ids[2]].argument,'Bewaarde testantwoorden');
+const completedEarly=blank();completedEarly.scenarios[ids[2]]=done(scenarios[2]);completedEarly.release.legacyDone=[ids[2]];
+applyReleaseCode(completedEarly,formatReleaseCode(3));assert(!canOpen(completedEarly,ids[2]));
+console.log('PASS strikte volgorde met bestaande oude testantwoorden; geen voortijdig bereikbaar dilemma 3.');
+
+const session=new Map();globalThis.sessionStorage={getItem:k=>session.get(k)??null,setItem:(k,v)=>session.set(k,v),removeItem:k=>session.delete(k)};
+assert(syncTestReset());const staleState=read(locaties,scenarios);assert(save(staleState));
+sessionStorage.setItem(TEACHER_DRAFT_KEY,'{"test":1}');saveTeacherRelease(5);
+localStorage.removeItem('burgerschAAp.progress.v1');localStorage.removeItem('burgerschAAp.teacher.release.v1');
+localStorage.setItem(TEST_RESET_KEY,'remote-reset');
+assert(isTestResetEvent({key:TEST_RESET_KEY,oldValue:null,newValue:'remote-reset'}));
+assert(!save(staleState));assert(syncTestReset());assert.equal(sessionStorage.getItem(TEACHER_DRAFT_KEY),null);
+assert.deepEqual(read(locaties,scenarios),blank());assert.equal(readTeacherRelease(),1);
+assert(resetTestData());assert.deepEqual(read(locaties,scenarios),blank());
+console.log('PASS reset in ander tabblad: oude data kan niet teruggeschreven worden.');

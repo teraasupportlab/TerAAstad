@@ -1,5 +1,5 @@
 # BurgerschAAp — TerAAstad
-**Versie 0.6.0 · nieuws per dilemma, docentvrijgave en portfolio · 27 december 2026**
+**Versie 0.6.1 · nieuws per dilemma, docentvrijgave en portfolio · 27 december 2026**
 
 Een fictieve stad voor deelname, burgerschap en mediawijsheid op mbo-niveau. Alle verhalen, cijfers, citaten en simulatiegevolgen zijn verzonnen voor niet-commerciële onderwijsdoeleinden.
 
@@ -10,7 +10,7 @@ Een fictieve stad voor deelname, burgerschap en mediawijsheid op mbo-niveau. All
 3. De hoofdmap bevat `index.html`, `journaal.html`, `krant.html`, `stad.html`, `scenario.html`, `portfolio.html`, `docent.html` plus `css/`, `js/`, `data/`, `assets/` en `powerpoints/`.
 4. Publiceer de root via GitHub Pages en open de startpagina. Publicatie is niet vanuit deze ontwikkelsessie uitgevoerd.
 
-Deze update (alleen nieuwe en gewijzigde bestanden, voor de bestaande versie 0.5.0) behoudt de bestaande kaart, robotbeelden, het logo, het oorspronkelijke buurthuisdilemma en het lokale opslagformaat. Bij dezelfde publicatie-URL blijft de lokale voortgang behouden. Een reeds afgerond dilemma uit v0.3 wordt omgezet naar een ingeleverde eerste ronde, zodat de student alleen de nieuwe lesfasen hoeft te doorlopen. Schema-1-back-ups blijven importeerbaar. Vernieuw de pagina na publicatie (Ctrl+F5). Het nieuwe welkomstscherm vermeldt **Versie 0.6.0**. Zie je dat nummer niet, controleer of GitHub Pages de nieuwe bestanden daadwerkelijk publiceert. Plaats de inhoud van de ZIP in de bestaande publicatiemap, vervang ook alle HTML-bestanden aan de root en de map js.
+Deze update (alleen nieuwe en gewijzigde bestanden, voor de bestaande versie 0.6.0, inclusief herstelbestanden voor een onvolledige 0.5.0-installatie) behoudt de bestaande kaart, robotbeelden, het logo, het oorspronkelijke buurthuisdilemma en het lokale opslagformaat. Bij dezelfde publicatie-URL blijft de lokale voortgang behouden. Een reeds afgerond dilemma uit v0.3 wordt omgezet naar een ingeleverde eerste ronde, zodat de student alleen de nieuwe lesfasen hoeft te doorlopen. Schema-1-back-ups blijven importeerbaar. Vernieuw de pagina na publicatie (Ctrl+F5). Het nieuwe welkomstscherm vermeldt **Versie 0.6.1**. Zie je dat nummer niet, controleer of GitHub Pages de nieuwe bestanden daadwerkelijk publiceert. Plaats de inhoud van de ZIP in de bestaande publicatiemap, vervang ook alle HTML-bestanden aan de root en de map js.
 
 ## De zeven lesfasen
 
@@ -32,7 +32,15 @@ Na de eerste invulling, les, debat, referendum, tweede invulling en reflectie mo
 
 GitHub Pages is statisch. De docentknop stuurt geen pushbericht naar andere apparaten: de leerling opent de gedeelde link op het apparaat waarop hij/zij werkt, of voert de code via de bel in. De code kan tussen tabbladen van dezelfde browser worden overgenomen; voer leerlingantwoorden bij voorkeur in één tabblad in. De docentvrijgave wordt lokaal apart opgeslagen en kan niet centraal per klas worden afgedwongen. Eerder gedeelde codes blijven geldig. Dit is didactische sturing, geen beveiliging: alle client-side bestanden en codes zijn technisch toegankelijk. Bewaar voortgang met de JSON-back-up.
 
-Bestaande leerlingen behouden hun eerder begonnen en afgeronde dilemma’s. Dilemma’s die al begonnen waren onder v0.5.0 blijven direct toegankelijk; eerdere afgeronde opdrachten tellen voor de voortgang als afgerond, zonder een fictief PDF-downloadtijdstip vast te leggen. Daardoor kan een bestaande leerling tijdelijk meer dan één eerder begonnen dossier blijven zien.
+Bestaande leerlingen behouden hun eerder begonnen en afgeronde dilemma’s, maar een later dossier verschijnt uitsluitend nadat het aan de beurt is en de docentcode is ontvangen. Ook oude, reeds afgeronde dossiers worden pas in het archief getoond wanneer zij binnen de vrijgegeven, afgeronde volgorde vallen. Eerder afgeronde opdrachten uit de oude versie tellen voor de voortgang als afgerond, zonder fictieve PDF-downloadregistratie.
+
+### Volledig opnieuw testen
+
+Sluit nog openstaande tabbladen van oudere TerAAstad-versies. Open de startpagina, druk op Shift, kies Nieuws vrijgeven en klik op **Testreset: alles wissen**. Na de expliciete bevestiging opent een schone startpagina. Alle lokale leerlingvoortgang, bezochte locaties, meldingen, vrijgavecodes, docentvrijgaven en referendumtellingen van deze browser worden gewist. Open tabbladen met v0.6.1 verversen en verouderde referendumtellingen worden verwijderd. Andere apparaten en opgeslagen PDF- en JSON-bestanden blijven ongewijzigd. Maak zo nodig eerst een back-up. De gewone knop **Nieuwe klas** wist uitsluitend de eigen docentvolgorde; eerder gedeelde codes worden niet ingetrokken.
+
+### Inhoud herstellen
+
+Bij de live controle van v0.6.0 toonde het docentmenu slechts drie scenario’s zonder dimensies. De herstel-ZIP bevat ook de volledige `data/scenarios.json` en `data/locaties.json`, plus de drie PowerPoints voor edities 4–6 uit v0.5.0, zodat beide updates niet afzonderlijk nodig zijn. De app controleert vóór het laden of alle zes dilemma’s, hun primaire dimensies, nieuwsberichten en hoofdlocaties aanwezig zijn.
 
 ## Voor de docent
 

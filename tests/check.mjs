@@ -10,7 +10,7 @@ try{
   const p=await ctx.newPage();p.on('pageerror',e=>errors.push(e.message));p.on('response',r=>{if(r.status()>=400)errors.push(r.status()+' '+r.url())});
   const nav=async(path)=>{await p.goto(base+path);await p.locator('header .brand').waitFor()};
   await nav('index.html');
-  await p.getByText('Versie 0.6.0', {exact:false}).waitFor();
+  await p.getByText('Versie 0.6.1', {exact:false}).waitFor();
   assert.equal(await p.locator('header a[href="docent.html"]').count(),0);
   await p.locator('.news-toast').waitFor();
   assert.match(await p.locator('.news-toast').innerText(),/Buurthuis/);

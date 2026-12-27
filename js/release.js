@@ -1,6 +1,6 @@
 // Fixed sequence. Append future dilemmas; never change earlier IDs or published codes.
 // Codes are classroom coordination on a static site, not authentication or encryption.
-import {isDone} from './scenario.js?v=0.6.0';
+import {isDone} from './scenario.js?v=0.6.1';
 export const sequence=[
  ['buurthuis-01','START'],
  ['plein-01','K7M4'],
@@ -19,15 +19,18 @@ export function cleanRelease(raw,records){
  if(raw&&typeof raw==='object'){
   if(Number.isInteger(raw.through))r.through=Math.max(1,Math.min(releaseCount,raw.through));
   r.seen=cleanList(raw.seen);r.announced=cleanList(raw.announced);
-  r.legacyAccess=cleanList(raw.legacyAccess).filter(id=>records[id]);
   r.legacyDone=cleanList(raw.legacyDone).filter(id=>isDone(records[id]));
   for(const [id] of sequence)if(isDone(records[id])&&validDate(raw.exported?.[id]))r.exported[id]=raw.exported[id];
+  // Remove the former access exception, without altering saved answers.
+  const legacy=cleanList(raw.legacyAccess);
+  const position=sequence.findIndex(([id])=>!cleared({release:r,scenarios:records},id));
+  const held=legacy.filter(id=>!isDone(records[id])&&(sequence.findIndex(([v])=>v===id)!==position||position>=r.through));
+  r.seen=r.seen.filter(id=>!held.includes(id));r.announced=r.announced.filter(id=>!held.includes(id));
  }else{
-  // Existing work must remain accessible. Old completed portfolios do not have a
-  // download flag: treat them as finished without inventing a download timestamp.
-  r.legacyAccess=sequence.map(([id])=>id).filter(id=>records[id]);
-  r.legacyDone=r.legacyAccess.filter(id=>isDone(records[id]));
-  r.seen=[...r.legacyAccess];r.announced=[...r.legacyAccess];
+  // Preserve all old answers; only release them at the actual lesson turn.
+  // Old completed portfolios lack a download flag; preserve their completion.
+  r.legacyDone=sequence.map(([id])=>id).filter(id=>isDone(records[id]));
+  r.seen=[...r.legacyDone];r.announced=[...r.legacyDone];
  }
  return r;
 }
@@ -37,8 +40,9 @@ export function releaseStatus(state){
  const first=sequence.findIndex(([id])=>!cleared(state,id));
  const nextId=first<0?null:sequence[first][0];
  const activeId=first>=0&&first<r.through?nextId:null;
- // Legacy exceptions and completed evidence are always available for review.
- const availableIds=sequence.map(([id])=>id).filter(id=>cleared(state,id)||r.legacyAccess.includes(id)||id===activeId);
+ // A record from a former test must never open an unreleased dossier.
+ // Archived work is available for review only within the released sequence.
+ const availableIds=sequence.map(([id],i)=>i<r.through&&((cleared(state,id)&&(first<0||i<first))||id===activeId)?id:null).filter(Boolean);
  return {activeId,nextId,availableIds,finished:first<0,waiting:first>=r.through,position:first<0?releaseCount:first+1};
 }
 export function canOpen(state,id){return releaseStatus(state).availableIds.includes(id)}
@@ -99,7 +103,7 @@ export function mergeReleaseCode(state,rawRelease){
  if(!Number.isInteger(n)||n<1||n>releaseCount||n<=state.release.through)return false;
  state.release.through=n;return true;
 }
-const TEACHER_KEY='burgerschAAp.teacher.release.v1';
+export const TEACHER_KEY='burgerschAAp.teacher.release.v1';
 export function readTeacherRelease(store=globalThis.localStorage){
  try{const n=Number(store.getItem(TEACHER_KEY));return Number.isInteger(n)&&n>=1&&n<=releaseCount?n:1}catch{return 1}
 }

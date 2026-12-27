@@ -1,4 +1,4 @@
-import {getChoice,isDone,voteText} from './scenario.js?v=0.6.0';
+import {getChoice,isDone,voteText} from './scenario.js?v=0.6.1';
 const $=s=>document.querySelector(s);
 const selectedId=()=>new URLSearchParams(location.search).get('id');
 

@@ -1,6 +1,31 @@
-import {freshProgress,validRound,tally,comparisons,finishComparison} from './scenario.js?v=0.6.0';
-import {blankRelease,cleanRelease,mergeReleaseCode} from './release.js?v=0.6.0';
+import {freshProgress,validRound,tally,comparisons,finishComparison} from './scenario.js?v=0.6.1';
+import {blankRelease,cleanRelease,mergeReleaseCode,TEACHER_KEY} from './release.js?v=0.6.1';
 const KEY='burgerschAAp.progress.v1';
+export const TEST_RESET_KEY='burgerschAAp.test.reset.v1';
+export const TEACHER_DRAFT_KEY='burgerschAAp.teacher.v1';
+const RESET_SEEN_KEY='burgerschAAp.test.reset.seen.v1';
+let resetEpoch;
+export function syncTestReset(){
+ try{
+  const epoch=localStorage.getItem(TEST_RESET_KEY)||'';
+  if(epoch&&sessionStorage.getItem(RESET_SEEN_KEY)!==epoch){
+    sessionStorage.removeItem(TEACHER_DRAFT_KEY);
+    sessionStorage.setItem(RESET_SEEN_KEY,epoch);
+  }
+  resetEpoch=epoch;return true;
+ }catch{return false;}
+}
+export function isTestResetEvent(event){return event.key===TEST_RESET_KEY&&event.newValue!==event.oldValue}
+export function resetTestData(){
+ try{
+  localStorage.removeItem(KEY);localStorage.removeItem(TEACHER_KEY);
+  sessionStorage.removeItem(TEACHER_DRAFT_KEY);
+  const stamp=Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);
+  localStorage.setItem(TEST_RESET_KEY,stamp);
+  sessionStorage.setItem(RESET_SEEN_KEY,stamp);
+  resetEpoch=stamp;return true;
+ }catch{return false;}
+}
 export const blank=()=>({schemaVersion:1,visited:{},scenarios:{},news:{opened:{},listened:{}},release:blankRelease()});
 const text=(v,max=4000)=>typeof v==='string'?v.slice(0,max):'';
 const iso=v=>typeof v==='string' && /^\d{4}-\d{2}-\d{2}T/.test(v) && !Number.isNaN(Date.parse(v))?v:'';
@@ -44,6 +69,8 @@ export function sanitize(raw,locaties,scenarios){
 }
 export function read(locaties,scenarios){try{const value=localStorage.getItem(KEY);return value?sanitize(JSON.parse(value),locaties,scenarios):blank();}catch{return blank();}}
 export function save(value,{replace=false}={}){try{
+ // Do not allow a stale open tab to restore pre-reset student data.
+ if(resetEpoch!==undefined&&(localStorage.getItem(TEST_RESET_KEY)||'')!==resetEpoch)return false;
  if(!replace){try{mergeReleaseCode(value,JSON.parse(localStorage.getItem(KEY))?.release)}catch{}}
  localStorage.setItem(KEY,JSON.stringify(value));return true;
 }catch{return false;}}

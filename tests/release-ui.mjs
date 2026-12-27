@@ -2,7 +2,7 @@
 // This checks UI routing/state, not CSS layout or native browser download prompts.
 import fs from 'node:fs/promises';
 import assert from 'node:assert/strict';
-import {blank,read,save} from '../js/storage.js';
+import {blank,read,save,TEACHER_DRAFT_KEY,TEST_RESET_KEY} from '../js/storage.js';
 import {freshProgress,complete,startSecond,finishComparison} from '../js/scenario.js';
 import {formatReleaseCode,applyReleaseCode,releaseStatus} from '../js/release.js';
 const data=Object.fromEntries(await Promise.all(['robots','locaties','scenarios','nieuws'].map(async n=>[n,JSON.parse(await fs.readFile(new URL('../data/'+n+'.json',import.meta.url))) ])));
@@ -86,3 +86,15 @@ assert.deepEqual(downloads,['BurgerschAAp-portfolio-buurthuis-01.pdf']);assert(c
 assert(get('.news-toast').innerHTML.includes(data.nieuws.items[1].titel));assert(get('#main').innerHTML.includes(data.scenarios[1].titel));assert(!get('#main').innerHTML.includes(data.scenarios[2].titel));
 await boot('index.html');assert(!get('.news-toast'));assert.match(get('#main').innerHTML,/Groen of parkeren/);
 console.log('PASS echte app-handlers via DOM-model: melding, codeformulier, docentknoppen, deelbare link, directe routeblokkade en PDF-download die de volgende melding activeert.');
+
+// Teacher and student share a browser in actual testing; testreset erases both.
+await boot('docent.html','student');
+assert(current().scenarios['buurthuis-01']);sessionStorage.setItem(TEACHER_DRAFT_KEY,'{"test":1}');
+get('#teacher-release').click();get('#release-next').click();assert.equal(get('#teacher-release-code').value,formatReleaseCode(2));
+get('#reset-test').click();assert(get('#dialog').open);get('#cancel-test-reset').click();assert(current().scenarios['buurthuis-01']);
+get('#reset-test').click();get('#confirm-test-reset').click();assert.equal(location.assigned,'index.html');
+assert.deepEqual(current(),blank());assert.equal(sessionStorage.getItem(TEACHER_DRAFT_KEY),null);assert(localStorage.getItem(TEST_RESET_KEY));
+await boot('index.html','student');assert(get('.news-toast').innerHTML.includes(data.nieuws.items[0].titel));
+await boot('scenario.html?id=bericht-01','student');assert.match(get('#main').innerHTML,/nog niet beschikbaar/);
+await boot('docent.html','student');get('#teacher-release').click();assert.equal(get('#teacher-release-code').value,formatReleaseCode(1));
+console.log('PASS testreset met bevestiging: leerlingdata, referendums en docentvrijgave gewist; derde dilemma gesloten.');
