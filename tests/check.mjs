@@ -10,7 +10,7 @@ try{
   const p=await ctx.newPage();p.on('pageerror',e=>errors.push(e.message));p.on('response',r=>{if(r.status()>=400)errors.push(r.status()+' '+r.url())});
   const nav=async(path)=>{await p.goto(base+path);await p.locator('header .brand').waitFor()};
   await nav('index.html');
-  await p.getByText('Versie 0.6.1', {exact:false}).waitFor();
+  await p.getByText('Versie 0.6.2', {exact:false}).waitFor();
   assert.equal(await p.locator('header a[href="docent.html"]').count(),0);
   await p.locator('.news-toast').waitFor();
   assert.match(await p.locator('.news-toast').innerText(),/Buurthuis/);
@@ -24,6 +24,7 @@ try{
   const releaseLink=await p.locator('#teacher-release-link').inputValue();
   const releaseCode=await p.locator('#teacher-release-code').inputValue();
   assert.equal(new URL(releaseLink).searchParams.get('vrijgave'),releaseCode);
+  await p.locator('#release-select-1').click();assert.equal(await p.locator('#teacher-release-code').inputValue(),'AA-NIEUWS-01-START');await p.locator('#release-select-2').click();assert.equal(await p.locator('#teacher-release-code').inputValue(),releaseCode);
   await p.locator('#teacher-lesson').click();
   await p.locator('[data-vote=vast]').fill('8');await p.locator('[data-vote=tijdelijk]').fill('5');await p.locator('[data-vote=overleg]').fill('2');
   const code=await p.locator('#result-code').inputValue();assert.equal(code,'AA:buurthuis-01:8,5,2,0');
@@ -36,14 +37,14 @@ try{
   if(await p.locator('#dialog').evaluate(e=>e.open))await p.locator('.dialog-close').click();
   await nav('scenario.html?id=plein-01');await p.getByText('Dit dilemma is nog niet beschikbaar').waitFor();
   await nav('journaal.html?id=plein-01');assert.match(await p.locator('#tv-headline').innerText(),/Buurthuis/);
-  await nav('scenario.html?id=buurthuis-01');
+  await nav('scenario.html?id=buurthuis-01');assert.match(await p.locator('.route-speaker [aria-current=step]').innerText(),/Eerste invulling/);
   async function fill(choice,suffix){
    await p.locator('#next').click();await p.locator('[data-source="bron-1"]').click();await p.locator('#source-close').click();await p.locator('#next').click();
    await p.locator('input[value='+choice+']').check();await p.locator('#argument').fill('Mijn onderbouwing '+suffix);await p.locator('#next').click();await p.locator('#next').click();
    await p.locator('#reflection1').fill('Ik heb ook andere belangen afgewogen.');await p.locator('#reflection2').fill('Ik wil veiligheid onderzoeken.');
    await p.locator('button[form=reflection-form]').click();await p.locator('#confirm').click();
   }
-  await fill('vast','voor de les');await p.getByText('Je eerste invulling staat vast').waitFor();
+  await fill('vast','voor de les');await p.getByText('Je eerste invulling staat vast').waitFor();assert.match(await p.locator('.route-speaker [aria-current=step]').innerText(),/Klassikale les/);await nav('index.html');assert.match(await p.locator('.guided-intro [aria-current=step]').innerText(),/Klassikale les/);await p.locator('.guided-intro .button.primary').click();await p.locator('#class-form').waitFor();
   await p.reload();await p.locator('#vote-code').fill(code);await p.locator('#class-confirm').check();await p.getByRole('button',{name:'Start tweede invulling'}).click();
   await fill('tijdelijk','na de les');await p.locator('.compare-form').waitFor();
   while(await p.locator('#compare-form').count()){

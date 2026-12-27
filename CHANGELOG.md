@@ -1,5 +1,11 @@
 # Wijzigingslog
 
+## 0.6.2 — Dilemmaroute en blijvende vrijgavecodes
+- Zes vaste leerlingstappen met oranje huidige stap en groene voltooide stappen; hervatten via Welkom en Mijn dilemma.
+- Directe volgende actie vanuit Journaal, transcript en krant; kaart blijft beschikbaar. Wachtinstructie voor PowerPoint, groepsdebat en referendum, en duidelijke PDF-afronding.
+- Docent: alle vrijgegeven codes blijven per dilemma zichtbaar en selecteerbaar; code of link van iedere eerdere editie opnieuw kopiëren.
+- Geen wijziging in scenario's, PowerPoints, opslagformaat, vrijgavecodes of testreset. Alleen nieuwe en gewijzigde bestanden.
+
 ## 0.6.1 — Strikte volgorde en testreset
 - De oude uitzondering voor al gestarte dossiers vervalt; antwoorden blijven bewaard tot hun vrijgave en beurt.
 - Docentpagina krijgt een bevestigde testreset voor leerlingvoortgang, docentvrijgaven en tellingen.

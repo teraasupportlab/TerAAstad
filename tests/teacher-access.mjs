@@ -22,10 +22,10 @@ event('keydown','',{code:'ShiftLeft'});event('keyup','',{code:'ShiftLeft'});asse
 event('keydown','',{code:'ShiftRight'});event('keyup','',{code:'ShiftRight'});assert.equal(open,4);
 const app=await fs.readFile(new URL('../js/app.js',import.meta.url),'utf8');
 assert(!app.includes('href="docent.html'));
-assert(app.includes('Versie 0.6.1'));
+assert(app.includes('Versie 0.6.2'));
 for(const name of ['index','journaal','krant','stad','scenario','portfolio','docent']){
  const html=await fs.readFile(new URL('../'+name+'.html',import.meta.url),'utf8');
- assert(html.includes('js/app.js?v=0.6.1'));
+ assert(html.includes('js/app.js?v=0.6.2'));
  assert(!html.includes('href="docent.html'));
 }
 assert(app.includes("if(page==='intro')installTeacherShortcut"));

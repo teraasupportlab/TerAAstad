@@ -12,7 +12,7 @@ let elements,selectors,body,downloads,serial=0;
 class El{
  constructor(id=''){this.id=id;this._html='';this.textContent='';this.value='';this.children=[];this.handlers={};this.style={};this.dataset={};this.disabled=false;this.open=false;this.attrs={};this.classes=new Set();this.classList={toggle:(c,on)=>on?this.classes.add(c):this.classes.delete(c),add:c=>this.classes.add(c),remove:c=>this.classes.delete(c)}}
  set innerHTML(v){
-  for(const key of this.keys||[])elements.delete(key);
+  const removeChildren=el=>{for(const key of el?.keys||[]){removeChildren(elements.get(key));elements.delete(key)}};removeChildren(this);
   this.keys=[];this._html=v;
   for(const match of v.matchAll(/<[^>]+\bid="([^"]+)"[^>]*>/g)){
    const id=match[1],e=new El(id);e.value=match[0].match(/\bvalue="([^"]*)"/)?.[1]||'';elements.set('#'+id,e);this.keys.push('#'+id);
@@ -98,3 +98,51 @@ await boot('index.html','student');assert(get('.news-toast').innerHTML.includes(
 await boot('scenario.html?id=bericht-01','student');assert.match(get('#main').innerHTML,/nog niet beschikbaar/);
 await boot('docent.html','student');get('#teacher-release').click();assert.equal(get('#teacher-release-code').value,formatReleaseCode(1));
 console.log('PASS testreset met bevestiging: leerlingdata, referendums en docentvrijgave gewist; derde dilemma gesloten.');
+
+// v0.6.2: all released codes remain visible and independently shareable.
+await boot('docent.html','teacher');get('#teacher-release').click();
+for(let n=2;n<=6;n++){
+ get('#release-next').click();
+ for(let k=1;k<=n;k++){assert(get('#release-select-'+k));assert(get('#main').innerHTML.includes('<code>'+formatReleaseCode(k)+'</code>'))}
+ for(let k=n+1;k<=6;k++){assert(!get('#release-select-'+k));assert(!get('#main').innerHTML.includes(formatReleaseCode(k)))}
+ assert.equal(get('#teacher-release-code').value,formatReleaseCode(n));
+}
+assert(!get('#release-next'));
+await boot('docent.html','teacher');get('#teacher-release').click();
+for(let n=1;n<=6;n++){
+ get('#release-select-'+n).click();assert.equal(get('#teacher-release-code').value,formatReleaseCode(n));
+ assert.equal(new URL(get('#teacher-release-link').value).searchParams.get('vrijgave'),formatReleaseCode(n));
+ assert.equal(get('#main').innerHTML.match(/<code>AA-NIEUWS-/g).length,6);
+}
+get('#reset-release').click();get('#confirm-release').click();assert(get('#release-select-1'));assert(!get('#release-select-2'));
+console.log('PASS docent: alle zes vrijgavecodes blijven zichtbaar na herladen, oude code en bijbehorende link kunnen worden geselecteerd, niet-vrijgegeven codes ontbreken.');
+
+// The same six-step route resumes the exact persisted lesson state.
+users.route=new Map();
+const id=s.id;
+const expectPhase=(n)=>assert.match(get('#main').innerHTML,new RegExp('class="route-current" aria-current="step"><span class="route-number" aria-hidden="true">'+n+'<'));
+const checkResume=async(n,href,label)=>{
+ await boot('index.html','route');expectPhase(n);assert(get('#main').innerHTML.includes(label));assert(get('#top').innerHTML.includes('class="nav-dilemma" href="'+href+'"'));
+};
+await checkResume(1,'journaal.html?id='+id,'Bekijk het nieuws');
+await boot('journaal.html?id='+id,'route');assert(get('#bulletin-actions').innerHTML.includes('Stap 2 · Start eerste invulling'));
+await boot('krant.html?id='+id,'route');assert(get('#main').innerHTML.includes('Stap 2 · Start eerste invulling'));
+await boot('scenario.html?id='+id,'route');expectPhase(2);
+await checkResume(2,'scenario.html?id='+id,'Verder met eerste invulling');
+let rstate=current();const rprogress=rstate.scenarios[id];
+Object.assign(rprogress,answer);assert(complete(rprogress,s));save(rstate);
+await checkResume(3,'scenario.html?id='+id,'Naar les, debat en referendum');
+await boot('scenario.html?id='+id,'route');expectPhase(3);assert(get('#stage').innerHTML.includes('Stop hier tot je docent de les heeft gegeven.'));
+get('#class-confirm').checked=true;submit(get('#class-form'));expectPhase(4);
+await checkResume(4,'scenario.html?id='+id,'Verder met tweede invulling');
+rstate=current();Object.assign(rstate.scenarios[id],answer);assert(complete(rstate.scenarios[id],s));save(rstate);
+await checkResume(5,'scenario.html?id='+id,'Vergelijk je antwoorden');
+await boot('scenario.html?id='+id,'route');expectPhase(5);
+// unchanged answers advance through the comparison screens to final reflection
+while(get('#compare-form'))submit(get('#compare-form'));
+get('#final-reflection').value='Ik heb verschillende meningen gehoord.';get('#final-reflection').oninput({target:get('#final-reflection')});submit(get('#final-form'));expectPhase(6);
+await checkResume(6,'portfolio.html?id='+id,'Download je portfolio (PDF)');
+await boot('portfolio.html?id='+id,'route');expectPhase(6);assert(get('#export'));
+await get('#export').handlers.click();assert(!get('#main').innerHTML.includes('aria-current="step"'));assert(get('#main').innerHTML.includes('Volgende vrijgavecode'));
+await boot('index.html','route');assert(get('#intro-code'));assert(!get('#main').innerHTML.includes('aria-current="step"'));
+console.log('PASS leerling: alle zes stappen en hervatlinks, klassikale wachtinstructie, vergelijking, PDF en wachten op volgende vrijgave.');

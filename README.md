@@ -1,5 +1,5 @@
 # BurgerschAAp — TerAAstad
-**Versie 0.6.1 · nieuws per dilemma, docentvrijgave en portfolio · 27 december 2026**
+**Versie 0.6.2 · begeleide leerlingroute en vrijgavehistorie · 27 december 2026**
 
 Een fictieve stad voor deelname, burgerschap en mediawijsheid op mbo-niveau. Alle verhalen, cijfers, citaten en simulatiegevolgen zijn verzonnen voor niet-commerciële onderwijsdoeleinden.
 
@@ -10,17 +10,20 @@ Een fictieve stad voor deelname, burgerschap en mediawijsheid op mbo-niveau. All
 3. De hoofdmap bevat `index.html`, `journaal.html`, `krant.html`, `stad.html`, `scenario.html`, `portfolio.html`, `docent.html` plus `css/`, `js/`, `data/`, `assets/` en `powerpoints/`.
 4. Publiceer de root via GitHub Pages en open de startpagina. Publicatie is niet vanuit deze ontwikkelsessie uitgevoerd.
 
-Deze update (alleen nieuwe en gewijzigde bestanden, voor de bestaande versie 0.6.0, inclusief herstelbestanden voor een onvolledige 0.5.0-installatie) behoudt de bestaande kaart, robotbeelden, het logo, het oorspronkelijke buurthuisdilemma en het lokale opslagformaat. Bij dezelfde publicatie-URL blijft de lokale voortgang behouden. Een reeds afgerond dilemma uit v0.3 wordt omgezet naar een ingeleverde eerste ronde, zodat de student alleen de nieuwe lesfasen hoeft te doorlopen. Schema-1-back-ups blijven importeerbaar. Vernieuw de pagina na publicatie (Ctrl+F5). Het nieuwe welkomstscherm vermeldt **Versie 0.6.1**. Zie je dat nummer niet, controleer of GitHub Pages de nieuwe bestanden daadwerkelijk publiceert. Plaats de inhoud van de ZIP in de bestaande publicatiemap, vervang ook alle HTML-bestanden aan de root en de map js.
+Deze update (alleen nieuwe en gewijzigde bestanden, voor de bestaande versie 0.6.1) behoudt de bestaande kaart, robotbeelden, het logo, het oorspronkelijke buurthuisdilemma en het lokale opslagformaat. Bij dezelfde publicatie-URL blijft de lokale voortgang behouden. Een reeds afgerond dilemma uit v0.3 wordt omgezet naar een ingeleverde eerste ronde, zodat de student alleen de nieuwe lesfasen hoeft te doorlopen. Schema-1-back-ups blijven importeerbaar. Vernieuw de pagina na publicatie (Ctrl+F5). Het nieuwe welkomstscherm vermeldt **Versie 0.6.2**. Zie je dat nummer niet, controleer of GitHub Pages de nieuwe bestanden daadwerkelijk publiceert. Plaats de inhoud van de ZIP in de bestaande publicatiemap, vervang ook alle HTML-bestanden aan de root en de map js.
 
-## De zeven lesfasen
+## De zes stappen voor de leerling
 
-1. **Nieuws:** JournalistAA brengt het dilemma via het TerAA JournAAl en De TerAAkrant. De stad biedt de bijbehorende locatie en perspectieven van betrokkenen.
-2. **Individuele eerste invulling:** de student onderzoekt bronnen, maakt een keuze, motiveert die keuze en beantwoordt beide reflectievragen. De eerste invulling wordt na bevestiging vastgelegd.
-3. **Klassikale verdieping:** de student volgt de bij het dilemma behorende PowerPoint, samen met de docent.
-4. **Groepsdebat:** verdeel de klas over voor- en tegenstanders en betrokkenen, gebruik argumenten en luister naar elkaar. De docent begeleidt het gesprek.
-5. **Referendum:** houd een anonieme stemming met één stem per student, bespreek de uitslag én de minderheidsstandpunten. De docent deelt desgewenst de uitslagcode.
-6. **Tweede invulling en vergelijking:** de student bevestigt deelname, vult dezelfde opdracht opnieuw in zonder vooraf ingevulde antwoorden. De app vergelijkt beide rondes. Bij elk verschil moet de student uitleggen wat is veranderd en waarom. Ook bij ongewijzigde antwoorden is een eindreflectie verplicht.
-7. **Portfolio:** na afronding verschijnt een persoonlijk fictief vervolgbericht in het nieuws. Download per dilemma een PDF met beide rondes, geraadpleegde bronnen, geregistreerde nieuwsvoortgang, eventuele klassenuitslag, verklaringen en eindreflectie. Afdrukken en JSON-back-up blijven beschikbaar.
+Het welkomstscherm, de dilemmavensters en het portfolio tonen dezelfde zes stappen. Oranje = huidige stap, groen met vinkje = afgerond. De knop **Mijn dilemma** bovenaan de leerlingpagina's brengt je steeds naar de huidige stap. De bestaande antwoorden en voortgang worden automatisch hervat.
+
+1. **Nieuws:** bekijk JournalistAA in het TerAA JournAAl of lees De TerAAkrant. Klik daarna op **Start eerste invulling**. De stadskaart en de betrokken locaties blijven beschikbaar voor wie verder wil kijken.
+2. **Eerste invulling:** onderzoek bronnen, maak een keuze, motiveer die keuze en beantwoord beide reflectievragen. De eerste invulling wordt na bevestiging vastgelegd.
+3. **Klassikale les:** stop na de eerste invulling en wacht op de docent. Volg de PowerPoint, neem deel aan het groepsdebat met voor- en tegenstanders en stem in het referendum. Bespreek de uitslag én de minderheidsstandpunten. Voer de uitslagcode in als de docent die geeft, bevestig deelname en start ronde 2.
+4. **Tweede invulling:** beantwoord dezelfde vragen opnieuw zonder vooraf ingevulde antwoorden.
+5. **Vergelijken:** leg ieder gewijzigd antwoord uit. Ook bij ongewijzigde antwoorden is een eindreflectie verplicht.
+6. **Portfolio:** download het PDF-bewijsstuk en lever het in bij je docent (bijvoorbeeld via Teams of OneNote). Pas na het aanbieden van de download telt de opdracht als afgerond. De volgende opdracht begint met nieuw nieuws zodra de vrijgavecode is ontvangen.
+
+De voortgangsindicator is niet aanklikbaar: je kunt geen lesfase overslaan via de stappenlijst. De nieuwskijker en krant blijven vrij te bekijken binnen de vrijgegeven dossiers. De klassikale les is gebaseerd op zelfbevestiging van de leerling, zoals in de vorige versie.
 
 ## Nieuwsmeldingen en vrijgave
 
@@ -28,7 +31,7 @@ Een nieuwe leerling krijgt automatisch editie 1 (buurthuis). Daarna blijft één
 
 Na de eerste invulling, les, debat, referendum, tweede invulling en reflectie moet de leerling het PDF-bewijsstuk downloaden. Pas dan kan het volgende dilemma beschikbaar komen. De app registreert dat het PDF-bestand succesvol is aangemaakt en als download is aangeboden; daadwerkelijke bestandsopslag door de browser of inlevering in Teams kan de app niet controleren. Afdrukken alleen telt niet als PDF-download.
 
-**Docent:** open vanaf Welkom met Shift de docentpagina en klik bovenaan op **Nieuws vrijgeven**. Klik op **Geef editie … vrij** en deel de getoonde code op het bord of kopieer de vrijgavelink naar Teams. De code is voor alle leerlingen in de klas gelijk en cumulatief: een leerling die de laatste code ontvangt, krijgt nog steeds de dilemma’s in volgorde, pas nadat elke eerdere opdracht en PDF klaar is. De code mag dus al vóór de afronding worden ingevoerd. Oude codes trekken geen vrijgaven in. Met **Nieuwe klas** kan de docent zijn eigen volgorde resetten; dit verwijdert geen leerlingvoortgang.
+**Docent:** open vanaf Welkom met Shift de docentpagina en klik bovenaan op **Nieuws vrijgeven**. Klik op **Geef editie … vrij**. Alle eerder vrijgegeven codes blijven links zichtbaar naast het bijbehorende dilemma, ook na herladen. Selecteer een eerdere code in de lijst en gebruik rechts **Kopieer code** of **Kopieer link** om die opnieuw te delen. De lijst toont geen codes voor nog niet vrijgegeven edities. De code is voor alle leerlingen in de klas gelijk en cumulatief: een leerling die de laatste code ontvangt, krijgt nog steeds de dilemma’s in volgorde, pas nadat elke eerdere opdracht en PDF klaar is. De code mag dus al vóór de afronding worden ingevoerd. Oude codes trekken geen vrijgaven in. Met **Nieuwe klas** kan de docent zijn eigen volgorde resetten; dit verwijdert geen leerlingvoortgang.
 
 GitHub Pages is statisch. De docentknop stuurt geen pushbericht naar andere apparaten: de leerling opent de gedeelde link op het apparaat waarop hij/zij werkt, of voert de code via de bel in. De code kan tussen tabbladen van dezelfde browser worden overgenomen; voer leerlingantwoorden bij voorkeur in één tabblad in. De docentvrijgave wordt lokaal apart opgeslagen en kan niet centraal per klas worden afgedwongen. Eerder gedeelde codes blijven geldig. Dit is didactische sturing, geen beveiliging: alle client-side bestanden en codes zijn technisch toegankelijk. Bewaar voortgang met de JSON-back-up.
 
@@ -36,11 +39,11 @@ Bestaande leerlingen behouden hun eerder begonnen en afgeronde dilemma’s, maar
 
 ### Volledig opnieuw testen
 
-Sluit nog openstaande tabbladen van oudere TerAAstad-versies. Open de startpagina, druk op Shift, kies Nieuws vrijgeven en klik op **Testreset: alles wissen**. Na de expliciete bevestiging opent een schone startpagina. Alle lokale leerlingvoortgang, bezochte locaties, meldingen, vrijgavecodes, docentvrijgaven en referendumtellingen van deze browser worden gewist. Open tabbladen met v0.6.1 verversen en verouderde referendumtellingen worden verwijderd. Andere apparaten en opgeslagen PDF- en JSON-bestanden blijven ongewijzigd. Maak zo nodig eerst een back-up. De gewone knop **Nieuwe klas** wist uitsluitend de eigen docentvolgorde; eerder gedeelde codes worden niet ingetrokken.
+Sluit nog openstaande tabbladen van oudere TerAAstad-versies. Open de startpagina, druk op Shift, kies Nieuws vrijgeven en klik op **Testreset: alles wissen**. Na de expliciete bevestiging opent een schone startpagina. Alle lokale leerlingvoortgang, bezochte locaties, meldingen, vrijgavecodes, docentvrijgaven en referendumtellingen van deze browser worden gewist. Open tabbladen met v0.6.1 en hoger verversen en verouderde referendumtellingen worden verwijderd. Andere apparaten en opgeslagen PDF- en JSON-bestanden blijven ongewijzigd. Maak zo nodig eerst een back-up. De gewone knop **Nieuwe klas** wist uitsluitend de eigen docentvolgorde; eerder gedeelde codes worden niet ingetrokken.
 
 ### Inhoud herstellen
 
-Bij de live controle van v0.6.0 toonde het docentmenu slechts drie scenario’s zonder dimensies. De herstel-ZIP bevat ook de volledige `data/scenarios.json` en `data/locaties.json`, plus de drie PowerPoints voor edities 4–6 uit v0.5.0, zodat beide updates niet afzonderlijk nodig zijn. De app controleert vóór het laden of alle zes dilemma’s, hun primaire dimensies, nieuwsberichten en hoofdlocaties aanwezig zijn.
+Bij de live controle van v0.6.0 toonde het docentmenu slechts drie scenario’s zonder dimensies. De eerdere herstel-ZIP 0.6.1 bevat de volledige `data/scenarios.json` en `data/locaties.json`, plus de drie PowerPoints voor edities 4–6 uit v0.5.0, zodat beide updates niet afzonderlijk nodig zijn. De app controleert vóór het laden of alle zes dilemma’s, hun primaire dimensies, nieuwsberichten en hoofdlocaties aanwezig zijn.
 
 ## Voor de docent
 

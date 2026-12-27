@@ -2,7 +2,7 @@ import {choices,tally,formatVoteCode} from './scenario.js?v=0.6.1';
 import {sequence,releaseCount,formatReleaseCode,readTeacherRelease,saveTeacherRelease} from './release.js?v=0.6.1';
 import {resetTestData,TEACHER_DRAFT_KEY} from './storage.js?v=0.6.1';
 export function renderTeacher({main,scenarios,esc,show,modal}){
- let released=readTeacherRelease();
+ let released=readTeacherRelease(),selected= released;
  const copy=async(id,message)=>{
   const field=document.querySelector(id);
   try{await navigator.clipboard.writeText(field.value);show(message);document.querySelector('#release-feedback').textContent=message}
@@ -10,16 +10,17 @@ export function renderTeacher({main,scenarios,esc,show,modal}){
  };
  function drawRelease(){
   const title=id=>scenarios.find(item=>item.id===id)?.titel||id;
-  const next=sequence[released],code=formatReleaseCode(released);
+  const next=sequence[released],code=formatReleaseCode(selected);
   const url=new URL('index.html',location.href);url.searchParams.set('vrijgave',code);
-  main.innerHTML='<div class="page-heading teacher-release-heading"><div><h1>Docent — nieuws vrijgeven</h1><p>Geef de volgende editie pas vrij wanneer de klas eraan toe is.</p></div><button class="button outline" id="teacher-lesson">← Les & referendum</button></div><div class="release-desk"><section class="panel release-sequence"><div class="cluster"><h2>Nieuwsvolgorde</h2><span class="status-pill">'+released+' / '+releaseCount+' vrijgegeven</span></div><ol class="release-list">'+sequence.map(([id],i)=>'<li class="'+(i<released?'released':i===released?'next-release':'future-release')+'"><span class="release-number">'+String(i+1).padStart(2,'0')+'</span><div><strong>'+esc(title(id))+'</strong><small>'+esc(scenarios.find(s=>s.id===id)?.dimensie||'Burgerschap')+'</small></div><span class="release-state">'+(i<released?'✓ Vrijgegeven':i===released?'Volgende':'Wacht')+'</span></li>').join('')+'</ol></section><section class="panel release-share"><span class="eyebrow">TerAA JournAAl & TerAAkrant</span><h2>'+esc(next?'Volgend dilemma vrijgeven':'Alle dilemma’s vrijgegeven')+'</h2>'+(next?'<p class="release-next-title">'+esc(title(next[0]))+'</p><button class="button primary" id="release-next">Geef editie '+(released+1)+' vrij →</button>':'<p class="small">Alle dilemma’s zijn beschikbaar gesteld via de codes.</p>')+'<div class="release-divider"></div><h3>Deel editie '+released+' met de klas</h3><div class="release-field"><input readonly id="teacher-release-code" aria-label="Vrijgavecode" value="'+esc(code)+'"><button class="button outline" id="copy-release-code">Code</button></div><div class="release-field"><input readonly id="teacher-release-link" aria-label="Vrijgavelink" value="'+esc(url.href)+'"><button class="button outline" id="copy-release-link">Link</button></div><p class="small" id="release-feedback" role="status">Deel de code via het bord of de link via Teams. Leerlingen krijgen pas nieuw nieuws na de vorige PDF.</p><div class="actions"><button class="button outline" id="reset-release">Nieuwe klas</button><button class="button outline test-reset" id="reset-test">Testreset: alles wissen</button></div></section></div>';
+  main.innerHTML='<div class="page-heading teacher-release-heading"><div><h1>Docent — nieuws vrijgeven</h1><p>Geef de volgende editie pas vrij wanneer de klas eraan toe is.</p></div><button class="button outline" id="teacher-lesson">← Les & referendum</button></div><div class="release-desk"><section class="panel release-sequence"><div class="cluster"><h2>Vrijgaven & codes</h2><span class="status-pill">'+released+' / '+releaseCount+' vrijgegeven</span></div><ol class="release-list">'+sequence.map(([id],i)=>'<li class="'+(i<released?'released':i===released?'next-release':'future-release')+'"><span class="release-number">'+String(i+1).padStart(2,'0')+'</span><div><strong>'+esc(title(id))+'</strong><small>'+esc(scenarios.find(s=>s.id===id)?.dimensie||'Burgerschap')+'</small></div>'+(i<released?'<button class="release-code-select" id="release-select-'+(i+1)+'" aria-pressed="'+(selected===i+1)+'" aria-label="Deelcode editie '+(i+1)+'"><small>✓ Vrijgegeven</small><code>'+esc(formatReleaseCode(i+1))+'</code></button>':'<span class="release-state">'+(i===released?'Volgende':'Wacht')+'</span>')+'</li>').join('')+'</ol></section><section class="panel release-share"><span class="eyebrow">TerAA JournAAl & TerAAkrant</span><h2>'+esc(next?'Volgend dilemma vrijgeven':'Alle dilemma’s vrijgegeven')+'</h2>'+(next?'<p class="release-next-title">'+esc(title(next[0]))+'</p><button class="button primary" id="release-next">Geef editie '+(released+1)+' vrij →</button>':'<p class="small">Alle dilemma’s zijn beschikbaar gesteld via de codes.</p>')+'<div class="release-divider"></div><h3>Deel editie '+selected+' met de klas</h3><div class="release-field"><input readonly id="teacher-release-code" aria-label="Vrijgavecode" value="'+esc(code)+'"><button class="button outline" id="copy-release-code">Kopieer code</button></div><div class="release-field"><input readonly id="teacher-release-link" aria-label="Vrijgavelink" value="'+esc(url.href)+'"><button class="button outline" id="copy-release-link">Kopieer link</button></div><p class="small" id="release-feedback" role="status">Kies links een vrijgegeven editie om de code of link opnieuw te delen.</p><div class="actions"><button class="button outline" id="reset-release">Nieuwe klas</button><button class="button outline test-reset" id="reset-test">Testreset: alles wissen</button></div></section></div>';
   document.querySelector('#teacher-lesson').onclick=draw;
+  for(let n=1;n<=released;n++)document.querySelector('#release-select-'+n).onclick=()=>{selected=n;drawRelease();document.querySelector('#release-select-'+n).focus()};
   document.querySelector('#release-next')?.addEventListener('click',()=>{
    // Keep sequence strictly one step per explicit teacher action.
    if(released>=releaseCount)return;
    const n=released+1;
    if(!saveTeacherRelease(n)){document.querySelector('#release-feedback').textContent='Vrijgave kan niet worden opgeslagen in deze browser.';return}
-   released=n;drawRelease();
+   released=n;selected=n;drawRelease();
    document.querySelector('#release-feedback').textContent='Editie '+n+' vrijgegeven. Deel de nieuwe code of link met de klas.';
    show('Editie '+n+' vrijgegeven. Deel de code of link.');
   });
@@ -31,7 +32,7 @@ export function renderTeacher({main,scenarios,esc,show,modal}){
   });
   document.querySelector('#reset-release').onclick=()=>modal('Nieuwe klas starten?','<p>De docentvolgorde gaat op dit apparaat terug naar editie 1. De voortgang van leerlingen blijft behouden. Eerder gedeelde codes kunnen niet worden ingetrokken.</p><div class="actions"><button class="button outline" id="cancel-release">Annuleren</button><button class="button primary" id="confirm-release">Terug naar editie 1</button></div>',()=>{
     document.querySelector('#cancel-release').onclick=()=>document.querySelector('#dialog').close();
-    document.querySelector('#confirm-release').onclick=()=>{if(!saveTeacherRelease(1)){show('Opslaan lukt niet.');return}released=1;document.querySelector('#dialog').close();drawRelease()};
+    document.querySelector('#confirm-release').onclick=()=>{if(!saveTeacherRelease(1)){show('Opslaan lukt niet.');return}released=1;selected=1;document.querySelector('#dialog').close();drawRelease()};
   });
  }
 
