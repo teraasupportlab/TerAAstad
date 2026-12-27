@@ -371,3 +371,34 @@ dialog:has(.location-shot){width:850px;max-width:calc(100vw - 24px);padding:14px
 
 dialog:has(.celebration){width:700px;max-width:calc(100vw - 24px)}
 dialog:has(.city-report){width:650px;max-width:calc(100vw - 24px)}
+
+/* v0.8.1 — A shared scale and ground line, with the reporter facing the guests.
+   The original robot files remain intact; CSS mirrors only the interview pose. */
+.location-stage .location-robot{
+  bottom:36px;height:71%;width:30%;top:auto;right:auto;
+  display:block;--facing:1;z-index:2;
+}
+.location-stage .location-robot[data-facing="left"]{--facing:-1}
+.location-stage .location-robot[data-slot="reporter"]{left:2%;right:auto;width:30%;height:71%;z-index:3}
+.location-stage .location-robot[data-slot="guest-one"]{left:43%;right:auto;width:30%;height:71%;z-index:2}
+.location-stage .location-robot[data-slot="guest-two"]{left:70%;right:auto;width:30%;height:71%;z-index:1}
+.location-stage .location-robot[data-slot="offscreen"]{display:none}
+.sprite-frame{position:absolute;inset:0 0 18px;overflow:visible}
+.location-stage .sprite-frame img,.dialog-body .location-stage .sprite-frame img{
+  position:absolute;display:block;left:50%;bottom:var(--sprite-bottom,0%);
+  width:auto;height:calc(100% * var(--sprite-scale,1));max-width:none;max-height:none;
+  object-fit:contain;object-position:center bottom;margin:0;
+  transform-origin:center center;
+  transform:translateX(calc(-50% + var(--sprite-shift,0%) * var(--facing,1))) scaleX(var(--facing,1));
+}
+.location-robot.speaking .sprite-frame img{animation:reportage-speaking .95s ease-in-out infinite}
+@keyframes reportage-speaking{0%,100%{translate:0 0}50%{translate:0 -2px}}
+.location-stage .scene-name{bottom:0}
+@media(max-width:600px){
+  .location-stage .location-robot,
+  .location-stage .location-robot[data-slot="reporter"],
+  .location-stage .location-robot[data-slot="guest-one"],
+  .location-stage .location-robot[data-slot="guest-two"]{bottom:45px;height:68%}
+  .sprite-frame{bottom:15px}
+}
+@media(prefers-reduced-motion:reduce){.location-robot.speaking .sprite-frame img{animation:none}}

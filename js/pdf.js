@@ -1,7 +1,7 @@
-import {portfolioText, isDone} from './scenario.js?v=0.8.0';
+import {portfolioText, isDone} from './scenario.js?v=0.8.1';
 export async function createPortfolioPdf(s,p,locatie,news){
  if(!isDone(p))throw Error('Rond eerst alle lesfasen af.');
- const {default:pdf}=await import('./vendor/pdf-lib.mjs?v=0.8.0');
+ const {default:pdf}=await import('./vendor/pdf-lib.mjs?v=0.8.1');
  const {PDFDocument,StandardFonts,rgb}=pdf,doc=await PDFDocument.create();
  doc.setTitle('BurgerschAAp — '+s.titel);doc.setSubject('Portfolio TerAAstad');doc.setCreator('BurgerschAAp');
  const regular=await doc.embedFont(StandardFonts.Helvetica),bold=await doc.embedFont(StandardFonts.HelveticaBold);
@@ -42,9 +42,9 @@ export async function createPortfolioPdf(s,p,locatie,news){
 // Collect the complete existing individual reports without changing their content.
 // A partial bundle never advances the lesson route; only an individual download does.
 export async function createBundlePdf(state,scenarios,locaties,{onProgress=()=>{}}={}){
- const {cityProgress}=await import('./city-progress.js?v=0.8.0'),summary=cityProgress(state,scenarios);
+ const {cityProgress}=await import('./city-progress.js?v=0.8.1'),summary=cityProgress(state,scenarios);
  if(!summary.count)throw Error('Er zijn nog geen afgeronde dilemma’s met een bewijsstuk.');
- const {default:pdf}=await import('./vendor/pdf-lib.mjs?v=0.8.0');
+ const {default:pdf}=await import('./vendor/pdf-lib.mjs?v=0.8.1');
  const {PDFDocument,StandardFonts,rgb}=pdf,doc=await PDFDocument.create();
  const title=summary.finished?'Eindportfolio':'Tussenportfolio';
  doc.setTitle('BurgerschAAp — '+title);doc.setSubject('Verzamelde bewijsstukken TerAAstad');doc.setCreator('BurgerschAAp');

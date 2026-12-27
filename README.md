@@ -1,5 +1,5 @@
 # BurgerschAAp — TerAAstad
-**Versie 0.8.0 · ReporterAA, Mijn stad en eindportfolio · 27 december 2026**
+**Versie 0.8.1 · Reportagecompositie, Mijn stad en eindportfolio · 27 december 2026**
 
 Een fictieve stad voor deelname, burgerschap en mediawijsheid op mbo-niveau. Alle verhalen, cijfers, citaten en simulatiegevolgen zijn verzonnen voor niet-commerciële onderwijsdoeleinden.
 
@@ -10,7 +10,15 @@ Een fictieve stad voor deelname, burgerschap en mediawijsheid op mbo-niveau. All
 3. De hoofdmap bevat `index.html`, `journaal.html`, `krant.html`, `stad.html`, `scenario.html`, `portfolio.html`, `dashboard.html`, `docent.html`, `handleiding.html` plus `css/`, `js/`, `data/`, `assets/`, `powerpoints/` en `docentmateriaal/`.
 4. Publiceer de root via GitHub Pages en open de startpagina. Publicatie is niet vanuit deze ontwikkelsessie uitgevoerd.
 
-Deze update (alleen nieuwe en gewijzigde bestanden, voor de volledige bestaande versie 0.7.0) behoudt de bestaande kaart, robotbeelden, het logo, het oorspronkelijke buurthuisdilemma en het lokale opslagformaat. Bij dezelfde publicatie-URL blijft de lokale voortgang behouden. Een reeds afgerond dilemma uit v0.3 wordt omgezet naar een ingeleverde eerste ronde, zodat de student alleen de nieuwe lesfasen hoeft te doorlopen. Schema-1-back-ups blijven importeerbaar. Vernieuw de pagina na publicatie (Ctrl+F5). Het nieuwe welkomstscherm vermeldt **Versie 0.8.0**. Zie je dat nummer niet, controleer of GitHub Pages de nieuwe bestanden daadwerkelijk publiceert. Plaats de inhoud van de ZIP in de bestaande publicatiemap, vervang ook alle HTML-bestanden aan de root en de map js.
+Deze update (alleen nieuwe en gewijzigde bestanden, voor de volledige bestaande versie 0.8.0) behoudt de bestaande kaart, robotbeelden, het logo, het oorspronkelijke buurthuisdilemma en het lokale opslagformaat. Bij dezelfde publicatie-URL blijft de lokale voortgang behouden. Een reeds afgerond dilemma uit v0.3 wordt omgezet naar een ingeleverde eerste ronde, zodat de student alleen de nieuwe lesfasen hoeft te doorlopen. Schema-1-back-ups blijven importeerbaar. Vernieuw de pagina na publicatie (Ctrl+F5). Het nieuwe welkomstscherm vermeldt **Versie 0.8.1**. Zie je dat nummer niet, controleer of GitHub Pages de nieuwe bestanden daadwerkelijk publiceert. Plaats de inhoud van de ZIP in de bestaande publicatiemap, vervang ook alle HTML-bestanden aan de root en de map js.
+
+## Wat is nieuw in 0.8.1?
+
+- ReporterAA links kijkt naar de gesprekspartners rechts. De bestaande, grotendeels rechtsgerichte robotprenten worden tijdens het interview aan de rechterzijde gespiegeld; er zijn geen nieuwe robotportretten en de originele afbeeldingen zijn ongewijzigd.
+- Eén gedeelde zichtbare hoogte en grondlijn. De browser corrigeert transparante marge in het afbeeldingsbestand zodat ook ruim uitgesneden robots ongeveer even groot zijn. De ruimte tussen reporter en gasten laat de locatie zien.
+- Twee aanwezige geïnterviewden behouden hun positie tijdens het gesprek. Alleen een persoon die buiten beeld staat komt zo nodig in beeld.
+- De reportage gebruikt eerst de eigen afbeelding `robots/ReporterAA.png` (relatief aan de hoofdmap). Als die ontbreekt, gebruikt de browser het bestaande `assets/robots/ReporterAA.png` als terugval. De ZIP overschrijft geen robotafbeeldingen. De pose gaat uit van een rechtsgerichte ReporterAA, zoals de vorige afbeelding.
+- Geen wijziging in burgerschapsdossiers, lesvolgorde, PowerPoints, locatiebeelden, docentenhandleiding, portfolio of opslag.
 
 ## Wat is nieuw in 0.8.0?
 
@@ -53,7 +61,7 @@ Sluit nog openstaande tabbladen van oudere TerAAstad-versies. Open de startpagin
 
 ### Inhoud herstellen
 
-Bij de live controle van v0.6.0 toonde het docentmenu slechts drie scenario’s zonder dimensies. De eerdere herstel-ZIP 0.6.1 bevat de volledige `data/scenarios.json` en `data/locaties.json`, plus de drie PowerPoints voor edities 4–6 uit v0.5.0, zodat beide updates niet afzonderlijk nodig zijn. De app controleert vóór het laden of alle 32 dilemma’s, hun primaire dimensies, nieuwsberichten en hoofdlocaties aanwezig zijn. Deze 0.8.0-update vereist een volledige 0.7.0-installatie.
+Bij de live controle van v0.6.0 toonde het docentmenu slechts drie scenario’s zonder dimensies. De eerdere herstel-ZIP 0.6.1 bevat de volledige `data/scenarios.json` en `data/locaties.json`, plus de drie PowerPoints voor edities 4–6 uit v0.5.0, zodat beide updates niet afzonderlijk nodig zijn. De app controleert vóór het laden of alle 32 dilemma’s, hun primaire dimensies, nieuwsberichten en hoofdlocaties aanwezig zijn. Deze 0.8.1-update vereist een volledige 0.8.0-installatie.
 
 ## Voor de docent
 

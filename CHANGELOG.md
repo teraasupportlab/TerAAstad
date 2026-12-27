@@ -1,5 +1,11 @@
 # Wijzigingslog
 
+## 0.8.1 — Natuurlijker gesprek
+- ReporterAA en de geïnterviewden naar elkaar toe, met gedeelde hoogte en grondlijn; transparante marges automatisch gecompenseerd.
+- Stabiele plaatsen voor twee aanwezige gasten, zonder wisselen bij iedere spreekbeurt.
+- Gebruik eigen `robots/ReporterAA.png`, met terugval op bestaande afbeelding.
+- Geen afbeeldingen, PowerPoints of scenario’s vervangen.
+
 ## 0.8.0 — ReporterAA en afronding
 - Aparte ReporterAA met microfoon op alle 32 locaties; JournalistAA blijft in de studio.
 - 32 geïllustreerde locatiebeelden, bestaande betrokken robots, spreker in beeld en probleemweergave zonder robots.

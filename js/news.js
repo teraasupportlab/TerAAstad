@@ -1,5 +1,5 @@
-import {cityReport,cityProgress,previousAtLocation} from './city-progress.js?v=0.8.0';
-import {getChoice,isDone,voteText} from './scenario.js?v=0.8.0';
+import {cityReport,cityProgress,previousAtLocation} from './city-progress.js?v=0.8.1';
+import {getChoice,isDone,voteText} from './scenario.js?v=0.8.1';
 const $=s=>document.querySelector(s);
 const selectedId=()=>new URLSearchParams(location.search).get('id');
 
@@ -75,6 +75,58 @@ export function playDutchText(text){
  dlg.addEventListener('close',()=>{token++;if(playing){playing=false;window.speechSynthesis?.cancel()}},{once:true});
  window.addEventListener('pagehide',()=>{token++;if(playing){playing=false;window.speechSynthesis?.cancel()}},{once:true});
 }
+// Use the visible silhouette rather than the padded PNG canvas to size each
+// character. This also handles a replacement ReporterAA in the user's robots/ map.
+export function spriteMetrics(rgba,w,h){
+  if(!w||!h||rgba?.length!==w*h*4)return null;
+  let left=w,right=-1,top=h,bottom=-1;
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+    if(rgba[(y*w+x)*4+3]<64)continue;
+    if(x<left)left=x;if(x>right)right=x;if(y<top)top=y;if(y>bottom)bottom=y;
+  }
+  if(bottom<top)return null;
+  const visibleHeight=bottom-top+1;
+  // Limit extreme crops, e.g. a malformed replacement image.
+  const scale=Math.min(2,h/visibleHeight);
+  return {scale,bottom:-(h-bottom-1)/h*scale*100,shift:((w-1)/2-(left+right)/2)/w*100};
+}
+function fitReportageSprite(img){
+  if(!img?.naturalWidth||!img?.naturalHeight||!document.createElement)return;
+  try{
+    const factor=Math.min(1,256/Math.max(img.naturalWidth,img.naturalHeight));
+    const canvas=document.createElement('canvas');
+    canvas.width=Math.max(1,Math.round(img.naturalWidth*factor));
+    canvas.height=Math.max(1,Math.round(img.naturalHeight*factor));
+    const c=canvas.getContext('2d',{willReadFrequently:true});
+    if(!c)return;
+    c.drawImage(img,0,0,canvas.width,canvas.height);
+    const m=spriteMetrics(c.getImageData(0,0,canvas.width,canvas.height).data,canvas.width,canvas.height);
+    if(!m)return;
+    img.style.setProperty('--sprite-scale',String(m.scale));
+    img.style.setProperty('--sprite-bottom',m.bottom+'%');
+    img.style.setProperty('--sprite-shift',m.shift+'%');
+  }catch{/* Same-size fallback for images without readable pixels. */}
+}
+function bindReportageSprite(img){
+  if(!img)return;
+  const fit=()=>fitReportageSprite(img);
+  const fallback=()=>{
+    if(!img.dataset.fallback||img.dataset.fallbackUsed)return;
+    img.dataset.fallbackUsed='1';img.src=img.dataset.fallback;
+  };
+  img.addEventListener('load',fit);img.addEventListener('error',fallback);
+  if(img.complete){if(img.naturalWidth)fit();else fallback();}
+}
+// Keep the interviewees in the same positions throughout the conversation.
+// If there are three or more contributors, bring the next off-camera guest
+// into the second position, rather than swapping visible robots on each line.
+export function visibleReportageGuests(guests,previous,requested){
+  const next=previous.filter(id=>guests.includes(id)).slice(0,2);
+  for(const id of guests)if(next.length<2&&!next.includes(id))next.push(id);
+  if(requested&&guests.includes(requested)&&!next.includes(requested))
+    next[Math.min(1,next.length)]=requested;
+  return next;
+}
 // A local, fictional report. The transcript remains usable without speech.
 export function openInterview(ctx,item){
   if(!item?.interview||!ctx.news.items.some(n=>n.id===item.id))return false;
@@ -87,18 +139,25 @@ export function openInterview(ctx,item){
   const reporter=roster[0],guests=roster.filter(id=>id!==reporter),beeld=report.beeld;
   const sceneValid=beeld&&/^assets\/reportages\/scenes-\d{2}\.png$/.test(beeld.asset)&&[0,1].includes(beeld.kolom)&&[0,1].includes(beeld.rij);
   const sceneStyle=sceneValid?'background-image:url(&quot;'+esc(beeld.asset)+'&quot;);background-size:200% 200%;background-position:'+(beeld.kolom?100:0)+'% '+(beeld.rij?100:0)+'%':'';
-  const cast=roster.map((id,k)=>'<div class="location-robot" id="scene-robot-'+k+'" data-interview-person="'+esc(id)+'" data-slot="'+(k===0?'reporter':k===1?'guest-one':k===2?'guest-two':'offscreen')+'">'+(person(id)?'<img src="'+esc(person(id).afbeelding)+'" alt="'+esc(name(id))+'">':'')+'<span class="scene-name">'+esc(name(id))+'</span></div>').join('');
+  let visibleGuests=guests.slice(0,2);
+  const cast=roster.map((id,k)=>{
+    const robot=person(id),primary=robot?.reportageAfbeelding||robot?.afbeelding;
+    const fallback=robot?.reportageAfbeelding&&robot.afbeelding!==primary?robot.afbeelding:'';
+    return '<div class="location-robot" id="scene-robot-'+k+'" data-interview-person="'+esc(id)+'" data-facing="'+(id===reporter?'right':'left')+'" data-slot="'+(k===0?'reporter':k===1?'guest-one':k===2?'guest-two':'offscreen')+'"><div class="sprite-frame">'+(robot?'<img id="scene-sprite-'+k+'" src="'+esc(primary)+'"'+(fallback?' data-fallback="'+esc(fallback)+'"':'')+' alt="'+esc(name(id))+'">':'')+'</div><span class="scene-name">'+esc(name(id))+'</span></div>';
+  }).join('');
   modal('Reportage op locatie','<section class="interview"><figure class="location-shot"><div class="location-stage" id="location-stage" style="'+sceneStyle+'" role="img" aria-label="'+esc(beeld?.omschrijving||report.locatie)+'"><div class="location-camera"><span class="loc-channel">TerAA <b>JournAAl</b></span><span class="loc-tag">OP LOCATIE</span></div>'+cast+'<div class="location-lower"><span id="scene-speaker">'+esc(name(reporter))+' · verslaggever</span><strong>'+esc(report.locatie)+'</strong><small>Fictieve reportage</small></div></div><figcaption>'+esc(beeld?.omschrijving||'Fictieve impressie uit TerAAstad')+'</figcaption></figure><div class="reportage-participants"><span>In gesprek:</span> '+roster.map(id=>esc(name(id))).join(' · ')+'</div><div class="interview-controls"><button class="button primary" id="interview-play">▶ Speel interview</button><button class="button outline" id="interview-stop" disabled>■ Stop</button><button class="button outline" id="interview-evidence" aria-pressed="false">Probleem in beeld</button><span id="interview-status" role="status">Lees mee of luister.</span></div><ol class="interview-transcript" id="interview-transcript">'+turns.map((t,i)=>'<li id="interview-line-'+i+'"><b>'+esc(name(t.spreker))+'</b><p>'+esc(t.tekst)+'</p></li>').join('')+'</ol><div class="actions"><button class="button outline" id="interview-close">Sluiten</button>'+(ctx.routeAction?.(item.id,{fromNews:true,prefix:true})||'')+'</div></section>',()=>{
     const dlg=$('#dialog');
+    roster.forEach((id,k)=>bindReportageSprite($('#scene-sprite-'+k)));
     function setStatus(v){if($('#interview-status'))$('#interview-status').textContent=v}
     function active(i){
       if(position>=0)$('#interview-line-'+position)?.classList.remove('current');
       position=i;
       const speaker=i>=0?turns[i].spreker:reporter;
-      // A wide two-guest field shot; for longer panels we switch to the next
-      // interviewee while keeping ReporterAA and the problem visible.
-      const firstGuest=speaker===reporter?(turns.slice(Math.max(0,i+1)).find(t=>t.spreker!==reporter)?.spreker||guests[0]):speaker;
-      const secondGuest=guests.find(id=>id!==firstGuest);
+      // ReporterAA faces the citizens. The active guest stays in their
+      // position; only an off-camera participant requires a change of cast.
+      const requested=speaker===reporter?turns.slice(Math.max(0,i+1)).find(t=>t.spreker!==reporter)?.spreker:speaker;
+      visibleGuests=i<0?guests.slice(0,2):visibleReportageGuests(guests,visibleGuests,requested);
+      const [firstGuest,secondGuest]=visibleGuests;
       roster.forEach((id,k)=>{const el=$('#scene-robot-'+k);if(!el)return;el.dataset.slot=id===reporter?'reporter':id===firstGuest?'guest-one':id===secondGuest?'guest-two':'offscreen';el.classList.toggle('speaking',i>=0&&id===speaker)});
       if($('#scene-speaker'))$('#scene-speaker').textContent=name(speaker)+(speaker===reporter?' · verslaggever':' · '+(person(speaker)?.beroep||'inwoner'));
       if(i>=0){const el=$('#interview-line-'+i);el?.classList.add('current');const sc=$('#interview-transcript');if(sc&&el)sc.scrollTop=Math.max(0,el.offsetTop-8)}

@@ -1,5 +1,5 @@
-import {cityProgress,cityUpdates} from './city-progress.js?v=0.8.0';
-import {openCityReport,playDutchText} from './news.js?v=0.8.0';
+import {cityProgress,cityUpdates} from './city-progress.js?v=0.8.1';
+import {openCityReport,playDutchText} from './news.js?v=0.8.1';
 const $=s=>document.querySelector(s);
 export function showCelebration(ctx){
  if(!cityProgress(ctx.state,ctx.scenarios).finished)return false;

@@ -1,4 +1,4 @@
-import {sequence} from './release.js?v=0.8.0';
+import {sequence} from './release.js?v=0.8.1';
 const $=s=>document.querySelector(s);
 export const rubric=[
  {name:'Bronnen en feiten',start:'Een mening of losse bewering, zonder duidelijke bron.',growing:'Gebruikt een passende bron en onderscheidt een feit van een mening.',strong:'Vergelijkt bronnen, benoemt onzekerheid en gebruikt bewijs bij het voorstel.'},

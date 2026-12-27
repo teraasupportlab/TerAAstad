@@ -1,3 +1,12 @@
+# Testresultaten — v0.8.1
+
+- Alle 32 reportages: oriëntatie van reporter en gasten, zichtbaarheid van de actieve spreker, geen plaatswissel voor de twee vaste gasten, volledige spreekvolgorde, stop en probleemweergave.
+- Transparante afbeeldingsmarge: test met synthetische pixeldata (hoogte, grondlijn en horizontale middencorrectie); terugval van `robots/ReporterAA.png` naar `assets/robots/ReporterAA.png` via DOM-model.
+- Alle bestaande automatische tests opnieuw uitgevoerd.
+- De daadwerkelijke browserweergave en het eigen, nog niet lokaal beschikbare ReporterAA-portret zijn niet visueel getest. De robots blijven tweedimensionale, gespiegeld weergegeven afbeeldingen; geen nieuw aangemaakt zijaanzicht.
+
+---
+
 # Testresultaten — v0.8.0
 
 Datum: 27 december 2026

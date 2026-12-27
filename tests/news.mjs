@@ -2,7 +2,7 @@ import fs from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import {blank,sanitize} from '../js/storage.js';
 import {freshProgress,complete,startSecond,finishComparison} from '../js/scenario.js';
-import {renderJournaal,renderKrant,followupText,speechText,editionView,openInterview} from '../js/news.js';
+import {renderJournaal,renderKrant,followupText,speechText,editionView,openInterview,spriteMetrics,visibleReportageGuests} from '../js/news.js';
 import {publishedNews,applyReleaseCode,formatReleaseCode,noteDownload} from '../js/release.js';
 const read=n=>fs.readFile(new URL('../data/'+n+'.json',import.meta.url),'utf8').then(JSON.parse);
 const [news,locaties,scenarios,robots]=await Promise.all(['nieuws','locaties','scenarios','robots'].map(read));
@@ -88,15 +88,32 @@ location.search='';renderKrant(studentCtx);assert(main.innerHTML.includes(news.i
 location.search='?id=plein-01';renderKrant(studentCtx);assert(student.news.opened['plein-01']);
 console.log('PASS studentnieuws: één dossier per editie, actieve editie als standaard, alleen vrijgegeven archief en blokkering van directe toekomstige nieuwslinks.');
 
+// Visible alpha bounds: 20×30 padded image, visible content 10×18.
+const bitmap=new Uint8ClampedArray(20*30*4);
+for(let y=4;y<22;y++)for(let x=2;x<12;x++)bitmap[(y*20+x)*4+3]=255;
+const metrics=spriteMetrics(bitmap,20,30);
+assert.equal(metrics.scale,30/18);assert(Math.abs(metrics.bottom+8/30*(30/18)*100)<1e-8);
+assert.equal(metrics.shift,15);assert.equal(spriteMetrics(new Uint8ClampedArray(16),2,2),null);
+assert.deepEqual(visibleReportageGuests(['a','b','c'],['a','b'],'b'),['a','b']);
+assert.deepEqual(visibleReportageGuests(['a','b','c'],['a','b'],'c'),['a','c']);
+assert.deepEqual(visibleReportageGuests(['a','b','c'],['a','c'],'a'),['a','c']);
 // The reporter and every participant are actually rendered. Speak each line in
 // order; a stop invalidates callbacks and no hidden item can open its report.
 for(const n of news.items){
  assert(openInterview(ctx,n));
  assert(modalData.body.includes(n.interview.locatie));assert(modalData.body.includes(n.interview.beeld.asset));assert(modalData.body.includes(n.interview.beeld.omschrijving));assert(modalData.body.includes('ReporterAA.png'));assert(!modalData.body.includes('JournalistAA.png'));assert.equal(el('#scene-robot-0').id,'scene-robot-0');
+ assert.match(modalData.body,/data-facing="right" data-slot="reporter"/);assert.match(modalData.body,/data-facing="left" data-slot="guest-one"/);assert.match(modalData.body,/src="robots\/ReporterAA\.png" data-fallback="assets\/robots\/ReporterAA\.png"/);
+ const reporterImage=el('#scene-sprite-0');reporterImage.dataset.fallback='assets/robots/ReporterAA.png';reporterImage.events.error();assert.equal(reporterImage.src,'assets/robots/ReporterAA.png');assert.equal(reporterImage.dataset.fallbackUsed,'1');
  el('#interview-evidence').click();assert(el('#location-stage').classList.contains('evidence-view'));el('#interview-evidence').click();assert(!el('#location-stage').classList.contains('evidence-view'));
  for(const t of n.interview.gesprek)assert(modalData.body.includes(robots.find(r=>r.id===t.spreker).naam));
  el('#interview-play').click();const spoken=[];
- while(current){const u=current;spoken.push(u.text);assert.equal(u.lang,'nl-NL');current=null;u.onend?.()}
+ while(current){const u=current;spoken.push(u.text);assert.equal(u.lang,'nl-NL');
+  const currentSpeaker=n.interview.gesprek[spoken.length-1].spreker;
+  const roster=[...new Set(n.interview.gesprek.map(t=>t.spreker))],actor=el('#scene-robot-'+roster.indexOf(currentSpeaker));
+  assert(actor.classList.contains('speaking'));assert.notEqual(actor.dataset.slot,'offscreen');
+  if(roster.length===3){assert.equal(el('#scene-robot-1').dataset.slot,'guest-one');assert.equal(el('#scene-robot-2').dataset.slot,'guest-two')}
+  current=null;u.onend?.()
+ }
  assert.deepEqual(spoken,n.interview.gesprek.map(t=>speechText(t.tekst)));
  assert.match(el('#interview-status').textContent,/afgelopen/);
  el('#interview-play').click();const old=current;el('#interview-stop').click();old.onend?.();assert.equal(current,null);

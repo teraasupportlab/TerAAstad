@@ -1,6 +1,6 @@
-import {choices,tally,formatVoteCode} from './scenario.js?v=0.8.0';
-import {sequence,releaseCount,formatReleaseCode,readTeacherRelease,saveTeacherRelease} from './release.js?v=0.8.0';
-import {resetTestData,TEACHER_DRAFT_KEY} from './storage.js?v=0.8.0';
+import {choices,tally,formatVoteCode} from './scenario.js?v=0.8.1';
+import {sequence,releaseCount,formatReleaseCode,readTeacherRelease,saveTeacherRelease} from './release.js?v=0.8.1';
+import {resetTestData,TEACHER_DRAFT_KEY} from './storage.js?v=0.8.1';
 export function renderTeacher({main,scenarios,esc,show,modal}){
  let released=readTeacherRelease(),selected= released;
  const copy=async(id,message)=>{

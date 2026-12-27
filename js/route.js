@@ -1,5 +1,5 @@
 // The six student-facing phases, derived from existing progress (no new storage schema).
-import {cleared,canOpen} from './release.js?v=0.8.0';
+import {cleared,canOpen} from './release.js?v=0.8.1';
 export const phases=[
  {title:'Nieuws',description:'Bekijk het journaal of lees de krant.'},
  {title:'Eerste invulling',description:'Onderzoek, kies en onderbouw.'},

@@ -1,14 +1,14 @@
-import {cityProgress} from './city-progress.js?v=0.8.0';
-import {renderDashboard,showCelebration} from './dashboard.js?v=0.8.0';
-import {renderGuide} from './guide.js?v=0.8.0';
-import * as Storage from './storage.js?v=0.8.0';
-import { renderJournaal, renderKrant, articleFor } from './news.js?v=0.8.0';
-import {freshProgress,getChoice,statusLabel,complete,portfolioText,startSecond,comparisons,finishComparison,parseVoteCode,isDone} from './scenario.js?v=0.8.0';
-import {renderTeacher} from './teacher.js?v=0.8.0';
-import {installTeacherShortcut} from './teacher-access.js?v=0.8.0';
-import {createPortfolioPdf,createBundlePdf} from './pdf.js?v=0.8.0';
-import {releaseStatus,canOpen,applyReleaseCode,unreadIds,markRead,pendingAnnouncement,markAnnounced,publishedNews,noteDownload,releaseCount,cleared,sequence} from './release.js?v=0.8.0';
-import {phases,routePhase,resumeRoute,routeList} from './route.js?v=0.8.0';
+import {cityProgress} from './city-progress.js?v=0.8.1';
+import {renderDashboard,showCelebration} from './dashboard.js?v=0.8.1';
+import {renderGuide} from './guide.js?v=0.8.1';
+import * as Storage from './storage.js?v=0.8.1';
+import { renderJournaal, renderKrant, articleFor } from './news.js?v=0.8.1';
+import {freshProgress,getChoice,statusLabel,complete,portfolioText,startSecond,comparisons,finishComparison,parseVoteCode,isDone} from './scenario.js?v=0.8.1';
+import {renderTeacher} from './teacher.js?v=0.8.1';
+import {installTeacherShortcut} from './teacher-access.js?v=0.8.1';
+import {createPortfolioPdf,createBundlePdf} from './pdf.js?v=0.8.1';
+import {releaseStatus,canOpen,applyReleaseCode,unreadIds,markRead,pendingAnnouncement,markAnnounced,publishedNews,noteDownload,releaseCount,cleared,sequence} from './release.js?v=0.8.1';
+import {phases,routePhase,resumeRoute,routeList} from './route.js?v=0.8.1';
 const $=s=>document.querySelector(s);
 const main=$('#main'),dialog=$('#dialog'),page=document.body.dataset.page,teacherPage=['docent','handleiding'].includes(page);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -96,10 +96,10 @@ function help(){modal('Zo doorloop je een dilemma',routeList(0)+'<p>Gebruik stee
 function renderIntro(){
   const v=releaseView(),id=v.activeId,active=id&&articleFor(news,id),step=id?routePhase(state,id):7;
   if(cityProgress(state,scenarios).finished){
-    main.innerHTML='<div class="intro completed-intro"><section class="hero-portrait">'+img(robot('klaas'))+'<div class="portrait-label"><b>klAAs</b><small>Trots op jouw bijdrage</small></div></section><section class="intro-copy guided-intro"><span class="eyebrow">BurgerschAAp · TerAAstad</span><h1>Gefeliciteerd!</h1><p class="finish-score">32 <small>/ 32</small></p><p>Je hebt alle vier burgerschapsdimensies afgerond. Bekijk je bijdrage aan de stad en download je volledige eindportfolio.</p><div class="actions"><a class="button primary" href="dashboard.html">Mijn eindportfolio →</a><button class="button outline" id="intro-celebrate">Vier de afronding</button></div><p class="notice">Versie 0.8.0 · Je voortgang blijft lokaal bewaard.</p></section></div>';
+    main.innerHTML='<div class="intro completed-intro"><section class="hero-portrait">'+img(robot('klaas'))+'<div class="portrait-label"><b>klAAs</b><small>Trots op jouw bijdrage</small></div></section><section class="intro-copy guided-intro"><span class="eyebrow">BurgerschAAp · TerAAstad</span><h1>Gefeliciteerd!</h1><p class="finish-score">32 <small>/ 32</small></p><p>Je hebt alle vier burgerschapsdimensies afgerond. Bekijk je bijdrage aan de stad en download je volledige eindportfolio.</p><div class="actions"><a class="button primary" href="dashboard.html">Mijn eindportfolio →</a><button class="button outline" id="intro-celebrate">Vier de afronding</button></div><p class="notice">Versie 0.8.1 · Je voortgang blijft lokaal bewaard.</p></section></div>';
     $('#intro-celebrate').onclick=()=>showCelebration(appContext());return;
   }
-  main.innerHTML='<div class="intro"><section class="hero-portrait">'+img(robot('klaas'))+'<div class="portrait-label"><b>klAAs</b><small>Jouw stadsgids</small></div></section><section class="intro-copy guided-intro"><span class="eyebrow">BurgerschAAp · TerAAstad</span><h1>Welkom in TerAAstad!</h1><p class="intro-active">'+(active?'<b>Dilemma '+v.position+' van '+releaseCount+'</b><span>'+esc(active.titel)+'</span>':esc(releaseMessage()))+'</p>'+routeList(step)+'<div class="actions">'+(id?routeAction(id,{prefix:true}):(v.waiting||v.finished)?'<button class="button primary" id="intro-code">Vrijgavecode invoeren →</button>':'<a class="button primary" href="portfolio.html">Naar mijn portfolio →</a>')+'<a class="button outline" href="dashboard.html">Mijn stad</a><button class="button outline" id="intro-news">Nieuwsmeldingen</button><button class="button outline" id="intro-help">Hulp</button></div><p class="notice">Versie 0.8.0 · Je voortgang wordt automatisch bewaard in deze browser.</p></section></div>';
+  main.innerHTML='<div class="intro"><section class="hero-portrait">'+img(robot('klaas'))+'<div class="portrait-label"><b>klAAs</b><small>Jouw stadsgids</small></div></section><section class="intro-copy guided-intro"><span class="eyebrow">BurgerschAAp · TerAAstad</span><h1>Welkom in TerAAstad!</h1><p class="intro-active">'+(active?'<b>Dilemma '+v.position+' van '+releaseCount+'</b><span>'+esc(active.titel)+'</span>':esc(releaseMessage()))+'</p>'+routeList(step)+'<div class="actions">'+(id?routeAction(id,{prefix:true}):(v.waiting||v.finished)?'<button class="button primary" id="intro-code">Vrijgavecode invoeren →</button>':'<a class="button primary" href="portfolio.html">Naar mijn portfolio →</a>')+'<a class="button outline" href="dashboard.html">Mijn stad</a><button class="button outline" id="intro-news">Nieuwsmeldingen</button><button class="button outline" id="intro-help">Hulp</button></div><p class="notice">Versie 0.8.1 · Je voortgang wordt automatisch bewaard in deze browser.</p></section></div>';
   $('#intro-help').onclick=help;$('#intro-news').onclick=()=>openNotifications();$('#intro-code')?.addEventListener('click',()=>openNotifications());
 }
 function currentLocationCase(l){
@@ -234,7 +234,7 @@ function renderPortfolio(){
 }
 async function boot(){
   try{
-    [robots,locaties,scenarios,news]=await Promise.all(['robots','locaties','scenarios','nieuws'].map(async name=>{const r=await fetch('data/'+name+'.json?v=0.8.0');if(!r.ok)throw Error('Bestand ontbreekt: '+name);return r.json()}));
+    [robots,locaties,scenarios,news]=await Promise.all(['robots','locaties','scenarios','nieuws'].map(async name=>{const r=await fetch('data/'+name+'.json?v=0.8.1');if(!r.ok)throw Error('Bestand ontbreekt: '+name);return r.json()}));
     const missing=sequence.filter(([id])=>!scenarios.some(s=>s.id===id&&s.dimensie)||!news.items.some(n=>n.id===id)||!locaties.some(l=>l.scenarioIds.includes(id))).map(([id])=>id);
     if(missing.length)throw Error('Niet alle dilemma’s zijn bijgewerkt: '+missing.join(', ')+'. Upload de volledige data-map uit de herstelupdate.');
     Storage.syncTestReset();
