@@ -1,4 +1,4 @@
-import {freshProgress,validRound,tally,comparisons,finishComparison} from './scenario.js?v=0.4.1';
+import {freshProgress,validRound,tally,comparisons,finishComparison} from './scenario.js?v=0.4.3';
 const KEY='burgerschAAp.progress.v1';
 export const blank=()=>({schemaVersion:1,visited:{},scenarios:{},news:{opened:{},listened:{}}});
 const text=(v,max=4000)=>typeof v==='string'?v.slice(0,max):'';

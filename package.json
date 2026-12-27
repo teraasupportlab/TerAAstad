@@ -1,10 +1,10 @@
 {
   "name": "burgerschaap-teraa-stad",
-  "version": "0.4.1",
+  "version": "0.4.3",
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node tests/logic.mjs && node tests/news.mjs && node tests/pdf.mjs",
+    "test": "node tests/logic.mjs && node tests/news.mjs && node tests/pdf.mjs && node tests/teacher-access.mjs",
     "test:browser": "node tests/check.mjs"
   },
   "devDependencies": {

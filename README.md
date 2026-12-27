@@ -1,5 +1,5 @@
 # BurgerschAAp — TerAAstad
-**Versie 0.4.1 · klassikale discussie, referendum en portfolio · 27 december 2026**
+**Versie 0.4.3 · klassikale discussie, referendum en portfolio · 27 december 2026**
 
 Een fictieve stad voor deelname, burgerschap en mediawijsheid op mbo-niveau. Alle verhalen, cijfers, citaten en simulatiegevolgen zijn verzonnen voor niet-commerciële onderwijsdoeleinden.
 
@@ -10,7 +10,7 @@ Een fictieve stad voor deelname, burgerschap en mediawijsheid op mbo-niveau. All
 3. De hoofdmap bevat `index.html`, `journaal.html`, `krant.html`, `stad.html`, `scenario.html`, `portfolio.html`, `docent.html` plus `css/`, `js/`, `data/`, `assets/` en `powerpoints/`.
 4. Publiceer de root via GitHub Pages en open de startpagina. Publicatie is niet vanuit deze ontwikkelsessie uitgevoerd.
 
-Deze volledige versie behoudt de bestaande kaart, robotbeelden, het logo, het oorspronkelijke buurthuisdilemma en het lokale opslagformaat. Bij dezelfde publicatie-URL blijft de lokale voortgang behouden. Een reeds afgerond dilemma uit v0.3 wordt omgezet naar een ingeleverde eerste ronde, zodat de student alleen de nieuwe lesfasen hoeft te doorlopen. Schema-1-back-ups blijven importeerbaar. Vernieuw de pagina na publicatie (Ctrl+F5); versieparameters beperken problemen met browsercache.
+Deze volledige versie behoudt de bestaande kaart, robotbeelden, het logo, het oorspronkelijke buurthuisdilemma en het lokale opslagformaat. Bij dezelfde publicatie-URL blijft de lokale voortgang behouden. Een reeds afgerond dilemma uit v0.3 wordt omgezet naar een ingeleverde eerste ronde, zodat de student alleen de nieuwe lesfasen hoeft te doorlopen. Schema-1-back-ups blijven importeerbaar. Vernieuw de pagina na publicatie (Ctrl+F5). Het nieuwe welkomstscherm vermeldt **Versie 0.4.3**. Zie je dat nummer niet, controleer of GitHub Pages de nieuwe bestanden daadwerkelijk publiceert. Plaats de inhoud van de ZIP in de bestaande publicatiemap, vervang ook alle HTML-bestanden aan de root en de map js.
 
 ## De zeven lesfasen
 
@@ -24,7 +24,7 @@ Deze volledige versie behoudt de bestaande kaart, robotbeelden, het logo, het oo
 
 ## Voor de docent
 
-Open **Docent** in de bovenbalk. Kies het dilemma, download de PowerPoint en gebruik de debat- en referendumaanwijzingen. Alle presentaties bevatten acht dia's en docentnotities.
+Open het welkomstscherm, klik zo nodig eenmaal in de pagina en druk kort op **Shift** (zonder andere toetsen). Bij loslaten opent de aparte docentenpagina. De docentlink staat niet meer in het studentenmenu of het klassikale tussenscherm. Op een apparaat zonder fysiek toetsenbord kan de docent rechtstreeks naar `docent.html` gaan. Shift is een verborgen navigatiesneltoets, geen wachtwoord of toegangsbeveiliging. Kies het dilemma, download de PowerPoint en gebruik de debat- en referendumaanwijzingen. Alle presentaties bevatten acht dia's en docentnotities.
 
 | Dilemma | PowerPoint |
 |---|---|
@@ -48,7 +48,7 @@ De andere locaties kunnen bezocht worden, maar hebben nog geen eigen volledig ui
 
 ## Stem en beelden
 
-- De merknaam AA wordt alleen bij het voorlezen genormaliseerd tot een gewone A: Terastad, Journalista en Terakrant. De AA-schrijfwijze in beeld blijft intact. Normale Nederlandse dubbele klinkers blijven staan.
+- De merknaam AA wordt alleen bij het voorlezen genormaliseerd tot een gewone A: Terraastad, Journalista en Terraakrant (TerAA klinkt als terraa, met dubbele r en lange aa-klank). De AA-schrijfwijze in beeld blijft intact. Normale Nederlandse dubbele klinkers blijven staan.
 - JournalistAA gebruikt op verzoek **de Nederlandse browserstem** (Web Speech API, voorkeur voor nl-NL). Er is geen nieuw stemprofiel opgeslagen en geen extern AI-account vereist. Geen lokaal MP3-bestand: de beschikbaarheid, uitspraak en stemkwaliteit zijn afhankelijk van browser, besturingssysteem, ingestelde stemmen en eventueel de spraakdienst van die browser. Installeer/activeer zo nodig een Nederlandse voorleesstem. Het transcript is altijd beschikbaar.
 - De uitzending start pas na een bewuste klik; automatische geluidsweergave wordt niet afgedwongen. De eenvoudige mondanimatie is een visueel spreeksignaal tijdens de voorleesfunctie, geen fonetische lipsynchronisatie.
 - De nieuwe televisiestudio gebruikt de bestaande JournalistAA-robot als visuele referentie. De krant bevat een fictieve foto-impressie van het buurthuis. De andere artikelen gebruiken de bestaande TerAAstad-afbeelding, met vermelding dat het illustraties zijn.
