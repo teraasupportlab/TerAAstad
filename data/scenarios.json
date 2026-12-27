@@ -1,0 +1,27 @@
+[
+  {
+    "id":"buurthuis-01","versie":1,"locatieId":"wonen","niveau":"Mbo 2 · verdieping mogelijk","titel":"Iedereen moet naar binnen kunnen","duur":"15–20 min",
+    "leerdoelen":["Verschillende belangen herkennen","Feiten en meningen onderscheiden","Een keuze onderbouwen met bronnen","Gevolgen afwegen en reflecteren"],
+    "startNode":"situatie",
+    "bronnen":[
+      {"id":"bron-1","titel":"Verslag van de buurtvereniging","type":"Fictief document","tekst":"Het buurthuis heeft één publieke ingang met drie treden. De vereniging organiseert elke week een spelavond. Het verslag meldt dat bezoekers die moeite hebben met traplopen vaak hulp vragen. Het verslag zegt niet hoeveel mensen het buurthuis daardoor vermijden."},
+      {"id":"bron-2","titel":"Begroting van de buurtvereniging","type":"Fictieve cijfers","tekst":"Er is € 6.000 beschikbaar. Een vaste hellingbaan kost volgens een voorlopige inschatting € 5.000; een veilige tijdelijke oplossing met passende begeleiding wordt geschat op € 1.500; een onderzoek en overleg kosten naar schatting € 500. De prijzen en geschiktheid zijn nog niet definitief. Technische veiligheid moet vóór uitvoering worden gecontroleerd."},
+      {"id":"bron-3","titel":"Reacties uit de buurt","type":"Fictieve getuigenissen","tekst":"HendicAAp: 'Ik wil graag zelfstandig naar de spelavond kunnen, net zoals mijn buren.' kAArel: 'Ik wil investeren in toegang, maar ook geld overhouden voor activiteiten en onderhoud.' Deze reacties laten belangen en meningen zien, geen volledige inventarisatie van de buurt."}
+    ],
+    "nodes":[
+      {"id":"situatie","type":"context","spreker":"klaas","tekst":"De spelavond in het buurthuis is populair. Maar bij de ingang liggen drie treden. HendicAAp wil graag zelfstandig naar binnen. De vereniging heeft beperkt geld en vraagt jou om mee te denken.","nextNode":"onderzoek"},
+      {"id":"onderzoek","type":"sources","spreker":"hendicaap","tekst":"Ik wil graag meedoen zonder telkens iemand om hulp te moeten vragen. Maar ik snap dat de vereniging keuzes moet maken. Bekijk eerst wat we weten.","nextNode":"keuze"},
+      {"id":"keuze","type":"choice","spreker":"karel","tekst":"We hebben € 6.000 uit onze fictieve begroting. Welk voorstel wil jij aan de vereniging doen? Noem een reden, gebruik een bron en denk ook aan een ander belang.","keuzes":[
+        {"id":"vast","label":"Onderzoek en reserveer geld voor een vaste hellingbaan","nextNode":"gevolg-vast","gevolgen":["Budget: naar schatting € 1.000 over bij uitvoering.","Toegankelijkheid: structurele verbetering mogelijk, mits de oplossing veilig en passend is.","Activiteiten: minder budget beschikbaar voor andere plannen."],"feedback":"Je kiest voor een structurele oplossing. Bespreek welke inwoners baat hebben bij de aanpassing, laat de veiligheid beoordelen en controleer de offerte."},
+        {"id":"tijdelijk","label":"Regel eerst een veilige tijdelijke oplossing en spaar verder","nextNode":"gevolg-tijdelijk","gevolgen":["Budget: naar schatting € 4.500 over.","Toegankelijkheid: kan sneller verbeteren, maar mogelijk niet volledig zelfstandig.","Activiteiten: meer ruimte voor bestaande activiteiten."],"feedback":"Je probeert snelheid en budget te combineren. Vraag HendicAAp en andere bezoekers of de tijdelijke oplossing werkelijk werkt. Controleer veiligheid en leg een vervolgdatum vast."},
+        {"id":"overleg","label":"Organiseer overleg en onderzoek meerdere oplossingen","nextNode":"gevolg-overleg","gevolgen":["Budget: naar schatting € 5.500 over na onderzoek.","Toegankelijkheid: nog geen directe verbetering.","Inspraak: meer inwoners kunnen hun wensen en zorgen delen."],"feedback":"Je geeft ruimte voor meer perspectieven en informatie. Denk ook aan de inwoners die nu niet zelfstandig naar binnen kunnen: welke tijdelijke, veilige maatregel en welke deadline stel je voor?"},
+        {"id":"eigen","label":"Stel een eigen oplossing voor","nextNode":"gevolg-eigen","gevolgen":["Budget, toegankelijkheid en inspraak: bepaal zelf welke effecten waarschijnlijk zijn.","Controleer veiligheid, kosten en uitvoerbaarheid."],"feedback":"Een eigen voorstel kan passend zijn. Controleer of je zowel toegang als andere belangen meeneemt. Welke informatie ontbreekt nog?"}
+      ]},
+      {"id":"gevolg-vast","type":"outcome","spreker":"klaas","nextNode":"reflectie"},
+      {"id":"gevolg-tijdelijk","type":"outcome","spreker":"klaas","nextNode":"reflectie"},
+      {"id":"gevolg-overleg","type":"outcome","spreker":"klaas","nextNode":"reflectie"},
+      {"id":"gevolg-eigen","type":"outcome","spreker":"klaas","nextNode":"reflectie"},
+      {"id":"reflectie","type":"end","spreker":"klaas","tekst":"Er is niet één perfecte keuze. Het gaat om hoe jij je voorstel onderbouwt en de gevolgen afweegt.","reflectievragen":["Welk belang van een andere inwoner woog jij mee, en hoe?","Wat zou je nog uitzoeken of aan je voorstel veranderen? Waarom?"],"bewijsstuk":"Een onderbouwd voorstel met geraadpleegde bronnen en reflectie."}
+    ]
+  }
+]

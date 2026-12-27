@@ -1,0 +1,11 @@
+[
+  {"id":"klaas","naam":"klAAs","afbeelding":"assets/robots/klAAs.png","beroep":"Stadsgids","bio":"Helpt inwoners vragen te stellen en verschillende meningen te onderzoeken.","interesses":["Stadskaarten","Gesprekken"],"relaties":[]},
+  {"id":"hendicaap","naam":"HendicAAp","afbeelding":"assets/robots/HendicAAp.png","beroep":"Automonteur","bio":"Sleutelt graag aan voertuigen, bezoekt buurtactiviteiten en gebruikt een beenprothese.","interesses":["Techniek","Buurtactiviteiten"],"relaties":["karel"]},
+  {"id":"karel","naam":"kAArel","afbeelding":"assets/robots/kAArel.png","beroep":"Woonadviseur","bio":"Helpt inwoners en beheert in dit verhaal samen met vrijwilligers het buurthuis.","interesses":["Samen wonen","Klussen"],"relaties":["hendicaap"]},
+  {"id":"democraat","naam":"DemocrAAt","afbeelding":"assets/robots/DemocrAAt.png","beroep":"Raadslid","bio":"Luistert naar voorstellen van inwoners en bespreekt plannen met andere raadsleden.","interesses":["Inspraak","Stadsplannen"],"relaties":[]},
+  {"id":"agent","naam":"AgAAnt","afbeelding":"assets/robots/AgAAnt.png","beroep":"Politieagent","bio":"Werkt aan veiligheid en bespreekt meldingen zorgvuldig.","interesses":["Samenwerking","Veiligheid"],"relaties":[]},
+  {"id":"ondernemaar","naam":"OndernemAAr","afbeelding":"assets/robots/OndernemAAr.png","beroep":"Ondernemer","bio":"Runt een bedrijf en maakt afwegingen over tijd, geld en medewerkers.","interesses":["Ondernemen","Nieuwe ideeën"],"relaties":[]},
+  {"id":"saam","naam":"sAAm","afbeelding":"assets/robots/sAAm.png","beroep":"Taalcoach","bio":"Helpt inwoners Nederlands oefenen en informatie begrijpen.","interesses":["Taal","Leren"],"relaties":[]},
+  {"id":"journalistaa","naam":"JournalistAA","afbeelding":"assets/robots/JournalistAA.png","beroep":"Journalist","bio":"Onderzoekt berichten, stelt vragen en controleert bronnen.","interesses":["Nieuws","Onderzoek"],"relaties":[]},
+  {"id":"aadje","naam":"AAdje","afbeelding":"assets/robots/AAdje.png","beroep":"ICT-medewerker","bio":"Helpt inwoners met digitale vragen.","interesses":["ICT","Slimme oplossingen"],"relaties":[]}
+]
