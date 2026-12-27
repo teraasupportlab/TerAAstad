@@ -1,0 +1,9 @@
+BURGERSCHAAP - TERAASTAD
+Robotfamilie, ontwerpversie 1
+
+robots/ 46 individuele, benoemde robotpersonages uit het draaiboek en de bestaande projectfamilie.
+extra/ 2 aanvullende ontwerpen: een conceptmuzikant en een reserve-inwoner.
+Alle afbeeldingen: PNG, 512 x 512 pixels, transparante achtergrond.
+De beelden zijn nieuwe, onderling samenhangende conceptontwerpen. Eerdere goedgekeurde mascottebeelden en het officiële Ter AA-logo zijn niet overgenomen.
+mAArtin en AArno zijn voor deze editie bewust humanoïde robots.
+De muzikant is een concept en geen vervanging van de bestaande tien AA-Team-leden.
