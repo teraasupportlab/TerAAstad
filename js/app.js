@@ -1,9 +1,10 @@
-import * as Storage from './storage.js?v=0.5.0';
-import { renderJournaal, renderKrant, articleFor } from './news.js?v=0.5.0';
-import {freshProgress,getChoice,statusLabel,complete,portfolioText,startSecond,comparisons,finishComparison,parseVoteCode,isDone} from './scenario.js?v=0.5.0';
-import {renderTeacher} from './teacher.js?v=0.5.0';
-import {installTeacherShortcut} from './teacher-access.js?v=0.5.0';
-import {createPortfolioPdf} from './pdf.js?v=0.5.0';
+import * as Storage from './storage.js?v=0.6.0';
+import { renderJournaal, renderKrant, articleFor } from './news.js?v=0.6.0';
+import {freshProgress,getChoice,statusLabel,complete,portfolioText,startSecond,comparisons,finishComparison,parseVoteCode,isDone} from './scenario.js?v=0.6.0';
+import {renderTeacher} from './teacher.js?v=0.6.0';
+import {installTeacherShortcut} from './teacher-access.js?v=0.6.0';
+import {createPortfolioPdf} from './pdf.js?v=0.6.0';
+import {releaseStatus,canOpen,applyReleaseCode,unreadIds,markRead,pendingAnnouncement,markAnnounced,publishedNews,noteDownload,releaseCount,cleared} from './release.js?v=0.6.0';
 const $=s=>document.querySelector(s);
 const main=$('#main'),dialog=$('#dialog'),page=document.body.dataset.page;
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -16,10 +17,59 @@ const date=()=>new Date().toISOString();
 const img=(r,cls='')=>r?'<img class="'+cls+'" src="'+esc(r.afbeelding)+'" alt="'+esc(r.naam)+'">':'';
 const status=(s)=>state.scenarios[s.id]?.status;
 const tag=(label,cls='')=>'<span class="status-pill '+cls+'">'+esc(label)+'</span>';
-function persist(){if(!Storage.save(state)){if(!$('.storage-warning'))document.body.insertAdjacentHTML('beforeend','<div class="storage-warning" role="status">Lokaal opslaan is niet beschikbaar. Exporteer je werk vóór je vertrekt.</div>');return false}return true}
+function persist(options){if(!Storage.save(state,options)){if(!$('.storage-warning'))document.body.insertAdjacentHTML('beforeend','<div class="storage-warning" role="status">Lokaal opslaan is niet beschikbaar. Exporteer je werk vóór je vertrekt.</div>');return false}return true}
+const releaseView=()=>releaseStatus(state);
+const publicNews=()=>publishedNews(news,state);
+function updateBell(){
+ const bell=$('#news-alert');if(!bell)return;
+ const count=unreadIds(state).length;
+ bell.querySelector('.news-badge').textContent=count||'';
+ bell.classList.toggle('has-news',count>0);bell.setAttribute('aria-label',count?'Nieuwsmeldingen: '+count+' ongelezen':'Nieuwsmeldingen en vrijgavecode');
+}
+function markNewsRead(id){if(markRead(state,id)){persist();updateBell()}}
+function showAnnouncement(){
+ if(page==='docent')return;
+ const id=pendingAnnouncement(state);if(!id)return;
+ const item=articleFor(news,id);if(!item)return;
+ markAnnounced(state,id);persist();
+ document.querySelector('.news-toast')?.remove();
+ const toast=document.createElement('aside');toast.className='news-toast';toast.setAttribute('role','status');
+ toast.innerHTML='<div class="toast-copy"><b>Nieuw bericht uit TerAAstad!</b><span>'+esc(item.titel)+'</span><a id="toast-news" href="journaal.html?id='+encodeURIComponent(id)+'">Bekijk het nieuws →</a></div><button type="button" class="toast-close" aria-label="Melding sluiten">×</button>';
+ document.body.append(toast);
+ toast.querySelector('.toast-close').onclick=()=>toast.remove();
+ toast.querySelector('#toast-news').onclick=()=>markNewsRead(id);
+ setTimeout(()=>toast.remove(),12000);return true;
+}
+function codeAcceptedMessage(){return 'Vrijgave ontvangen t/m editie '+state.release.through+'. '+releaseMessage()}
+function releaseMessage(){
+ const v=releaseView();
+ if(v.finished)return 'Je hebt alle '+releaseCount+' dilemma’s afgerond.';
+ if(v.activeId){
+   const rec=state.scenarios[v.activeId];
+   return isDone(rec)?'Download eerst je PDF-bewijsstuk. Daarna kun je verder als het volgende bericht is vrijgegeven.':'Rond je huidige dilemma af, inclusief de PDF voor je portfolio.';
+ }
+ return 'Je vorige dilemma’s zijn afgerond. Wacht tot je docent het volgende bericht vrijgeeft.';
+}
+function openNotifications(message=''){
+ const v=releaseView(), unread=unreadIds(state);
+ const item=v.activeId&&articleFor(news,v.activeId);
+ modal('Nieuwscentrum','<div class="release-modal-status"><span class="eyebrow">'+(v.finished?'Alle dilemma’s afgerond':v.activeId?'Dilemma '+v.position+' van '+releaseCount:'Nieuw bericht in afwachting')+'</span><p>'+esc(releaseMessage())+'</p></div>'+
+ (item?'<div class="notification-item"><strong>'+esc(item.titel)+'</strong><span class="small">'+(unread.includes(item.id)?'Nieuw · nog niet gelezen':'Huidig bericht')+'</span><div class="actions"><a id="open-current-news" class="button primary" href="journaal.html?id='+encodeURIComponent(item.id)+'">Bekijk journaal</a><a class="button outline" href="'+(isDone(state.scenarios[item.id])?'portfolio.html?id=':'scenario.html?id=')+encodeURIComponent(item.id)+'">'+(isDone(state.scenarios[item.id])?'Download PDF':'Naar dilemma')+'</a></div></div>':'')+
+ '<form id="release-code-form" class="release-code-form"><label class="field">Vrijgavecode van je docent<input id="release-code" autocomplete="off" spellcheck="false" maxlength="40" placeholder="AA-NIEUWS-…"></label><button class="button primary" type="submit">Code invoeren</button><p class="small muted" id="release-code-message" role="status">'+esc(message||'Je docent geeft ieder volgend dilemma vrij. Een code is niet hetzelfde als de referendumcode.')+'</p></form><a class="small" href="krant.html">Bekijk het nieuwsarchief →</a>',()=>{
+   $('#open-current-news')?.addEventListener('click',()=>markNewsRead(item.id));
+   $('#release-code-form').onsubmit=e=>{
+     e.preventDefault();const result=applyReleaseCode(state,$('#release-code').value);
+     if(!result.ok){$('#release-code-message').textContent='Ongeldige vrijgavecode. Controleer de code van je docent.';return}
+     if(!persist()){$('#release-code-message').textContent='De code is ontvangen, maar lokaal opslaan lukt niet. Maak een back-up en probeer het opnieuw.';return}
+     updateBell();dialog.close();
+     if(result.changed){location.assign('index.html?code-ok=1')}else openNotifications('Deze vrijgave is al ontvangen. '+releaseMessage());
+   };
+ });
+}
 function nav(){
-  $('#top').innerHTML='<a class="brand" href="index.html" aria-label="BurgerschAAp, startpagina"><img class="brand-logo" src="assets/logo/ter-aa-logo.png" alt="Ter AA"><span><b>Burgersch<span>AA</span>p</b><small>TerAAstad</small></span></a><nav aria-label="Hoofdnavigatie"><a href="index.html" '+(page==='intro'?'aria-current="page"':'')+'>Welkom</a><a href="journaal.html" '+(page==='journaal'?'aria-current="page"':'')+'>JournAAl</a><a href="krant.html" '+(page==='krant'?'aria-current="page"':'')+'>TerAAkrant</a><a href="stad.html" '+(page==='stad'||page==='scenario'?'aria-current="page"':'')+'>Stadskaart</a><a href="portfolio.html" '+(page==='portfolio'?'aria-current="page"':'')+'>Portfolio</a><button type="button" id="help">Hulp</button></nav>';
+  $('#top').innerHTML='<a class="brand" href="index.html" aria-label="BurgerschAAp, startpagina"><img class="brand-logo" src="assets/logo/ter-aa-logo.png" alt="Ter AA"><span><b>Burgersch<span>AA</span>p</b><small>TerAAstad</small></span></a><nav aria-label="Hoofdnavigatie"><a href="index.html" '+(page==='intro'?'aria-current="page"':'')+'>Welkom</a><a href="journaal.html" '+(page==='journaal'?'aria-current="page"':'')+'>JournAAl</a><a href="krant.html" '+(page==='krant'?'aria-current="page"':'')+'>TerAAkrant</a><a href="stad.html" '+(page==='stad'||page==='scenario'?'aria-current="page"':'')+'>Stadskaart</a><a href="portfolio.html" '+(page==='portfolio'?'aria-current="page"':'')+'>Portfolio</a><button type="button" id="help">Hulp</button>'+ (page==='docent'?'':'<button type="button" id="news-alert" class="news-alert" aria-label="Nieuwsmeldingen"><span class="bell-symbol" aria-hidden="true">🔔</span><span class="news-badge"></span></button>')+'</nav>';
   $('#help').onclick=help;
+  $('#news-alert')?.addEventListener('click',()=>openNotifications());updateBell();
 }
 function modal(title,body,init){
   if(dialog.open)dialog.close();
@@ -29,27 +79,29 @@ function modal(title,body,init){
   init?.();
 }
 dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}});
-function help(){modal('Hulp van klAAs',img(robot('klaas'))+'<p>Je bent een inwoner van TerAAstad. Bekijk het JournAAl of lees De TerAAkrant. Kies een bericht, bezoek de betrokken wijk en onderzoek het dilemma. Vul de vragen vóór de les in, bespreek het dilemma en stem in de klas. Vul daarna dezelfde vragen opnieuw in, verklaar verschillen en download je PDF.</p><p><strong>Belang:</strong> iets dat voor iemand belangrijk is.<br><strong>Bron:</strong> informatie waarop je je baseert.<br><strong>Reflectie:</strong> nadenken over wat je deed en wat je anders zou doen.</p><p class="small muted">Je voortgang blijft op dit apparaat. Vul geen echte namen, diagnoses of andere persoonlijke gegevens in.</p>')}
+function help(){modal('Hulp van klAAs',img(robot('klaas'))+'<p>Je bent een inwoner van TerAAstad. Bekijk het JournAAl of lees De TerAAkrant. Je ontvangt één nieuw dilemma tegelijk. Na afronding en het downloaden van je PDF voer je de vrijgavecode van je docent in (via de bel bovenin). Bezoek de betrokken wijk en onderzoek het dilemma. Vul de vragen vóór de les in, bespreek het dilemma en stem in de klas. Vul daarna dezelfde vragen opnieuw in, verklaar verschillen en download je PDF.</p><p><strong>Belang:</strong> iets dat voor iemand belangrijk is.<br><strong>Bron:</strong> informatie waarop je je baseert.<br><strong>Reflectie:</strong> nadenken over wat je deed en wat je anders zou doen.</p><p class="small muted">Je voortgang blijft op dit apparaat. Vul geen echte namen, diagnoses of andere persoonlijke gegevens in.</p>')}
 function renderIntro(){
-  const visited=Object.keys(state.visited).length;
-  main.innerHTML='<div class="intro"><section class="hero-portrait">'+img(robot('klaas'))+'<div class="portrait-label"><b>klAAs</b><small>Jouw stadsgids</small></div></section><section class="intro-copy"><span class="eyebrow">Een stad vol keuzes</span><h1>Welkom in<br>TerAAstad!</h1><p class="lead">Ik ben klAAs. In onze stad gebeurt van alles. JournalistAA brengt het nieuws; in De TerAAkrant lees je de achtergronden. Welke keuzes zou jij als inwoner maken?</p><div class="steps"><div class="step-tile"><span class="step-num">1</span><b>Volg het nieuws</b><small>Kijk of lees.</small></div><div class="step-tile"><span class="step-num">2</span><b>Vóór de les</b><small>Onderzoek en kies.</small></div><div class="step-tile"><span class="step-num">3</span><b>Na de les</b><small>Vergelijk en bewaar.</small></div></div><div class="actions"><a class="button primary" href="journaal.html">'+(visited?'Verder als inwoner':'Start als inwoner')+' →</a><a class="button outline" href="krant.html">Lees de krant</a><button class="button outline" id="intro-help">Hoe werkt het?</button></div><p class="notice">Versie 0.5.0 · Een fictieve samenleving. Geen echte persoonsgegevens nodig.</p></section></div>';
-  $('#intro-help').onclick=help;
+  const visited=Object.keys(state.visited).length,v=releaseView();
+  const active=v.activeId&&articleFor(news,v.activeId);
+  main.innerHTML='<div class="intro"><section class="hero-portrait">'+img(robot('klaas'))+'<div class="portrait-label"><b>klAAs</b><small>Jouw stadsgids</small></div></section><section class="intro-copy"><span class="eyebrow">Een stad vol keuzes</span><h1>Welkom in<br>TerAAstad!</h1><p class="lead">Ik ben klAAs. In onze stad gebeurt van alles. JournalistAA brengt het nieuws; in De TerAAkrant lees je de achtergronden. Welke keuzes zou jij als inwoner maken?</p><div class="steps"><div class="step-tile"><span class="step-num">1</span><b>Volg het nieuws</b><small>Kijk of lees.</small></div><div class="step-tile"><span class="step-num">2</span><b>Vóór de les</b><small>Onderzoek en kies.</small></div><div class="step-tile"><span class="step-num">3</span><b>Na de les</b><small>Vergelijk en bewaar.</small></div></div><div class="actions"><a class="button primary" href="journaal.html">'+(visited?'Verder als inwoner':'Start als inwoner')+' →</a><button class="button outline" id="intro-news">'+(v.waiting?'Vrijgavecode invoeren':'Nieuwsmeldingen')+'</button><button class="button outline" id="intro-help">Hoe werkt het?</button></div><p class="intro-release">'+(active?'<b>Huidig nieuws:</b> '+esc(active.titel):esc(releaseMessage()))+'</p><p class="notice">Versie 0.6.0 · Een fictieve samenleving. Geen echte persoonsgegevens nodig.</p></section></div>';
+  $('#intro-help').onclick=help;$('#intro-news').onclick=()=>openNotifications();
 }
 function locationStatus(l){
-  if(l.scenarioIds.length){const s=scenario(l.scenarioIds[0]);return status(s)?statusLabel(status(s)):'In het nieuws'}
+  if(l.scenarioIds.length){const s=scenario(l.scenarioIds[0]);return canOpen(state,s.id)?status(s)?statusLabel(status(s)):'In het nieuws':'Geen nieuw bericht'}
   return state.visited[l.id]?'Bezocht':'Te bezoeken';
 }
 function renderCity(focusId){
   const count=Object.keys(state.visited).length;
   if(!selectedLocation){selectedLocation=locaties.find(l=>l.id===new URLSearchParams(location.search).get('locatie'))?.id||'wonen'}
   const selected=locaties.find(l=>l.id===selectedLocation)||locaties[0],r=robot(selected.robotId);
-  const story=articleFor(news,new URLSearchParams(location.search).get('nieuws'));
+  const story=articleFor(publicNews(),new URLSearchParams(location.search).get('nieuws'));
   const sideStory=story&&story.locaties[0]!==selected.id&&story.locaties.includes(selected.id)?story:null;
-  const s=sideStory?null:scenario(selected.scenarioIds[0]),article=sideStory||(s&&articleFor(news,s.id));
-  main.innerHTML='<div class="page-heading"><div><h1>De stadskaart</h1><p>Kies een gebouw en ontdek wat er in de wijk speelt.</p></div><div class="cluster">'+tag(count+' / 6 bezocht')+'<button class="button outline" id="map-mode" aria-pressed="'+textMode+'">'+(textMode?'Visuele kaart':'Tekstmenu')+'</button></div></div><div class="city-layout"><section class="citymap '+(textMode?'text-mode':'')+'" aria-label="'+(textMode?'Locaties in tekstmenu':'Interactieve stadskaart van TerAAstad')+'">'+(textMode?'':'<img class="city-image" src="assets/stad/terAAstad.webp" alt="" aria-hidden="true" draggable="false">')+locaties.map(l=>'<button class="map-button" style="left:'+l.positie.x+'%;top:'+l.positie.y+'%" data-loc="'+l.id+'" data-visited="'+Boolean(state.visited[l.id])+'" data-scenario="'+Boolean(l.scenarioIds.length)+'" aria-pressed="'+(l.id===selected.id)+'" aria-label="'+esc(l.naam+', '+locationStatus(l))+'"><span class="map-pin" aria-hidden="true">'+(state.visited[l.id]?'✓':l.scenarioIds.length?'!':'•')+'</span><span class="map-caption"><span class="map-label">'+esc(l.naam)+'</span><span class="map-status">'+esc(locationStatus(l))+'</span></span></button>').join('')+'</section><aside class="panel loc-panel" aria-label="Locatie-informatie"><div class="loc-head">'+img(r)+'<section><span class="eyebrow">'+esc(selected.wijk)+'</span><h2>'+esc(selected.naam)+'</h2><small class="muted">'+esc(r.naam)+' · '+esc(r.beroep)+'</small></section></div><p>'+esc(sideStory?'Betrokken bij: '+sideStory.titel:selected.intro)+'</p><p class="question"><strong>'+ (sideStory?'Perspectief:':'Denkvraag:')+'</strong> '+esc(sideStory?sideStory.perspectieven[selected.id]:selected.vraag)+'</p>'+(s?'<div class="scenario-preview"><b>'+esc(s.titel)+'</b><small>'+esc(s.dimensie||s.niveau)+' · '+esc(s.duur)+'</small>'+(article?'<div class="city-news-room"><a class="city-news-link" href="krant.html?id='+encodeURIComponent(s.id)+'">Krant →</a><a class="city-news-link" href="journaal.html?id='+encodeURIComponent(s.id)+'">JournAAl →</a></div>':'')+'</div>':sideStory?'<div class="scenario-preview"><b>Verder onderzoeken</b><div class="city-news-room"><a class="city-news-link" href="krant.html?id='+encodeURIComponent(sideStory.id)+'">Terug naar het artikel →</a></div></div>':'<div>'+tag('Dilemma in ontwikkeling','future')+'</div>')+'<div class="actions">'+(s?'<a class="button primary" id="start-scenario" href="scenario.html?id='+s.id+'">'+(status(s)==='completed'?'Dilemma bekijken':status(s)?'Dilemma voortzetten':'Dilemma starten')+' →</a>':sideStory?'<a class="button primary" href="stad.html?locatie='+encodeURIComponent(sideStory.locaties[0])+'&nieuws='+encodeURIComponent(sideStory.id)+'">Naar hoofdlocatie →</a>':'')+'<button class="button outline" id="visit">'+(state.visited[selected.id]?'Inwoner ontmoeten':'Locatie bezoeken')+'</button></div></aside></div>';
+  const candidate=scenario(selected.scenarioIds[0]);
+  const s=!sideStory&&candidate&&canOpen(state,candidate.id)?candidate:null,article=sideStory||(s&&articleFor(publicNews(),s.id));
+  main.innerHTML='<div class="page-heading"><div><h1>De stadskaart</h1><p>Kies een gebouw en ontdek wat er in de wijk speelt.</p></div><div class="cluster">'+tag(count+' / 6 bezocht')+'<button class="button outline" id="map-mode" aria-pressed="'+textMode+'">'+(textMode?'Visuele kaart':'Tekstmenu')+'</button></div></div><div class="city-layout"><section class="citymap '+(textMode?'text-mode':'')+'" aria-label="'+(textMode?'Locaties in tekstmenu':'Interactieve stadskaart van TerAAstad')+'">'+(textMode?'':'<img class="city-image" src="assets/stad/terAAstad.webp" alt="" aria-hidden="true" draggable="false">')+locaties.map(l=>'<button class="map-button" style="left:'+l.positie.x+'%;top:'+l.positie.y+'%" data-loc="'+l.id+'" data-visited="'+Boolean(state.visited[l.id])+'" data-scenario="'+Boolean(l.scenarioIds.some(id=>canOpen(state,id)))+'" aria-pressed="'+(l.id===selected.id)+'" aria-label="'+esc(l.naam+', '+locationStatus(l))+'"><span class="map-pin" aria-hidden="true">'+(state.visited[l.id]?'✓':l.scenarioIds.some(id=>canOpen(state,id))?'!':'•')+'</span><span class="map-caption"><span class="map-label">'+esc(l.naam)+'</span><span class="map-status">'+esc(locationStatus(l))+'</span></span></button>').join('')+'</section><aside class="panel loc-panel" aria-label="Locatie-informatie"><div class="loc-head">'+img(r)+'<section><span class="eyebrow">'+esc(selected.wijk)+'</span><h2>'+esc(selected.naam)+'</h2><small class="muted">'+esc(r.naam)+' · '+esc(r.beroep)+'</small></section></div><p>'+esc(sideStory?'Betrokken bij: '+sideStory.titel:selected.intro)+'</p><p class="question"><strong>'+ (sideStory?'Perspectief:':'Denkvraag:')+'</strong> '+esc(sideStory?sideStory.perspectieven[selected.id]:selected.vraag)+'</p>'+(s?'<div class="scenario-preview"><b>'+esc(s.titel)+'</b><small>'+esc(s.dimensie||s.niveau)+' · '+esc(s.duur)+'</small>'+(article?'<div class="city-news-room"><a class="city-news-link" href="krant.html?id='+encodeURIComponent(s.id)+'">Krant →</a><a class="city-news-link" href="journaal.html?id='+encodeURIComponent(s.id)+'">JournAAl →</a></div>':'')+'</div>':sideStory?'<div class="scenario-preview"><b>Verder onderzoeken</b><div class="city-news-room"><a class="city-news-link" href="krant.html?id='+encodeURIComponent(sideStory.id)+'">Terug naar het artikel →</a></div></div>':'<div>'+tag('Nog geen nieuwsbericht','future')+'</div>')+'<div class="actions">'+(s?'<a class="button primary" id="start-scenario" href="scenario.html?id='+s.id+'">'+(status(s)==='completed'?'Dilemma bekijken':status(s)?'Dilemma voortzetten':'Dilemma starten')+' →</a>':sideStory?'<a class="button primary" href="stad.html?locatie='+encodeURIComponent(sideStory.locaties[0])+'&nieuws='+encodeURIComponent(sideStory.id)+'">Naar hoofdlocatie →</a>':'')+'<button class="button outline" id="visit">'+(state.visited[selected.id]?'Inwoner ontmoeten':'Locatie bezoeken')+'</button></div></aside></div>';
   document.querySelectorAll('.map-button').forEach(b=>b.onclick=()=>{selectedLocation=b.dataset.loc;state.visited[selectedLocation]=date();persist();renderCity(b.dataset.loc);show('Locatie bezocht: '+locaties.find(l=>l.id===selectedLocation).naam)});
   $('#map-mode').onclick=()=>{textMode=!textMode;renderCity('mode')};
-  $('#visit').onclick=()=>{state.visited[selected.id]=date();persist();renderCity();modal('Ontmoet '+r.naam,img(r)+'<p><strong>'+esc(r.beroep)+'</strong></p><p>'+esc(r.bio)+'</p><p><strong>Interesses:</strong> '+esc(r.interesses.join(', '))+'</p><p>'+esc(sideStory?sideStory.perspectieven[selected.id]:selected.vraag)+'</p><p class="small muted">'+(sideStory?'Ga naar de hoofdlocatie om het bijbehorende dilemma te onderzoeken.':s?'Je kunt het dilemma bij deze locatie starten.':'Er is nog geen volledig dilemma bij deze locatie. Je kunt de wijk wel verkennen.')+'</p>')};
+  $('#visit').onclick=()=>{state.visited[selected.id]=date();persist();renderCity();modal('Ontmoet '+r.naam,img(r)+'<p><strong>'+esc(r.beroep)+'</strong></p><p>'+esc(r.bio)+'</p><p><strong>Interesses:</strong> '+esc(r.interesses.join(', '))+'</p><p>'+esc(sideStory?sideStory.perspectieven[selected.id]:selected.vraag)+'</p><p class="small muted">'+(sideStory?'Ga naar de hoofdlocatie om het bijbehorende dilemma te onderzoeken.':s?'Je kunt het dilemma bij deze locatie starten.':'Wacht op een nieuw bericht van JournalistAA. Je kunt de wijk wel verkennen.')+'</p>')};
   $('#start-scenario')?.addEventListener('click',()=>{state.visited[selected.id]=date();persist()});
   if(focusId==='mode')$('#map-mode').focus();else if(focusId)document.querySelector('[data-loc="'+focusId+'"]').focus();
 }
@@ -57,9 +109,13 @@ const steps=['context','sources','choice','outcome','end'];
 const nodeOf=(s,type)=>s.nodes.find(n=>n.type===type)?.id;
 const titles={context:'De situatie',sources:'Bekijk de bronnen',choice:'Jouw voorstel',outcome:'Wat kan er gebeuren?',end:'Jouw reflectie'};
 function startScenario(){
-  const id=new URLSearchParams(location.search).get('id')||scenarios[0]?.id;
+  const id=new URLSearchParams(location.search).get('id')||releaseView().activeId||releaseView().availableIds.at(-1);
   currentScenario=scenario(id);
   if(!currentScenario){main.innerHTML='<div class="panel"><h1>Dilemma niet gevonden</h1><p>Ga terug naar de kaart om een beschikbaar dilemma te kiezen.</p><a class="button" href="stad.html">Terug naar de kaart</a></div>';return}
+  if(!canOpen(state,id)){
+    main.innerHTML='<section class="panel locked-panel"><span class="eyebrow">Nog geen nieuws</span><h1>Dit dilemma is nog niet beschikbaar</h1><p>'+esc(releaseMessage())+'</p><div class="actions"><a class="button primary" href="journaal.html">Naar het huidige nieuws</a><button class="button outline" id="locked-code">Vrijgavecode invoeren</button></div></section>';
+    $('#locked-code').onclick=()=>openNotifications();return;
+  }
   state.visited[currentScenario.locatieId]=date();
   p=state.scenarios[id]||(state.scenarios[id]=freshProgress(currentScenario));
   persist();renderScenario();
@@ -133,32 +189,52 @@ function renderLessonStage(focus=false){
   if(focus)$('#stage-title').focus();
 }
 function renderPortfolio(){
-  const completed=scenarios.filter(s=>isDone(state.scenarios[s.id]));
+  const completed=scenarios.filter(s=>isDone(state.scenarios[s.id])),available=scenarios.filter(s=>canOpen(state,s.id)),v=releaseView();
   const count=Object.keys(state.visited).length;
   if(!selectedReport){
     const fromURL=new URLSearchParams(location.search).get('id');
-    selectedReport=scenario(fromURL)?.id||completed.at(-1)?.id||scenarios.find(s=>state.scenarios[s.id])?.id||scenarios[0].id;
+    selectedReport=available.find(s=>s.id===fromURL)?.id||v.activeId||completed.at(-1)?.id||available[0]?.id;
   }
-  const s=scenario(selectedReport)||scenarios[0],rec=state.scenarios[s.id],done=isDone(rec);
+  const s=available.find(s=>s.id===selectedReport)||available[0],rec=state.scenarios[s.id],done=isDone(rec);
   let report=done?portfolioText(s,rec,locaties.find(l=>l.id===s.locatieId),state.news):'';
-  const viewed=Object.keys(state.news.opened).length,heard=Object.keys(state.news.listened).length;
-  main.innerHTML='<div class="page-heading"><div><h1>Mijn portfolio</h1><p>Jouw lokale voortgang en bewijsstukken. Download voor Teams of OneNote.</p></div><a class="button outline" href="stad.html">← Stadskaart</a></div><div class="portfolio-layout"><section class="panel portfolio-summary"><h2>Mijn voortgang</h2><div class="stats"><div class="stat"><strong>'+count+' / 6</strong><small>Locaties bezocht</small></div><div class="stat"><strong>'+completed.length+' / '+scenarios.length+'</strong><small>Dilemma’s afgerond</small></div></div><div class="loc-progress">'+locaties.map(l=>'<div><span class="dot '+(state.visited[l.id]?'yes':'')+'" aria-hidden="true"></span>'+esc(l.naam)+'<span class="sr-only"> '+(state.visited[l.id]?'bezocht':'niet bezocht')+'</span></div>').join('')+'</div><p class="small muted">Nieuws: '+heard+' / '+news.items.length+' berichten afgespeeld · '+viewed+' / '+news.items.length+' artikelen geopend.</p><div class="actions"><button class="button outline" id="backup">Back-up JSON</button><button class="button outline" id="import">Importeren</button><button class="button outline" id="erase">Wissen</button><input type="file" id="import-file" accept=".json,application/json" hidden></div></section><section class="panel portfolio-record"><div class="cluster"><h2>Mijn bewijsstuk</h2>'+(done?tag(statusLabel(rec.status),'done'):'')+'</div><label class="report-label">Kies een dilemma<select id="report-select">'+scenarios.map(x=>'<option value="'+esc(x.id)+'" '+(x.id===s.id?'selected':'')+'>'+esc(x.titel)+' — '+esc(x.dimensie||'Burgerschap')+' — '+esc(statusLabel(status(x)))+'</option>').join('')+'</select></label>'+(done?'<pre class="record-text">'+esc(report)+'</pre><div class="actions"><button class="button primary" id="export">Download portfolio (PDF)</button><button class="button outline" id="print">Afdrukken</button></div>':'<div class="record-empty"><h3>'+esc(s.titel)+'</h3><p class="muted">'+(rec?'Je dilemma is gestart. Rond beide invullingen, de klassikale les en je vergelijking af om je bewijsstuk te maken.':'Bekijk het nieuwsbericht en onderzoek dit dilemma om een bewijsstuk samen te stellen.')+'</p><div class="actions"><a class="button primary" href="'+(rec?'scenario.html?id='+encodeURIComponent(s.id):'krant.html?id='+encodeURIComponent(s.id))+'">'+(rec?'Dilemma voortzetten':'Lees het nieuwsbericht')+' →</a></div></div>')+'</section></div>'+(done?'<section class="print-only"><pre style="white-space:pre-wrap;font:inherit">'+esc(report)+'</pre></section>':'');
+  const viewed=available.filter(s=>state.news.opened[s.id]).length,heard=available.filter(s=>state.news.listened[s.id]).length;
+  main.innerHTML='<div class="page-heading"><div><h1>Mijn portfolio</h1><p>Jouw lokale voortgang en bewijsstukken. Download voor Teams of OneNote.</p></div><a class="button outline" href="stad.html">← Stadskaart</a></div><div class="portfolio-layout"><section class="panel portfolio-summary"><h2>Mijn voortgang</h2><div class="stats"><div class="stat"><strong>'+count+' / 6</strong><small>Locaties bezocht</small></div><div class="stat"><strong>'+completed.length+' / '+scenarios.length+'</strong><small>Dilemma’s afgerond</small></div></div><div class="loc-progress">'+locaties.map(l=>'<div><span class="dot '+(state.visited[l.id]?'yes':'')+'" aria-hidden="true"></span>'+esc(l.naam)+'<span class="sr-only"> '+(state.visited[l.id]?'bezocht':'niet bezocht')+'</span></div>').join('')+'</div><p class="small muted">Nieuws: '+heard+' / '+available.length+' berichten afgespeeld · '+viewed+' / '+available.length+' artikelen geopend.</p><div class="actions"><button class="button outline" id="backup">Back-up JSON</button><button class="button outline" id="import">Importeren</button><button class="button outline" id="erase">Wissen</button><input type="file" id="import-file" accept=".json,application/json" hidden></div></section><section class="panel portfolio-record"><div class="cluster"><h2>Mijn bewijsstuk</h2>'+(done?tag(statusLabel(rec.status),'done'):'')+'</div><label class="report-label">Kies een dilemma<select id="report-select">'+available.map(x=>'<option value="'+esc(x.id)+'" '+(x.id===s.id?'selected':'')+'>'+esc(x.titel)+' — '+esc(x.dimensie||'Burgerschap')+' — '+esc(statusLabel(status(x)))+'</option>').join('')+'</select></label>'+(done?'<pre class="record-text">'+esc(report)+'</pre><p class="small muted" id="pdf-release-status">'+(cleared(state,s.id)?'Afgerond · PDF blijft beschikbaar.':'Download de PDF om dit dilemma echt af te sluiten.')+'</p><div class="actions"><button class="button primary" id="export">Download portfolio (PDF)</button><button class="button outline" id="print">Afdrukken</button><button class="button outline" id="next-news">Volgend nieuws</button></div>':'<div class="record-empty"><h3>'+esc(s.titel)+'</h3><p class="muted">'+(rec?'Je dilemma is gestart. Rond beide invullingen, de klassikale les en je vergelijking af om je bewijsstuk te maken.':'Bekijk het nieuwsbericht en onderzoek dit dilemma om een bewijsstuk samen te stellen.')+'</p><div class="actions"><a class="button primary" href="'+(rec?'scenario.html?id='+encodeURIComponent(s.id):'krant.html?id='+encodeURIComponent(s.id))+'">'+(rec?'Dilemma voortzetten':'Lees het nieuwsbericht')+' →</a></div></div>')+'</section></div>'+(done?'<section class="print-only"><pre style="white-space:pre-wrap;font:inherit">'+esc(report)+'</pre></section>':'');
   $('#report-select').onchange=e=>{selectedReport=e.target.value;renderPortfolio();$('#report-select').focus()};
   $('#backup').onclick=()=>Storage.download('BurgerschAAp-backup.json',JSON.stringify(state,null,2),'application/json');
   $('#import').onclick=()=>$('#import-file').click();
-  $('#import-file').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{if(file.size>1000000)throw Error('De back-up is te groot.');const imported=Storage.sanitize(JSON.parse(await file.text()),locaties,scenarios);modal('Back-up importeren?','<p>Je huidige lokale gegevens worden vervangen door deze back-up. Maak zo nodig eerst een back-up van je huidige gegevens.</p><div class="actions"><button class="button outline" id="cancel">Annuleren</button><button class="button primary" id="confirm">Importeren</button></div>',()=>{$('#cancel').onclick=()=>dialog.close();$('#confirm').onclick=()=>{state=imported;persist();dialog.close();renderPortfolio();show('Back-up geïmporteerd')}})}catch(error){modal('Importeren niet gelukt','<p>'+esc(error.message)+'</p>')}finally{e.target.value=''}};
-  $('#erase').onclick=()=>modal('Lokale voortgang wissen?','<p>Alle bezochte locaties, voorstellen en reflecties op dit apparaat worden gewist. Exporteer eerst een back-up als je ze wilt bewaren.</p><div class="actions"><button class="button outline" id="cancel">Annuleren</button><button class="button danger" id="confirm">Alles wissen</button></div>',()=>{$('#cancel').onclick=()=>dialog.close();$('#confirm').onclick=()=>{if(Storage.clear()){state=Storage.blank();dialog.close();renderPortfolio();show('Voortgang gewist')}else modal('Wissen niet gelukt','<p>Deze browser staat lokale opslag niet toe.</p>')}});
-  $('#export')?.addEventListener('click',async()=>{const b=$('#export');b.disabled=true;try{const bytes=await createPortfolioPdf(s,rec,locaties.find(l=>l.id===s.locatieId),state.news);Storage.download('BurgerschAAp-portfolio-'+s.id+'.pdf',bytes,'application/pdf');show('PDF gedownload')}catch(e){modal('PDF maken niet gelukt','<p>'+esc(e.message)+'</p><p>Gebruik Afdrukken of maak een back-up van je werk.</p>')}finally{b.disabled=false}});
+  $('#import-file').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{if(file.size>1000000)throw Error('De back-up is te groot.');const imported=Storage.sanitize(JSON.parse(await file.text()),locaties,scenarios);modal('Back-up importeren?','<p>Je huidige lokale gegevens worden vervangen door deze back-up. Maak zo nodig eerst een back-up van je huidige gegevens.</p><div class="actions"><button class="button outline" id="cancel">Annuleren</button><button class="button primary" id="confirm">Importeren</button></div>',()=>{$('#cancel').onclick=()=>dialog.close();$('#confirm').onclick=()=>{state=imported;selectedReport=null;persist({replace:true});dialog.close();renderPortfolio();updateBell();showAnnouncement();show('Back-up geïmporteerd')}})}catch(error){modal('Importeren niet gelukt','<p>'+esc(error.message)+'</p>')}finally{e.target.value=''}};
+  $('#erase').onclick=()=>modal('Lokale voortgang wissen?','<p>Alle bezochte locaties, voorstellen en reflecties op dit apparaat worden gewist. Exporteer eerst een back-up als je ze wilt bewaren.</p><div class="actions"><button class="button outline" id="cancel">Annuleren</button><button class="button danger" id="confirm">Alles wissen</button></div>',()=>{$('#cancel').onclick=()=>dialog.close();$('#confirm').onclick=()=>{if(Storage.clear()){state=Storage.blank();selectedReport=null;dialog.close();renderPortfolio();updateBell();showAnnouncement();show('Voortgang gewist')}else modal('Wissen niet gelukt','<p>Deze browser staat lokale opslag niet toe.</p>')}});
+  $('#export')?.addEventListener('click',async()=>{const b=$('#export');b.disabled=true;$('#report-select').disabled=true;try{const bytes=await createPortfolioPdf(s,rec,locaties.find(l=>l.id===s.locatieId),state.news);Storage.download('BurgerschAAp-portfolio-'+s.id+'.pdf',bytes,'application/pdf');noteDownload(state,s.id);persist();updateBell();renderPortfolio();showAnnouncement();if($('#pdf-release-status'))$('#pdf-release-status').textContent=releaseMessage();show('PDF aangeboden als download. '+releaseMessage())}catch(e){modal('PDF maken niet gelukt','<p>'+esc(e.message)+'</p><p>Gebruik Afdrukken of maak een back-up van je werk.</p>')}finally{b.disabled=false;if($('#report-select'))$('#report-select').disabled=false}});
+  $('#next-news')?.addEventListener('click',()=>openNotifications());
   $('#print')?.addEventListener('click',()=>window.print());
 
 }
 async function boot(){
   try{
-    [robots,locaties,scenarios,news]=await Promise.all(['robots','locaties','scenarios','nieuws'].map(async name=>{const r=await fetch('data/'+name+'.json?v=0.5.0');if(!r.ok)throw Error('Bestand ontbreekt: '+name);return r.json()}));
-    state=Storage.read(locaties,scenarios);nav();
-    if(page==='intro')renderIntro();else if(page==='stad')renderCity();else if(page==='scenario')startScenario();else if(page==='portfolio')renderPortfolio();else if(page==='docent')renderTeacher({main,scenarios,esc,show});else if(page==='journaal')renderJournaal({main,news,locaties,scenarios,state,persist,show,esc,modal});else if(page==='krant')renderKrant({main,news,locaties,scenarios,state,persist,show,esc,modal});
+    [robots,locaties,scenarios,news]=await Promise.all(['robots','locaties','scenarios','nieuws'].map(async name=>{const r=await fetch('data/'+name+'.json?v=0.6.0');if(!r.ok)throw Error('Bestand ontbreekt: '+name);return r.json()}));
+    state=Storage.read(locaties,scenarios);
+    const params=new URLSearchParams(location.search),code=params.get('vrijgave'),feedback=params.get('code-ok');
+    let feedbackMessage='';
+    if(page!=='docent'&&code!==null){
+      const result=applyReleaseCode(state,code);
+      feedbackMessage=!result.ok?'Deze vrijgavelink is ongeldig. Vraag de docent om de juiste code.':persist()?codeAcceptedMessage():'Vrijgave ontvangen, maar lokaal opslaan is niet beschikbaar.';
+      params.delete('vrijgave');history.replaceState(null,'',location.pathname+(params.size?'?'+params:'')+location.hash);
+    }
+    nav();
+    const ctx={main,news:publicNews(),locaties,scenarios,state,persist,show,esc,modal,markNewsRead};
+    if(page==='intro')renderIntro();else if(page==='stad')renderCity();else if(page==='scenario')startScenario();else if(page==='portfolio')renderPortfolio();else if(page==='docent')renderTeacher({main,scenarios,esc,show,modal});else if(page==='journaal')renderJournaal(ctx);else if(page==='krant')renderKrant(ctx);
+    const announced=showAnnouncement();
+    if(feedbackMessage){if(!announced||!feedbackMessage.startsWith('Vrijgave ontvangen t/m'))openNotifications(feedbackMessage);else show(feedbackMessage)}
+    else if(feedback){history.replaceState(null,'',location.pathname+location.hash);if(!announced)openNotifications(codeAcceptedMessage());else show(codeAcceptedMessage())}
   }catch(error){console.error(error);main.innerHTML='<div class="panel"><h1>TerAAstad kon niet laden</h1><p>Open deze bestanden via GitHub Pages of een lokale webserver, niet rechtstreeks via file://.</p><p class="small muted">'+esc(error.message)+'</p></div>'}
 }
 if(page==='intro')installTeacherShortcut(window,()=>location.assign('docent.html'),()=>dialog.open);
+window.addEventListener('storage',e=>{
+  if(!state||page==='docent'||!Storage.releaseFromStorageEvent(e,state))return;
+  updateBell();
+  // A new release may arrive via another tab; keep the student's current form
+  // intact. The notification and its link open the updated news view.
+  showAnnouncement();
+});
 window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
 boot();

@@ -1,4 +1,4 @@
-import {getChoice,isDone,voteText} from './scenario.js?v=0.5.0';
+import {getChoice,isDone,voteText} from './scenario.js?v=0.6.0';
 const $=s=>document.querySelector(s);
 const selectedId=()=>new URLSearchParams(location.search).get('id');
 
@@ -10,7 +10,7 @@ export function editionView(news,id,requested){
   const editions=news.edities?.length?news.edities:[news.editie];
   const item=articleFor(news,id);
   const number=item?.editie??Number(requested);
-  const editie=editions.find(e=>e.nummer===number)||editions.at(-1);
+  const editie=editions.find(e=>e.nummer===number)||editions.find(e=>e.nummer===articleFor(news,news.defaultId)?.editie)||editions.at(-1);
   return {...news,editie,edities:editions,items:news.items.filter(n=>(n.editie??1)===editie.nummer)};
 }
 const selectedEdition=()=>new URLSearchParams(location.search).get('editie');
@@ -65,7 +65,7 @@ export function renderJournaal(ctx){
   main.innerHTML='<div class="page-heading news-heading"><div><h1>TerAA JournAAl</h1><p>JournalistAA brengt het lokale nieuws van TerAAstad.</p></div><div class="cluster edition-controls">'+editionSelect(news,esc)+'<a class="button outline" href="'+editionLink('krant',news.editie.nummer)+'">Lees De TerAAkrant →</a></div></div>'+
   '<div class="broadcast-layout"><section class="broadcast-panel" aria-label="Journaalspeler"><div class="tv-screen"><div class="studio-frame"><img src="assets/nieuws/studio.webp" alt="JournalistAA in de televisiestudio"><span class="anchor-mouth" aria-hidden="true"></span></div><span class="tv-brand">TerAA <strong>JournAAl</strong></span><span class="tv-edition">EDITIE '+esc(news.editie.nummer)+'</span><div class="tv-lower"><span>JournalistAA · nieuwslezer</span><strong id="tv-headline"></strong></div></div>'+
   '<div class="broadcast-controls"><button class="button primary" id="play-all">▶ Hele uitzending</button><button class="button outline" id="play-item">▶ Dit bericht</button><button class="button outline" id="stop" disabled>■ Stop</button><button class="button outline" id="transcript">Lees tekst</button></div><p class="broadcast-status" id="broadcast-status" role="status">Kies afspelen. De voorleesstem komt uit je browser.</p></section>'+
-  '<aside class="bulletin" aria-label="Nieuwsberichten"><div class="bulletin-heading"><h2>In deze uitzending</h2><small>'+esc(news.editie.datum)+' · fictief nieuws</small></div><div class="bulletin-list" id="bulletin-list"></div><div id="bulletin-actions"></div></aside></div>';
+  '<aside class="bulletin" aria-label="Nieuwsberichten"><div class="bulletin-heading"><h2>In deze uitzending</h2><small>'+esc(news.editie.datum)+' · fictief nieuws</small></div><div class="bulletin-list" id="bulletin-list"></div>'+(allNews.defaultId?'<p class="small bulletin-archive-note">'+(allNews.finished?'Alle dilemma’s zijn afgerond.':allNews.waiting?'Wacht op de volgende vrijgavecode van je docent.':'Eén dilemma per editie. Herbekijk eerdere berichten via het editiemenu.')+'</p>':'')+'<div id="bulletin-actions"></div></aside></div>';
   function setStatus(s){$('#broadcast-status').textContent=s;show(s)}
   function refresh(){
     const n=selected();
@@ -97,7 +97,7 @@ export function renderJournaal(ctx){
       current=browserSpeech(part.text,{onstart:()=>{if(t===token)$('.tv-screen').classList.add('speaking')},onend:()=>{
         if(t!==token)return;
         $('.tv-screen').classList.remove('speaking');
-        if(part.item!==undefined){state.news.listened[news.items[part.item].id]=stamp();persist()}
+        if(part.item!==undefined){state.news.listened[news.items[part.item].id]=stamp();ctx.markNewsRead?.(news.items[part.item].id);persist()}
         next(t);
       },onerror:e=>{
         if(t!==token)return;
@@ -115,7 +115,7 @@ export function renderJournaal(ctx){
   $('#play-all').onclick=()=>start(true);
   $('#play-item').onclick=()=>start(false);
   $('#stop').onclick=()=>stop();
-  $('#transcript').onclick=()=>{const n=selected();stop(false);modal('Transcript – '+n.titel,'<p>'+esc(n.journaal)+'</p><div class="actions"><a class="button primary" href="'+link('krant',n.id)+'">Lees achtergrond →</a><a class="button outline" href="'+locationLink(n.locaties[0],n.id)+'">Bezoek locatie</a></div>')};
+  $('#transcript').onclick=()=>{const n=selected();ctx.markNewsRead?.(n.id);stop(false);modal('Transcript – '+n.titel,'<p>'+esc(n.journaal)+'</p><div class="actions"><a class="button primary" href="'+link('krant',n.id)+'">Lees achtergrond →</a><a class="button outline" href="'+locationLink(n.locaties[0],n.id)+'">Bezoek locatie</a></div>')};
   window.addEventListener('pagehide',()=>{token++;if('speechSynthesis' in window)window.speechSynthesis.cancel()},{once:true});
   refresh();
 }
@@ -128,11 +128,11 @@ export function renderKrant(ctx){
   const badge=item=>isDone(state.scenarios[item.id])?'<span class="paper-read">Vervolg beschikbaar</span>':state.news.opened[item.id]?'<span class="paper-read">Bekeken ✓</span>':'';
   if(!n){
     const first=news.items[0],rest=news.items.slice(1);
-    main.innerHTML='<div class="paper newspaper-cover">'+masthead+strip+'<div class="paper-cover-grid"><a class="paper-lead" href="'+link('krant',first.id)+'"><div class="paper-category">'+esc(first.rubriek)+' '+badge(first)+'</div><h2>'+esc(first.titel)+'</h2><p class="paper-dek">'+esc(first.ondertitel)+'</p><img src="'+esc(first.foto)+'" alt="'+esc(first.fotoAlt)+'"><span class="paper-caption">'+esc(first.fotoBijschrift)+'</span><span class="paper-more">Lees het artikel →</span></a><div class="paper-side">'+rest.map(item=>'<a class="paper-story" href="'+link('krant',item.id)+'"><span class="paper-category">'+esc(item.rubriek)+' '+badge(item)+'</span><h2>'+esc(item.titel)+'</h2><p>'+esc(item.ondertitel)+'</p><span class="paper-more">Lees het artikel →</span></a>').join('')+'</div></div><footer class="paper-footer"><span>'+esc(edition.fictief)+'</span><div class="paper-nav"><button class="paper-follow" id="print-paper">Afdrukken</button><a href="'+editionLink('journaal',edition.nummer)+'">Bekijk het Journaal →</a></div></footer></div>';
+    main.innerHTML='<div class="paper newspaper-cover">'+masthead+strip+'<div class="paper-cover-grid '+(news.items.length===1?'single-edition':'')+'"><a class="paper-lead" href="'+link('krant',first.id)+'"><div class="paper-category">'+esc(first.rubriek)+' '+badge(first)+'</div><h2>'+esc(first.titel)+'</h2><p class="paper-dek">'+esc(first.ondertitel)+'</p><img src="'+esc(first.foto)+'" alt="'+esc(first.fotoAlt)+'"><span class="paper-caption">'+esc(first.fotoBijschrift)+'</span><span class="paper-more">Lees het artikel →</span></a><div class="paper-side">'+(news.items.length===1?'<section class="paper-archive"><h2>Nieuwsarchief</h2><p>'+(allNews.finished?'Alle dilemma’s zijn afgerond.':allNews.waiting?'Er is nog geen nieuw bericht. Wacht op de volgende vrijgavecode van je docent.':'Elke editie brengt één nieuw dilemma. Eerdere berichten kun je teruglezen via het editiemenu.')+'</p>'+allNews.items.filter(item=>item.id!==first.id).slice(-3).reverse().map(item=>'<a href="'+link('krant',item.id)+'"><small>Editie '+esc(item.editie)+'</small><strong>'+esc(item.titel)+'</strong></a>').join('')+(allNews.items.length===1?'<p class="small muted">Dit is de eerste editie.</p>':'')+'</section>':'')+rest.map(item=>'<a class="paper-story" href="'+link('krant',item.id)+'"><span class="paper-category">'+esc(item.rubriek)+' '+badge(item)+'</span><h2>'+esc(item.titel)+'</h2><p>'+esc(item.ondertitel)+'</p><span class="paper-more">Lees het artikel →</span></a>').join('')+'</div></div><footer class="paper-footer"><span>'+esc(edition.fictief)+'</span><div class="paper-nav"><button class="paper-follow" id="print-paper">Afdrukken</button><a href="'+editionLink('journaal',edition.nummer)+'">Bekijk het Journaal →</a></div></footer></div>';
   }else{
-    state.news.opened[n.id]=stamp();persist();
+    state.news.opened[n.id]=stamp();ctx.markNewsRead?.(n.id);persist();
     const next=news.items[(news.items.indexOf(n)+1)%news.items.length];
-    main.innerHTML='<article class="paper newspaper-article">'+masthead+strip+'<div class="paper-article-heading"><div class="paper-category">'+esc(n.rubriek)+' · JournalistAA '+badge(n)+'</div><h2>'+esc(n.titel)+'</h2><p class="paper-dek">'+esc(n.ondertitel)+'</p></div><div class="paper-article-grid"><figure class="paper-figure"><img src="'+esc(n.foto)+'" alt="'+esc(n.fotoAlt)+'"><figcaption>'+esc(n.fotoBijschrift)+'</figcaption><blockquote>'+esc(n.citaat)+'<cite>— '+esc(n.citaatNaam)+'</cite></blockquote></figure><div class="article-copy"><div class="paper-columns">'+n.alinea.map(t=>'<p>'+esc(t)+'</p>').join('')+'</div><p class="paper-source"><b>Bronnen:</b> '+esc(n.bron)+'</p><div class="paper-question"><b>'+esc(n.vraag)+'</b></div></div></div><footer class="paper-footer article-footer"><div class="paper-nav"><a href="'+editionLink('krant',edition.nummer)+'">← Voorpagina</a><button class="paper-follow" id="print-paper">Afdrukken</button><a href="'+link('krant',next.id)+'">Volgend artikel →</a></div><div class="paper-actions">'+(isDone(state.scenarios[n.id])?'<button class="paper-follow" id="paper-followup">Vervolgbericht</button>':'')+'<a class="button outline" href="'+locationLink(n.locaties[1],n.id)+'">'+esc(locName(n.locaties[1]))+'</a><a class="button primary" href="'+locationLink(n.locaties[0],n.id)+'">Bezoek '+esc(locName(n.locaties[0]))+' →</a></div></footer></article>';
+    main.innerHTML='<article class="paper newspaper-article">'+masthead+strip+'<div class="paper-article-heading"><div class="paper-category">'+esc(n.rubriek)+' · JournalistAA '+badge(n)+'</div><h2>'+esc(n.titel)+'</h2><p class="paper-dek">'+esc(n.ondertitel)+'</p></div><div class="paper-article-grid"><figure class="paper-figure"><img src="'+esc(n.foto)+'" alt="'+esc(n.fotoAlt)+'"><figcaption>'+esc(n.fotoBijschrift)+'</figcaption><blockquote>'+esc(n.citaat)+'<cite>— '+esc(n.citaatNaam)+'</cite></blockquote></figure><div class="article-copy"><div class="paper-columns">'+n.alinea.map(t=>'<p>'+esc(t)+'</p>').join('')+'</div><p class="paper-source"><b>Bronnen:</b> '+esc(n.bron)+'</p><div class="paper-question"><b>'+esc(n.vraag)+'</b></div></div></div><footer class="paper-footer article-footer"><div class="paper-nav"><a href="'+editionLink('krant',edition.nummer)+'">← Voorpagina</a><button class="paper-follow" id="print-paper">Afdrukken</button>'+(news.items.length>1?'<a href="'+link('krant',next.id)+'">Volgend artikel →</a>':'')+'</div><div class="paper-actions">'+(isDone(state.scenarios[n.id])?'<button class="paper-follow" id="paper-followup">Vervolgbericht</button>':'')+'<a class="button outline" href="'+locationLink(n.locaties[1],n.id)+'">'+esc(locName(n.locaties[1]))+'</a><a class="button primary" href="'+locationLink(n.locaties[0],n.id)+'">Bezoek '+esc(locName(n.locaties[0]))+' →</a></div></footer></article>';
     $('#paper-followup')?.addEventListener('click',()=>showFollowup(ctx,n));
     show('Artikel geopend: '+n.titel);
   }

@@ -1,5 +1,5 @@
 # BurgerschAAp — TerAAstad
-**Versie 0.5.0 · klassikale discussie, referendum en portfolio · 27 december 2026**
+**Versie 0.6.0 · nieuws per dilemma, docentvrijgave en portfolio · 27 december 2026**
 
 Een fictieve stad voor deelname, burgerschap en mediawijsheid op mbo-niveau. Alle verhalen, cijfers, citaten en simulatiegevolgen zijn verzonnen voor niet-commerciële onderwijsdoeleinden.
 
@@ -10,7 +10,7 @@ Een fictieve stad voor deelname, burgerschap en mediawijsheid op mbo-niveau. All
 3. De hoofdmap bevat `index.html`, `journaal.html`, `krant.html`, `stad.html`, `scenario.html`, `portfolio.html`, `docent.html` plus `css/`, `js/`, `data/`, `assets/` en `powerpoints/`.
 4. Publiceer de root via GitHub Pages en open de startpagina. Publicatie is niet vanuit deze ontwikkelsessie uitgevoerd.
 
-Deze update (alleen nieuwe en gewijzigde bestanden, voor de bestaande versie 0.4.3) behoudt de bestaande kaart, robotbeelden, het logo, het oorspronkelijke buurthuisdilemma en het lokale opslagformaat. Bij dezelfde publicatie-URL blijft de lokale voortgang behouden. Een reeds afgerond dilemma uit v0.3 wordt omgezet naar een ingeleverde eerste ronde, zodat de student alleen de nieuwe lesfasen hoeft te doorlopen. Schema-1-back-ups blijven importeerbaar. Vernieuw de pagina na publicatie (Ctrl+F5). Het nieuwe welkomstscherm vermeldt **Versie 0.5.0**. Zie je dat nummer niet, controleer of GitHub Pages de nieuwe bestanden daadwerkelijk publiceert. Plaats de inhoud van de ZIP in de bestaande publicatiemap, vervang ook alle HTML-bestanden aan de root en de map js.
+Deze update (alleen nieuwe en gewijzigde bestanden, voor de bestaande versie 0.5.0) behoudt de bestaande kaart, robotbeelden, het logo, het oorspronkelijke buurthuisdilemma en het lokale opslagformaat. Bij dezelfde publicatie-URL blijft de lokale voortgang behouden. Een reeds afgerond dilemma uit v0.3 wordt omgezet naar een ingeleverde eerste ronde, zodat de student alleen de nieuwe lesfasen hoeft te doorlopen. Schema-1-back-ups blijven importeerbaar. Vernieuw de pagina na publicatie (Ctrl+F5). Het nieuwe welkomstscherm vermeldt **Versie 0.6.0**. Zie je dat nummer niet, controleer of GitHub Pages de nieuwe bestanden daadwerkelijk publiceert. Plaats de inhoud van de ZIP in de bestaande publicatiemap, vervang ook alle HTML-bestanden aan de root en de map js.
 
 ## De zeven lesfasen
 
@@ -21,6 +21,18 @@ Deze update (alleen nieuwe en gewijzigde bestanden, voor de bestaande versie 0.4
 5. **Referendum:** houd een anonieme stemming met één stem per student, bespreek de uitslag én de minderheidsstandpunten. De docent deelt desgewenst de uitslagcode.
 6. **Tweede invulling en vergelijking:** de student bevestigt deelname, vult dezelfde opdracht opnieuw in zonder vooraf ingevulde antwoorden. De app vergelijkt beide rondes. Bij elk verschil moet de student uitleggen wat is veranderd en waarom. Ook bij ongewijzigde antwoorden is een eindreflectie verplicht.
 7. **Portfolio:** na afronding verschijnt een persoonlijk fictief vervolgbericht in het nieuws. Download per dilemma een PDF met beide rondes, geraadpleegde bronnen, geregistreerde nieuwsvoortgang, eventuele klassenuitslag, verklaringen en eindreflectie. Afdrukken en JSON-back-up blijven beschikbaar.
+
+## Nieuwsmeldingen en vrijgave
+
+Een nieuwe leerling krijgt automatisch editie 1 (buurthuis). Daarna blijft één nieuw dilemma tegelijk actief. Eerdere nieuwsberichten en portfolio’s blijven in het archief beschikbaar. In het leerlingmenu verschijnt een bel met een ongelezen teller; bij het beschikbaar komen van het volgende dossier verschijnt een tijdelijke nieuwsmelding, met een link naar het journaal. De ongelezen teller blijft zichtbaar totdat het bericht wordt geopend via de melding, het nieuwscentrum, transcript, afgespeelde journaalbericht of krantenartikel. Via diezelfde bel kan de leerling de vrijgavecode invoeren.
+
+Na de eerste invulling, les, debat, referendum, tweede invulling en reflectie moet de leerling het PDF-bewijsstuk downloaden. Pas dan kan het volgende dilemma beschikbaar komen. De app registreert dat het PDF-bestand succesvol is aangemaakt en als download is aangeboden; daadwerkelijke bestandsopslag door de browser of inlevering in Teams kan de app niet controleren. Afdrukken alleen telt niet als PDF-download.
+
+**Docent:** open vanaf Welkom met Shift de docentpagina en klik bovenaan op **Nieuws vrijgeven**. Klik op **Geef editie … vrij** en deel de getoonde code op het bord of kopieer de vrijgavelink naar Teams. De code is voor alle leerlingen in de klas gelijk en cumulatief: een leerling die de laatste code ontvangt, krijgt nog steeds de dilemma’s in volgorde, pas nadat elke eerdere opdracht en PDF klaar is. De code mag dus al vóór de afronding worden ingevoerd. Oude codes trekken geen vrijgaven in. Met **Nieuwe klas** kan de docent zijn eigen volgorde resetten; dit verwijdert geen leerlingvoortgang.
+
+GitHub Pages is statisch. De docentknop stuurt geen pushbericht naar andere apparaten: de leerling opent de gedeelde link op het apparaat waarop hij/zij werkt, of voert de code via de bel in. De code kan tussen tabbladen van dezelfde browser worden overgenomen; voer leerlingantwoorden bij voorkeur in één tabblad in. De docentvrijgave wordt lokaal apart opgeslagen en kan niet centraal per klas worden afgedwongen. Eerder gedeelde codes blijven geldig. Dit is didactische sturing, geen beveiliging: alle client-side bestanden en codes zijn technisch toegankelijk. Bewaar voortgang met de JSON-back-up.
+
+Bestaande leerlingen behouden hun eerder begonnen en afgeronde dilemma’s. Dilemma’s die al begonnen waren onder v0.5.0 blijven direct toegankelijk; eerdere afgeronde opdrachten tellen voor de voortgang als afgerond, zonder een fictief PDF-downloadtijdstip vast te leggen. Daardoor kan een bestaande leerling tijdelijk meer dan één eerder begonnen dossier blijven zien.
 
 ## Voor de docent
 
@@ -39,29 +51,24 @@ Laat de leerlingen eerst zelfstandig ronde 1 afronden. Organiseer daarna een kla
 
 Kopieer de uitslagcode en deel deze met de klas. Leerlingen kunnen de code invullen op het tussenscherm vóór ronde 2; de uitslag wordt in hun PDF opgenomen. De code is optioneel en bevat alleen aantallen en het scenario-ID. Het betreft een handmatige klassikale stemming, geen online stemserver. De docenttelling wordt per tabblad/sessie lokaal onthouden. Wis de telling vóór een nieuw referendum. De leerling bevestigt zelf deelname aan de klassikale les; dit is geen beveiligde vergrendeling of aanwezigheidsregistratie. De docent bepaalt het lesmoment.
 
-## Nieuwseditie 1
+## Nieuwsvolgorde: zes afzonderlijke edities
 
-| Nieuws | Hoofdlocatie | Nevenlocatie | Essentie |
+| Editie | Nieuws | Hoofdlocatie | Nevenlocatie |
 |---|---|---|---|
-| Buurthuis wil toegankelijker worden | Buurthuis | Gemeentehuis | Toegankelijkheid, budget en inspraak |
-| Groen of parkeren op het gemeenteplein? | Gemeentehuis | Werkcentrum | Ruimte, bereikbaarheid en inwonersbelangen |
-| Gerucht over gezondheidscentrum zorgt voor vragen | Nieuwsredactie | Gezondheidscentrum | Broncontrole, onzekerheid en mediawijsheid |
+| 1 | Buurthuis wil toegankelijker worden | Buurthuis | Gemeentehuis |
+| 2 | Groen of parkeren op het gemeenteplein? | Gemeentehuis | Werkcentrum |
+| 3 | Gerucht over gezondheidscentrum zorgt voor vragen | Nieuwsredactie | Gezondheidscentrum |
+| 4 | Vast rooster of flexibel werken? | Werkcentrum | Buurthuis |
+| 5 | Een telefoonvrije ontmoetingsavond? | Gezondheidscentrum | Nieuwsredactie |
+| 6 | Camera’s bij de fietsenstalling? | Politiebureau | Gemeentehuis |
 
-## Nieuwseditie 2
-
-| Nieuws | Hoofdlocatie | Nevenlocatie | Essentie |
-|---|---|---|---|
-| Vast rooster of flexibel werken? | Werkcentrum | Buurthuis | Werk, inkomen, roosters en inspraak |
-| Een telefoonvrije ontmoetingsavond? | Gezondheidscentrum | Nieuwsredactie | Welzijn, sociale omgang en eigen keuzes |
-| Camera’s bij de fietsenstalling? | Politiebureau | Gemeentehuis | Veiligheid, privacy, proportionaliteit en inspraak |
-
-Alle zes locaties hebben nu een eigen dilemma. Bij krant en journaal verschijnt standaard de tweede (nieuwste) editie; via het selectiemenu blijft editie 1 beschikbaar. Iedere editie bevat drie berichten. Alle scenario-ID’s en eerdere leerlingvoortgang blijven behouden. De nieuwe nieuwsillustraties zijn bestaande robotportretten, geen foto's van de fictieve gebeurtenissen.
+Het journaal en de krant tonen standaard het actieve dossier, of de laatste beschikbare editie wanneer de leerling wacht. In het selectiemenu staan alleen beschikbare edities. De leerling kan de stad verkennen, maar niet zomaar nieuwe dilemma’s starten. De onderliggende nieuwsgegevens behouden hun oorspronkelijke bundeling voor compatibiliteit; de applicatie zet ze om in afzonderlijke edities. Alle scenario-ID’s en zes PowerPoints zijn behouden.
 
 ## Koppeling aan het burgerschapsonderwijs
 
 De zes dilemma’s dekken gezamenlijk alle vier bestaande dimensies af. De primaire dimensie staat bij het dilemma, in het docentmenu en in het portfolio. Een casus kan ook andere dimensies raken. Daarnaast noemen we een inhoudelijk aansluitend thema uit het voorgenomen nieuwe kader voor studiejaar 2027–2028: vrijheid en gelijkheid, individu en groep, maatschappijvisies en maatschappelijke vraagstukken, macht en besluitvorming. Dit is een didactische koppeling, geen definitief vastgesteld examenprogramma of bewijs dat een leerling aan alle vereisten voldoet. Bronnen: https://www.nvlm.nl/schoolvakken/burgerschap-mbo en https://www.internetconsultatie.nl/burgerschapsonderwijsmbo/b1 (geraadpleegd 27 december 2026).
 
-De nieuwsarchitectuur is uitbreidbaar: voeg aan `data/nieuws.json` een bericht toe dat exact verwijst naar een scenario-ID, bijbehorende locatie-ID's en lokaal beeld. Voeg een scenario toe aan `data/scenarios.json` en koppel dit aan de hoofdlocatie in `data/locaties.json`.
+De nieuwsarchitectuur is uitbreidbaar: voeg aan `data/nieuws.json` een bericht toe dat exact verwijst naar een scenario-ID, bijbehorende locatie-ID's en lokaal beeld. Voeg een scenario toe aan `data/scenarios.json`, koppel dit aan de hoofdlocatie in `data/locaties.json`, voeg de PowerPoint toe en voeg het ID met een unieke code achteraan toe aan de vaste volgorde in `js/release.js`. Wijzig eerdere gepubliceerde IDs of codes niet.
 
 ## Stem en beelden
 
@@ -91,7 +98,7 @@ Open http://localhost:8765/ in je browser.
 npm test
 ```
 
-Hiermee worden gegevens, lokale afbeeldingen, alle 24 keuzevertakkingen, opslag, import/exportlogica, nieuwsverwijzingen, de afspeellijst (gesimuleerde spraak-API), artikelroutes en vervolgberichten gecontroleerd.
+Hiermee worden gegevens, lokale afbeeldingen, alle 24 keuzevertakkingen, opslag, import/exportlogica, nieuwsverwijzingen, de afspeellijst (gesimuleerde spraak-API), artikelroutes en vervolgberichten gecontroleerd. De extra tests controleren vrijgavecodes, meldingen, blokkering tot PDF, behoud van oude toegang, docentknoppen en deelbare links via een DOM-model.
 
 Het voorbereide browseracceptatiescript vraagt een werkende Chromium-installatie:
 

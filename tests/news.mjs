@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {blank,sanitize} from '../js/storage.js';
 import {freshProgress,complete,startSecond,finishComparison} from '../js/scenario.js';
 import {renderJournaal,renderKrant,followupText,speechText,editionView} from '../js/news.js';
+import {publishedNews,applyReleaseCode,formatReleaseCode,noteDownload} from '../js/release.js';
 const read=n=>fs.readFile(new URL('../data/'+n+'.json',import.meta.url),'utf8').then(JSON.parse);
 const [news,locaties,scenarios]=await Promise.all(['nieuws','locaties','scenarios'].map(read));
 const state=blank();
@@ -63,3 +64,24 @@ for(const edition of news.edities){location.search='?editie='+edition.nummer;ren
 location.search='';renderKrant(ctx);assert.match(main.innerHTML,/EDITIE 2/);
 const restored=sanitize(state,locaties,scenarios);assert.equal(Object.keys(restored.news.opened).length,6);assert.equal(Object.keys(restored.news.listened).length,6);
 console.log('PASS: alle zes krantenartikelen en twee edities, gekoppelde hoofd- en nevenlocaties, voorpagina, fictieve vervolgberichten en nieuwsvoortgang.');
+
+// The actual student view uses filtered single-item editions.
+const student=blank();
+const studentCtx={...ctx,state:student,news:publishedNews(news,student)};
+location.search='?id=camera-01';renderJournaal(studentCtx);
+assert.equal(buttons.length,1);assert.equal(el('#tv-headline').textContent,news.items[0].titel);
+assert(!main.innerHTML.includes('camera-01'));assert(!el('#bulletin-list').innerHTML.includes(news.items[5].titel));
+el('#play-all').click();const one=[];while(current){const u=current;one.push(u.text);current=null;u.onend?.();}
+assert.deepEqual(one,[news.opening,news.items[0].journaal,news.closing].map(speechText));
+location.search='?id=camera-01';renderKrant(studentCtx);
+assert(main.innerHTML.includes(news.items[0].titel));assert(!main.innerHTML.includes(news.items[5].titel));assert(!student.news.opened['camera-01']);
+applyReleaseCode(student,formatReleaseCode(2));studentCtx.news=publishedNews(news,student);
+assert.equal(studentCtx.news.items.length,1);
+student.scenarios['buurthuis-01']=state.scenarios['buurthuis-01'];assert(noteDownload(student,'buurthuis-01'));
+studentCtx.news=publishedNews(news,student);
+location.search='';renderJournaal(studentCtx);
+assert.equal(buttons.length,1);assert.equal(el('#tv-headline').textContent,news.items[1].titel);
+location.search='?editie=1';renderJournaal(studentCtx);assert.equal(el('#tv-headline').textContent,news.items[0].titel);
+location.search='';renderKrant(studentCtx);assert(main.innerHTML.includes(news.items[1].titel));assert(main.innerHTML.includes(news.items[0].titel));assert(!main.innerHTML.includes(news.items[2].titel));
+location.search='?id=plein-01';renderKrant(studentCtx);assert(student.news.opened['plein-01']);
+console.log('PASS studentnieuws: één dossier per editie, actieve editie als standaard, alleen vrijgegeven archief en blokkering van directe toekomstige nieuwslinks.');

@@ -1,6 +1,7 @@
-import {freshProgress,validRound,tally,comparisons,finishComparison} from './scenario.js?v=0.5.0';
+import {freshProgress,validRound,tally,comparisons,finishComparison} from './scenario.js?v=0.6.0';
+import {blankRelease,cleanRelease,mergeReleaseCode} from './release.js?v=0.6.0';
 const KEY='burgerschAAp.progress.v1';
-export const blank=()=>({schemaVersion:1,visited:{},scenarios:{},news:{opened:{},listened:{}}});
+export const blank=()=>({schemaVersion:1,visited:{},scenarios:{},news:{opened:{},listened:{}},release:blankRelease()});
 const text=(v,max=4000)=>typeof v==='string'?v.slice(0,max):'';
 const iso=v=>typeof v==='string' && /^\d{4}-\d{2}-\d{2}T/.test(v) && !Number.isNaN(Date.parse(v))?v:'';
 function round(p,s){
@@ -38,9 +39,14 @@ export function sanitize(raw,locaties,scenarios){
    }
    data.scenarios[s.id]=p;
  }
+ data.release=cleanRelease(raw.release,data.scenarios);
  return data;
 }
 export function read(locaties,scenarios){try{const value=localStorage.getItem(KEY);return value?sanitize(JSON.parse(value),locaties,scenarios):blank();}catch{return blank();}}
-export function save(value){try{localStorage.setItem(KEY,JSON.stringify(value));return true;}catch{return false;}}
+export function save(value,{replace=false}={}){try{
+ if(!replace){try{mergeReleaseCode(value,JSON.parse(localStorage.getItem(KEY))?.release)}catch{}}
+ localStorage.setItem(KEY,JSON.stringify(value));return true;
+}catch{return false;}}
+export function releaseFromStorageEvent(event,state){if(event.key!==KEY||!event.newValue)return false;try{return mergeReleaseCode(state,JSON.parse(event.newValue)?.release)}catch{return false}}
 export function clear(){try{localStorage.removeItem(KEY);return true;}catch{return false;}}
 export function download(name,content,type){const url=URL.createObjectURL(new Blob([content],{type}));const a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);}
